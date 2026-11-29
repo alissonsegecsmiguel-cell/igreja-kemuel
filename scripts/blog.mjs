@@ -38,7 +38,7 @@ export async function loadPosts(root) {
   const entries = await Promise.all(files.map(async file => {
     const slug = file.split('/').at(-1).replace(/\.md$/, '');
     const { meta, body } = parse(readFileSync(join(dir, file), 'utf8'), file);
-    if (!Array.isArray(meta.temas) || meta.temas.length < 2 || meta.temas.length > 4 || meta.temas.some(t => typeof t !== 'string' || !t.trim()) || new Set(meta.temas).size !== meta.temas.length) throw new Error(`${file}: informe de 2 a 4 temas distintos no front matter`);
+    if (!Array.isArray(meta.temas) || meta.temas.length < 2 || meta.temas.some(t => typeof t !== 'string' || !t.trim()) || new Set(meta.temas).size !== meta.temas.length) throw new Error(`${file}: informe pelo menos 2 temas distintos no front matter`);
     const img = `../assets/img/blog/${slug}/`;
     let html = marked.parse(body, { gfm: true, breaks: false });
     // Citação em destaque e imagem sozinha num parágrafo viram figuras do k-article.
@@ -158,7 +158,7 @@ ${post.html.trim()}
       </div>
 ${post.referencia ? `      <p class="k-article__reference">Texto base: ${esc(post.referencia)}</p>\n` : ''}      <footer class="k-article__footer">
         <div class="k-article__share"><p class="k-article__label">Compartilhar</p><button class="k-article__link" type="button" data-share-copy data-url="${url}">Copiar link</button><a class="k-article__link" href="https://wa.me/?text=${share}" target="_blank" rel="noopener noreferrer">WhatsApp<span class="k-sr-only"> (abre em nova aba)</span></a></div>
-        <nav class="k-article__related" aria-labelledby="leia-tambem"><h2 class="k-article__label" id="leia-tambem">Leia também</h2><ul>${reading}</ul></nav>
+        ${reading ? `<nav class="k-article__related" aria-labelledby="leia-tambem"><h2 class="k-article__label" id="leia-tambem">Leia também</h2><ul>${reading}</ul></nav>` : ''}
       </footer>
     </article>
   </main>
@@ -200,17 +200,17 @@ export function blogFeature(posts, prefixo = 'assets/', id = 'caminhada') {
     const cover = p.capa ? `<img class="k-blog-cover__image" src="${img}${source?.file || 'capa-960.webp'}" srcset="${srcset}" sizes="${sizes}" width="${source?.width || 960}" height="${source?.height || 640}" alt="${esc(p.capa_legenda || '')}" loading="lazy" decoding="async">` : '';
     return `<li class="k-blog-card${large ? ' k-blog-card--featured' : ''}" data-blog-category="${slug(p.categoria)}"><a class="k-blog-card__link k-post-link" href="${p.url}" aria-label="Ler: ${esc(p.titulo)}">`
       + `<span class="k-blog-cover">${cover}<span class="k-label k-blog-cover__tag">${esc(p.categoria)}</span></span>`
-      + `<span class="k-blog-card__meta">Nº ${pad(i + 1)} · ${p.data.slice(0, 4)}${p.exemplo === true ? ' · Exemplo' : ''}</span>`
+      + `<div class="k-blog-card__copy"><span class="k-blog-card__meta">Nº ${pad(i + 1)} · ${p.data.slice(0, 4)}${p.exemplo === true ? ' · Exemplo' : ''}</span>`
       + `<h3 class="k-blog-card__title">${esc(p.titulo)}</h3>`
-      + `<p class="k-blog-card__summary">${esc(p.subtitulo)}</p>`
-      + `${readingCallout(p)}</a></li>`;
+      + `<p class="k-blog-card__summary">${esc(p.subtitulo || p.resumo || '')}</p>`
+      + `${readingCallout(p)}</div></a></li>`;
   }).join('');
-  return `        <div class="k-blog" data-blog>
+  return `        <div class="k-blog${live.length === 1 ? ' k-blog--single' : live.length < 5 ? ' k-blog--compact' : ''}" data-blog>
           <header class="k-blog-header">
             <h2 class="k-blog-header__title" id="${id}-titulo">Reflexões para levar a fé aos <em>outros dias da semana</em><span class="k-blog-header__dot">.</span></h2>
             <div class="k-blog-header__aside">
               <div class="k-blog-filter" role="group" aria-label="Filtrar reflexões por tema">${filters}</div>
-              <p class="k-blog-note"><span class="k-blog-note__count" data-blog-count>${pad(live.length)}</span><span class="k-blog-note__text"><strong>Reflexões para começar</strong><span>Escolha um tema e leia em poucos minutos</span></span></p>
+              <p class="k-blog-note"><span class="k-blog-note__count" data-blog-count>${pad(live.length)}</span><span class="k-blog-note__text"><strong>${live.length === 1 ? 'Reflexão para começar' : 'Reflexões para começar'}</strong><span>Escolha um tema e leia em poucos minutos</span></span></p>
             </div>
           </header>
           <ol class="k-blog-grid" aria-label="Reflexões do blog">${cards}</ol>
