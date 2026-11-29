@@ -25,6 +25,15 @@
     "exemplo": false,
     "em_breve": false,
     "recomendado": true,
-    "capa": null
+    "capa": {
+      "480": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-480.webp",
+      "600": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-600.webp",
+      "900": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-900.webp",
+      "960": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-960.webp",
+      "1400": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-1400.webp",
+      "1600": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-1600.webp",
+      "legenda": "Jó deitado, sua esposa e Satanás na gravura de William Blake.",
+      "credito": "William Blake, Satan Smiting Job with Boils, Illustrations of the Book of Job, 1825–26. The Metropolitan Museum of Art, 17.17.1–6, Gift of Edward Bement, 1917. CC0 1.0 — Met Open Access, via Wikimedia Commons."
+    }
   }
 ]

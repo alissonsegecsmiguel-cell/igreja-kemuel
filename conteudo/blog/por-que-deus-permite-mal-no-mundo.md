@@ -10,6 +10,9 @@ referencia: ""
 exemplo: false
 recomendado: true
 temas: ["mal","sofrimento","livre-arbítrio","dúvida","fé","amor","consolo","esperança","confiança","perdão","propósito"]
+capa: "capa"
+capa_legenda: "Jó deitado, sua esposa e Satanás na gravura de William Blake."
+capa_credito: "William Blake, Satan Smiting Job with Boils, Illustrations of the Book of Job, 1825–26. The Metropolitan Museum of Art, 17.17.1–6, Gift of Edward Bement, 1917. CC0 1.0 — Met Open Access, via Wikimedia Commons."
 ---
 
 <p>Essa pergunta atravessa os 2 mil anos de cristianismo, e até antes de Cristo, essa dúvida também existia com os hebreus/judeus.</p>
@@ -68,6 +71,8 @@ temas: ["mal","sofrimento","livre-arbítrio","dúvida","fé","amor","consolo","e
 
 <h2>O LIVRE-ARBÍTRIO</h2>
 
+<figure class="k-article__figure"><img src="../assets/img/blog/por-que-deus-permite-mal-no-mundo/adao-e-eva-960.webp" width="960" height="1219" alt="Adão e Eva ao lado de uma árvore, com animais ao redor." loading="lazy" decoding="async"><figcaption>Adão e Eva ao lado de uma árvore, com animais ao redor.<span class="k-article__credit">Albrecht Dürer, Adam and Eve, 1504. The Metropolitan Museum of Art, 17.37.2, Gift of Henry Walters, 1917. CC0 1.0 — Met Open Access, via Wikimedia Commons.</span></figcaption></figure>
+
 <p>Outro pensador cristão é o C. S. Lewis, você deve conhecer por Crônicas de Nárnia, Cartas de um diabo ao seu aprendiz, ou até “Cristianismo puro e simples”.</p>
 
 <p>Aqui ele traz o livre-arbítrio como uma explicação para a existência do mal no mundo.</p>
@@ -84,6 +89,8 @@ temas: ["mal","sofrimento","livre-arbítrio","dúvida","fé","amor","consolo","e
 
 <h2>Deus é bom e pronto.</h2>
 
+<figure class="k-article__figure k-article__figure--natural"><img src="../assets/img/blog/por-que-deus-permite-mal-no-mundo/macieira-960.webp" width="465" height="584" alt="Ramos de macieira com flores, frutos e detalhes das sementes." loading="lazy" decoding="async"><figcaption>Ramos de macieira com flores, frutos e detalhes das sementes.<span class="k-article__credit">Franz Eugen Köhler, Malus domestica, Köhler’s Medizinal-Pflanzen, prancha 108, 1897. Köhler’s Medizinal-Pflanzen. Domínio público (PD-Art / PD-old), via Wikimedia Commons.</span></figcaption></figure>
+
 <p>Você pode insistir na sua pergunta, e querer mais respostas. “Se Deus é todo-poderoso, e preza pelo livre-arbítrio, então ele criou o mal.”</p>
 
 <p>Aí que você se engana, segundo Tomás de Aquino, talvez o pensador cristão mais importante da cristandade.</p>
@@ -97,6 +104,8 @@ temas: ["mal","sofrimento","livre-arbítrio","dúvida","fé","amor","consolo","e
 <p>É um pensamento complexo, que seria impossível compreender por completo em poucas linhas, mas que oferece uma resposta importante à nossa pergunta: o mal surge quando algo deixa de possuir o bem que deveria ter.</p>
 
 <h2>Nunca entenderemos Deus de verdade.</h2>
+
+<figure class="k-article__figure"><img src="../assets/img/blog/por-que-deus-permite-mal-no-mundo/cosmos-960.webp" width="960" height="804" alt="Um viajante olha para além do firmamento em uma gravura de 1888." loading="lazy" decoding="async"><figcaption>Um viajante olha para além do firmamento em uma gravura de 1888.<span class="k-article__credit">Artista desconhecido, Gravura de Flammarion, L’Atmosphère: Météorologie populaire, p. 163, 1888. L’Atmosphère: Météorologie populaire. Domínio público (PD-Art / PD-old), via Wikimedia Commons.</span></figcaption></figure>
 
 <p>“Acaso aquilo que é formado pode dizer ao que o formou: ‘Por que me fizeste assim?’” — Paulo, Romanos 9:20</p>
 

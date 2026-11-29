@@ -53,6 +53,66 @@
       "licenca": "Domínio público",
       "fonte": "Wikimedia Commons / Bibliothèque nationale de France, AA.GR.12966",
       "tratamento": "Fotografia distinta da face usada em Materiais; fundo branco removido para transparência e redimensionamento, sem gerar ou redesenhar a moeda."
+    },
+    {
+      "arquivo": "assets/img/blog/originais/por-que-deus-permite-mal-no-mundo/blake-job.jpg",
+      "obra": "Satan Smiting Job with Boils, Illustrations of the Book of Job",
+      "autor": "William Blake",
+      "data": "1825–26",
+      "acervo": "The Metropolitan Museum of Art, 17.17.1–6, Gift of Edward Bement, 1917",
+      "url_origem": "https://commons.wikimedia.org/wiki/File:Satan_Smiting_Job_with_Boils%2C_from_Illustrations_of_the_Book_of_Job_MET_DP816545.jpg",
+      "licenca": "CC0 1.0 — Met Open Access",
+      "fonte": "Wikimedia Commons",
+      "resolucao_original": {
+        "largura": 2876,
+        "altura": 3626
+      },
+      "sha256_original": "27346396d6f6cf32c5837a00058d14744de92dc57680dbf637cf0011199235c6"
+    },
+    {
+      "arquivo": "assets/img/blog/originais/por-que-deus-permite-mal-no-mundo/adao-e-eva.jpg",
+      "obra": "Adam and Eve",
+      "autor": "Albrecht Dürer",
+      "data": "1504",
+      "acervo": "The Metropolitan Museum of Art, 17.37.2, Gift of Henry Walters, 1917",
+      "url_origem": "https://commons.wikimedia.org/wiki/File:Adam_and_Eve_MET_DP820350.jpg",
+      "licenca": "CC0 1.0 — Met Open Access",
+      "fonte": "Wikimedia Commons",
+      "resolucao_original": {
+        "largura": 2740,
+        "altura": 3479
+      },
+      "sha256_original": "9b593ee04a314ac03c151f9372e8fa11dbae26e04e58fb865729e045d6be84fe"
+    },
+    {
+      "arquivo": "assets/img/blog/originais/por-que-deus-permite-mal-no-mundo/macieira.jpg",
+      "obra": "Malus domestica, Köhler’s Medizinal-Pflanzen, prancha 108",
+      "autor": "Franz Eugen Köhler",
+      "data": "1897",
+      "acervo": "Köhler’s Medizinal-Pflanzen",
+      "url_origem": "https://commons.wikimedia.org/wiki/File:Malus_domestica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-108.jpg",
+      "licenca": "Domínio público (PD-Art / PD-old)",
+      "fonte": "Wikimedia Commons",
+      "resolucao_original": {
+        "largura": 465,
+        "altura": 584
+      },
+      "sha256_original": "1d839f8842a953a079f8fb83516816814985b7bc9e853debc22fa17dc27a4319"
+    },
+    {
+      "arquivo": "assets/img/blog/originais/por-que-deus-permite-mal-no-mundo/cosmos.jpg",
+      "obra": "Gravura de Flammarion, L’Atmosphère: Météorologie populaire, p. 163",
+      "autor": "Artista desconhecido",
+      "data": "1888",
+      "acervo": "L’Atmosphère: Météorologie populaire",
+      "url_origem": "https://commons.wikimedia.org/wiki/File:Flammarion.jpg",
+      "licenca": "Domínio público (PD-Art / PD-old)",
+      "fonte": "Wikimedia Commons",
+      "resolucao_original": {
+        "largura": 3614,
+        "altura": 3027
+      },
+      "sha256_original": "2f9fb47bbe9d044e061aacfc7e782e2048f3686b85221c10adbbe45f6335785f"
     }
   ]
 }
