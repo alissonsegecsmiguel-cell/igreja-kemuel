@@ -97,5 +97,9 @@
     "provisorio": true,
     "atualizado_em": null
   },
-  "fuso": "America/Fortaleza"
+  "fuso": "America/Fortaleza",
+  "blog": {
+    "independente": true,
+    "indexar": true
+  }
 }

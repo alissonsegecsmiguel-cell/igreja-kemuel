@@ -86,7 +86,7 @@ export function postPage(post, posts, church) {
   const cover = post.capa ? `${site}/assets/img/blog/${post.slug}/capa-1600.webp` : `${site}/assets/brand/og-igreja-kemuel.png`;
   // Prévia 1200×630 em JPEG gerada pelo converter-post; sem ela, a imagem da marca.
   const og = post.og ? { image: `${site}/assets/img/blog/${post.slug}/og-1200x630.jpg`, alt: post.capa_legenda || post.titulo } : { image: `${site}/assets/brand/og-igreja-kemuel.png`, alt: 'Logo da Igreja Kemuel' };
-  const publisher = { '@type': 'Organization', name: church.nome, url: `${site}/`, logo: { '@type': 'ImageObject', url: `${site}/assets/brand/logo-empilhado-escuro.svg` } };
+  const publisher = { '@type': 'Organization', name: church.nome, url: `${site}${church.blog?.independente ? '/blog' : '/'}`, logo: { '@type': 'ImageObject', url: `${site}/assets/brand/logo-empilhado-escuro.svg` } };
   const author = post.autor === church.nome
     ? { '@type': 'Organization', name: church.nome, url: `${site}/` }
     : { '@type': 'Person', name: post.autor };
@@ -97,7 +97,7 @@ export function postPage(post, posts, church) {
   }, null, 2).replaceAll('<', '\\u003c').split('\n').map(l => `  ${l}`).join('\n');
   const crumbs = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: [['Início', `${site}/`], ['Blog', `${site}/blog`], [post.titulo, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
+    itemListElement: [...(church.blog?.independente ? [] : [['Início', `${site}/`]]), ['Blog', `${site}/blog`], [post.titulo, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
   }, null, 2).replaceAll('<', '\\u003c').split('\n').map(l => `  ${l}`).join('\n');
   const share = encodeURIComponent(`${post.titulo} ${url}`);
   const coverHtml = post.capa ? `
@@ -109,7 +109,7 @@ export function postPage(post, posts, church) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${esc(post.subtitulo)}">
-  <meta name="robots" content="${robots(church, post.exemplo === true)}">
+  <meta name="robots" content="${robots(church, post.exemplo === true, true)}">
   <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <title>${esc(title)}</title>
   <link rel="canonical" href="${url}">

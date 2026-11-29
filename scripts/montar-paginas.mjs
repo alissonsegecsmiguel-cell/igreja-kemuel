@@ -22,6 +22,7 @@ const partial = name => read(join(root, 'partials', name)).trimEnd();
 const church = loadData(root);
 
 function header(page) {
+  if (page === 'blog' && church.blog?.independente) return partial('header-blog.html');
   let html = partial('header.html');
   // Item ativo: o endereço limpo do menu é o nome do arquivo.
   html = html.replaceAll(`<a href="/${page}">`, `<a href="/${page}" aria-current="page">`);
@@ -34,7 +35,7 @@ function header(page) {
 const icons = page => page === '404' ? partial('head-icons.html').replaceAll('"assets/', '"/assets/') : partial('head-icons.html');
 
 function apply(html, block, content, file) {
-  const pattern = new RegExp(`(<!-- ${block}:start -->\\n)[\\s\\S]*?(\\n[ \\t]*<!-- ${block}:end -->)`);
+  const pattern = new RegExp(`(<!-- ${block}:start -->\\n)[\\s\\S]*?(\\n?[ \\t]*<!-- ${block}:end -->)`);
   if (!pattern.test(html)) throw new Error(`${file}: marcadores de ${block} não encontrados`);
   return html.replace(pattern, (_, start, end) => start + content + end);
 }
@@ -54,6 +55,7 @@ function symbols(html, file) {
 }
 
 function shared(html, file) {
+  if (html.includes('<!-- blog-navigation-demo:start -->')) html = apply(html, 'blog-navigation-demo', partial('header-blog.html').replace('k-header--blog', 'k-header--blog k-header--demo').replaceAll('menu-blog', 'menu-blog-demo') + '\n' + partial('footer-blog.html'), file);
   // Vídeos do discipulado: dados/videos.json; sem youtube_id, player de exemplo sem requisições externas.
   const video = videos.discipulado || {};
   if (html.includes('<!-- video-explicacao:start -->')) html = apply(html, 'video-explicacao', videoSlot(video.explicacao, 'explicacao'), file);
@@ -76,6 +78,7 @@ function shared(html, file) {
   html = apply(html, 'symbols', symbols(html, file), file);
   // Posts não têm o botão flutuante: o bloco só entra onde houver marcador.
   if (html.includes('<!-- whatsapp:start -->')) html = apply(html, 'whatsapp', partial('whatsapp.html'), file);
+  if ((file === 'blog.html' || file.startsWith('blog/')) && church.blog?.independente && church.contato.whatsapp.exemplo) html = html.replace(/<!-- whatsapp:start -->[\s\S]*?<!-- whatsapp:end -->/, '<!-- whatsapp:start -->\n<!-- whatsapp:end -->');
   html = apply(html, 'toast', partial('toast.html'), file);
   return fillData(html, church, file);
 }
@@ -92,7 +95,7 @@ for (const file of pages) {
   const before = read(join(root, file));
   let html = apply(before, 'icons', icons(page), file);
   html = apply(html, 'header', header(page), file);
-  html = apply(html, 'footer', partial('footer.html'), file);
+  html = apply(html, 'footer', partial(page === 'blog' && church.blog?.independente ? 'footer-blog.html' : 'footer.html'), file);
   html = fillHead(html, church, page, file);
   if (html.includes('<!-- jsonld:start -->')) html = apply(html, 'jsonld', jsonLd(church), file);
   outputs.push({ file, before, html: shared(html, file) });
@@ -108,7 +111,7 @@ for (const post of posts.filter(post => post.em_breve !== true)) {
   const before = existsSync(join(root, file)) ? read(join(root, file)) : '';
   let html = apply(postPage(post, posts, church), 'icons', partial('head-icons.html').replaceAll('"assets/', '"../assets/'), file);
   html = apply(html, 'header', header('blog'), file);
-  html = apply(html, 'footer', partial('footer.html'), file);
+  html = apply(html, 'footer', partial(church.blog?.independente ? 'footer-blog.html' : 'footer.html'), file);
   outputs.push({ file, before, html: shared(html, file) });
 }
 const index = 'dados/posts.json';
@@ -126,10 +129,10 @@ outputs.push({ file: 'robots.txt', before: existsSync(join(root, 'robots.txt')) 
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: church.fuso || 'America/Fortaleza' }).format(new Date());
 const git = args => { try { return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return ''; } };
 const lastmod = ({ file, html }) => git(['show', `HEAD:${file}`]).replace(/\r\n/g, '\n') === html ? git(['log', '-1', '--format=%cs', '--', file]).trim() || today : today;
-const listed = outputs.filter(o => /^[^/]+\.html$/.test(o.file) && o.file !== '404.html')
+const listed = outputs.filter(o => /^[^/]+\.html$/.test(o.file) && o.file !== '404.html' && (o.file === 'blog.html' ? (church.blog?.indexar ?? church.site.indexar) : church.site.indexar))
   .sort((a, b) => Number(b.file === 'index.html') - Number(a.file === 'index.html'))
   .map(o => ({ loc: pageUrl(church, o.file.replace(/\.html$/, '')), lastmod: lastmod(o) }))
-  .concat(posts.filter(post => post.em_breve !== true && post.exemplo !== true).map(post => ({ loc: `${church.site.url}${post.url}`, lastmod: post.atualizado || post.data })));
+  .concat(posts.filter(post => (church.blog?.indexar ?? church.site.indexar) && post.em_breve !== true && post.exemplo !== true).map(post => ({ loc: `${church.site.url}${post.url}`, lastmod: post.atualizado || post.data })));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 outputs.push({ file: 'sitemap.xml', before: existsSync(join(root, 'sitemap.xml')) ? read(join(root, 'sitemap.xml')) : '', html: sitemap });
 

@@ -113,8 +113,9 @@ export function fillData(html, d, file) {
 }
 
 // Indexação: um único interruptor em dados/igreja.json (site.indexar). 404 e posts de exemplo nunca entram.
-export function robots(d, never = false) {
-  return d.site.indexar === true && !never ? 'index, follow' : 'noindex, nofollow';
+export function robots(d, never = false, blog = false) {
+  const index = blog ? (d.blog?.indexar ?? d.site.indexar) : d.site.indexar;
+  return index === true && !never ? 'index, follow' : 'noindex, nofollow';
 }
 
 // Endereço limpo e absoluto: a home com barra, as demais sem .html e sem barra final.
@@ -147,7 +148,7 @@ export function fillHead(html, d, page, file) {
   set(/(<title>)[^<]*(<\/title>)/, escape(title));
   const description = info.descricao.replace('{cultos}', cultosFrase(d));
   set(/(<meta name="description" content=")[^"]*(")/, escape(description));
-  set(/(<meta name="robots" content=")[^"]*(")/, robots(d, page === '404'));
+  set(/(<meta name="robots" content=")[^"]*(")/, robots(d, page === '404', page === 'blog'));
   set(/(<meta property="og:title" content=")[^"]*(")/, escape(title));
   set(/(<meta property="og:description" content=")[^"]*(")/, escape(description));
   // Canonical logo depois do título; a 404 não tem endereço próprio.
