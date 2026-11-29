@@ -23,7 +23,7 @@ function parse(source, file) {
 }
 
 const longDate = iso => new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
-const words = text => (text.replace(/[#>*_!\[\]()"|]/g, ' ').match(/\S+/g) || []).length;
+const words = text => (text.replace(/<[^>]+>/g, ' ').replace(/[#>*_!\[\]()"|]/g, ' ').match(/\S+/g) || []).length;
 
 export async function loadPosts(root) {
   const dir = join(root, 'conteudo', 'blog');
@@ -80,6 +80,8 @@ function related(post, posts) {
 }
 
 export function postPage(post, posts, church) {
+  const summary = post.subtitulo || post.resumo || '';
+  const description = summary.length > 160 ? summary.slice(0, 160).replace(/\s+\S*$/, '') + '…' : summary;
   const site = church.site.url;
   const url = `${site}${post.url}`;
   const title = `${post.titulo} · ${church.nome} · ${church.cidade}, ${church.uf}`;
@@ -91,7 +93,7 @@ export function postPage(post, posts, church) {
     ? { '@type': 'Organization', name: church.nome, url: `${site}/` }
     : { '@type': 'Person', name: post.autor };
   const ld = JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.titulo, description: post.subtitulo,
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.titulo, description,
     datePublished: post.data, dateModified: post.atualizado || post.data, author, publisher,
     image: [cover, ...(post.og ? [og.image] : [])], mainEntityOfPage: { '@type': 'WebPage', '@id': url }, inLanguage: 'pt-BR'
   }, null, 2).replaceAll('<', '\\u003c').split('\n').map(l => `  ${l}`).join('\n');
@@ -108,7 +110,7 @@ export function postPage(post, posts, church) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${esc(post.subtitulo)}">
+  <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${robots(church, post.exemplo === true, true)}">
   <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <title>${esc(title)}</title>
@@ -117,13 +119,13 @@ export function postPage(post, posts, church) {
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="${esc(church.nome)}">
   <meta property="og:title" content="${esc(title)}">
-  <meta property="og:description" content="${esc(post.subtitulo)}">
+  <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${og.image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${esc(og.alt)}">
-${twitterTags('  ', { title, description: post.subtitulo, image: og.image, alt: og.alt })}
+${twitterTags('  ', { title, description, image: og.image, alt: og.alt })}
   <!-- icons:start -->
 x
   <!-- icons:end -->

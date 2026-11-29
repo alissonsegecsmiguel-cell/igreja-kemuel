@@ -120,7 +120,7 @@ const searchFile = 'dados/busca.json';
 outputs.push({ file: searchFile, before: existsSync(join(root, searchFile)) ? read(join(root, searchFile)) : '', html: searchIndex(posts) });
 mkdirSync(join(root, 'blog'), { recursive: true });
 for (const output of outputs) {
-  if (output.file.endsWith('.html')) output.html = optimizeDelivery(output.html, output.file);
+  if (output.file.endsWith('.html')) output.html = optimizeDelivery(output.html, output.file).replace(/^[ \t]+$/gm, '');
 }
 
 // robots.txt libera tudo: quem esconde página é o meta robots (o Google precisa ler a página para ver o noindex).

@@ -158,6 +158,10 @@ async function convert(file) {
 }
 
 const args = process.argv.slice(2);
+if (args[0] === '--literal-docx') {
+  await (await import('./docx-literal.mjs')).convertLiteral(root, args);
+  process.exit(0);
+}
 const inbox = join(root, 'textos-blog');
 const files = args.includes('--todos')
   ? readdirSync(inbox).filter(f => /\.(md|docx)$/i.test(f) && !/^leiame/i.test(f) && statSync(join(inbox, f)).isFile()).map(f => join(inbox, f))

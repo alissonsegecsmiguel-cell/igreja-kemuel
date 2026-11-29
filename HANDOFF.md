@@ -2,6 +2,8 @@
 
 ## 1. Última sessão
 
+- 29/11/2026, tarefa23 parte3: publicado no código o primeiro artigo real “Por que Deus permite mal no mundo?”, de Alisson Segecs, data29/11/2026. Conversor --literal-docx usa AST do Pandoc e confere estilo838 no XML: 61 blocos incluindo título, cinco H2 (o quinto é “Suficiente para alguns, insuficiente para quem quer se aprofundar.”), citações e itens1–3 continuam parágrafos. Texto normalizado e negrito por caractere do corpo idênticos ao DOCX aprovado. Subtítulo vazio; resumo/meta vêm literalmente do primeiro parágrafo. Validação de temas passou a aceitar os seis solicitados e sinônimos existentes, sem limite artificial de quatro (decidido sem o Alisson, revisar). Fonte DOCX inalterada e fora do Git.
+
 - 29/11/2026, tarefa23 parte2: removidos cinco posts fictícios, dez itens em breve, páginas e imagens exclusivas após busca de referências por arquivo. Backup local em relatorios/fila/23/remocoes.zip e inventário de remoções. Créditos compartilhados com Materiais/Contribua preservados. Componentes aceitam zero, um, dois a quatro ou cinco posts; portal com menos de três esconde filtros/recomendados, busca preservada. Índices e sitemap regenerados; catálogo vazio existe só neste commit intermediário, sem push.
 
 - 11/11/2026 (Claude Code, encerramento da fila): tarefas 21 (0b8a79b) e 22 (e1d09bc) concluídas, publicadas e conferidas; nenhuma tarefa no Backlog nesta rodada. Próximo passo: revisão do Alisson das decisões “revisar” e das pendências do item 6.
