@@ -2,9 +2,13 @@
 
 ## 1. Última sessão
 
+- Validação da tarefa23 em29/11/2026: home, /blog e artigo em1440/1024/760/390px, sem overflow/erros no console. Busca por tema, busca vazia, reset e menu mobile passaram. Grade de2/3/4/5 posts simulada localmente sem publicar dados fictícios.385 hrefs internos válidos; sitemap só/blog e artigo; demais páginas noindex e site.indexar:false. DOCX×HTML:61blocos, texto e negrito por caractere idênticos. Otimizador repetido sem diff e montagem idempotente. Lighthouse mobile local, medianas de3: /blog91, LCP3328ms, TBT135ms, CLS0,010; artigo89, LCP3169ms, TBT232ms, CLS0,004. Sem exigência de95 nesta tarefa. Nenhuma credencial/dado privado adicionado; nome de autor é o explicitamente autorizado. Conferência publicada após push ainda a registrar.
+
+- 29/11/2026, tarefa23 parte5: k-author adicionado ao fim do artigo e documentado no manual. dados/autores.json contém o nome autorizado Alisson Segecs e foto:null; círculo de 64px com AS, sem biografia/cargo/links. O nome continua no topo e no JSON-LD como Person; publisher permanece Igreja Kemuel. Revisão corrigiu a grade filtrada de um artigo e acrescentou três colunas para três posts sem espaço vazio. A contagem documental de H2 foi corrigida para seis após recontar o XML, sem alteração do texto. Também encontrou uma classe de botão inexistente no novo rodapé; corrigida no partial para k-button--secondary sobre fundo escuro existente, sem estilo novo; evita o branco sobre branco causado pela regra de links do rodapé. Blog independente tem somente links para /blog, artigos, mapa e redes oficiais; WhatsApp de exemplo oculto em qualquer largura.
+
 - 29/11/2026, tarefa23 parte4: capa de William Blake (Jó, 1825–26) e três ilustrações históricas: Adão e Eva de Dürer (1504), macieira de Köhler (1897) e cosmos de Flammarion (1888). Downloads individuais da Wikimedia com identificação honesta retornaram HTTP200; originais, dimensões e SHA-256 nos créditos. Obras do Met via Commons CC0; herbário e cosmos em domínio público/PD-Art. A página do Met respondeu429 e não houve insistência. Capas/cards WebP, AVIF e OG1200×630 no padrão existente; otimizador aplicado. Macieira de465px não ampliada, com variante k-article__figure--natural documentada (decidido sem o Alisson, revisar). Comparação dos61blocos e negritos continua idêntica após inserir as figuras, sem alteração no texto aprovado.
 
-- 29/11/2026, tarefa23 parte3: publicado no código o primeiro artigo real “Por que Deus permite mal no mundo?”, de Alisson Segecs, data29/11/2026. Conversor --literal-docx usa AST do Pandoc e confere estilo838 no XML: 61 blocos incluindo título, cinco H2 (o quinto é “Suficiente para alguns, insuficiente para quem quer se aprofundar.”), citações e itens1–3 continuam parágrafos. Texto normalizado e negrito por caractere do corpo idênticos ao DOCX aprovado. Subtítulo vazio; resumo/meta vêm literalmente do primeiro parágrafo. Validação de temas passou a aceitar os seis solicitados e sinônimos existentes, sem limite artificial de quatro (decidido sem o Alisson, revisar). Fonte DOCX inalterada e fora do Git.
+- 29/11/2026, tarefa23 parte3: publicado no código o primeiro artigo real “Por que Deus permite mal no mundo?”, de Alisson Segecs, data29/11/2026. Conversor --literal-docx usa AST do Pandoc e confere estilo838 no XML: 61 blocos incluindo título, seis H2: os quatro indicados e dois trechos com o mesmo estilo (“Nos próximos parágrafos vou lhe trazer como pode ser respondida essa pergunta.” e “Suficiente para alguns, insuficiente para quem quer se aprofundar.”), citações e itens1–3 continuam parágrafos. Texto normalizado e negrito por caractere do corpo idênticos ao DOCX aprovado. Subtítulo vazio; resumo/meta vêm literalmente do primeiro parágrafo. Validação de temas passou a aceitar os seis solicitados e sinônimos existentes, sem limite artificial de quatro (decidido sem o Alisson, revisar). Fonte DOCX inalterada e fora do Git.
 
 - 29/11/2026, tarefa23 parte2: removidos cinco posts fictícios, dez itens em breve, páginas e imagens exclusivas após busca de referências por arquivo. Backup local em relatorios/fila/23/remocoes.zip e inventário de remoções. Créditos compartilhados com Materiais/Contribua preservados. Componentes aceitam zero, um, dois a quatro ou cinco posts; portal com menos de três esconde filtros/recomendados, busca preservada. Índices e sitemap regenerados; catálogo vazio existe só neste commit intermediário, sem push.
 
@@ -108,7 +112,7 @@
 
 - Tipografia opção A publicada: três famílias, escala única e fontes reduzidas, sem Anton. Combinação definida pelos papéis da Newsreader, com base Outfit/Public Sans e exceções para posts e Bíblia. Manifesto Contribua preservado com os dois papéis da Newsreader, aguardando decisão conforme pendências abaixo.
 
-- Portal do blog com busca, cinco textos de exemplo e dez em breve; Materiais com catálogo editorial, apostila 01 real e cinco exemplos; Contribua com manifesto, metas fictícias e PIX ainda marcado. A inicial usa as mesmas fontes de dados/componentes.
+- Portal do blog com busca e um artigo real aprovado: “Por que Deus permite mal no mundo?”. Cinco textos fictícios e dez em breve removidos. Blog independente e indexação autorizada só para /blog e posts reais; demais páginas seguem em revisão/noindex. Materiais mantém catálogo editorial, apostila01 e exemplos; Contribua mantém manifesto, metas fictícias e PIX marcado. A inicial usa as mesmas fontes de dados/componentes.
 
 - Repositório conectado ao GitHub, só branch main. Todo push vai para o ar.
 - Blog e Materiais e cursos ainda têm partes provisórias, no menu. /discipulado contém dez lições, FAQ pendente de confirmação e apostila de exemplo para download; o catálogo já tem o item 01 real.
@@ -148,10 +152,10 @@
 
 - Lista real de materiais/PDFs para substituir exemplos 02–05; plataforma e link do curso do item 06. Preservar a apostila real 01.
 
-- Escrever/aprovar os dez artigos em breve. Avaliar Vercel Web Analytics para uma futura lista “Mais lidas”; por enquanto os Recomendados são escolha editorial manual, sem rastreamento.
+- Definir próximos artigos reais e frequência; dez itens em breve fictícios removidos na tarefa23. Recomendados continuam escolha editorial manual, sem rastreamento.
 
 - Revisão da apostila: a lição 10 traz história e doutrinas da Comunidade Batista Cristã, de Vila Velha, ES; substituir pela história e posições da Kemuel. Confirmar crédito ou autorização do texto de origem e crédito ou permissão das traduções RC e BLH. Confirmar dia/horário dos encontros e as três respostas do “Como funciona”.
-- Aprovação do pastor sobre os 5 textos de exemplo do blog.
+- Foto opcional do autor para substituir AS no artigo, se o Alisson desejar; os cinco textos fictícios foram removidos.
 - Número do endereço da sede (hoje [número] visível no site).
 - Confirmar se há congregações em outras cidades.
 - Corrigir a ficha do Google da igreja, se algum dado estiver diferente.
@@ -191,6 +195,10 @@
 - Organização dos quatro estudos locais: primeiro nível com design system renomeado, notas.md e arquivos/; cópias de segurança e diagnóstico preservados localmente.
 
 ## 8. Decisões registradas
+
+- Tarefa23: /blog e primeiro artigo real com index, follow por autorização expressa; site.indexar permanece false, demais páginas em revisão noindex. Modo independente no mesmo domínio, sem subdomínio; header/footer próprios em partials. Cinco posts de exemplo, dez itens em breve e 120 imagens exclusivas removidos após auditoria individual, com backup local.
+- Conversão literal por Pandoc/estilo838 do XML: seis H2, incluindo os dois trechos adicionais com o mesmo estilo; nenhum parágrafo, negrito ou pontuação reescrito. Temas aceitam pelo menos dois, sem limite de quatro, para incluir os seis pedidos e sinônimos (decidido sem o Alisson, revisar).
+- As cinco partes têm commits próprios, enviados juntas após testes integrais para evitar catálogo fictício indexado ou vazio durante os commits intermediários (decidido sem o Alisson, revisar). Macieira em domínio público preservada na resolução 465px sem ampliação (decidido sem o Alisson, revisar).
 
 - Tarefa 22: dados/busca.json indexa só os posts do blog e não tem resultado “apostila”; não foi criada indexação de páginas para não abrir frente nova. Fica para o Alisson decidir se a busca do blog deve encontrar páginas. (decidido sem o Alisson, revisar)
 - Tarefa 22: a miniatura da capa no download usa alt vazio, porque a frase e o botão ao lado já dizem o que é. (decidido sem o Alisson, revisar)
@@ -338,7 +346,7 @@
 - [ ] Links reais de WhatsApp, redes e mapa conferidos.
 - [ ] Dobra "Para sua caminhada" só visível com pelo menos 3 posts e 3 materiais reais.
 - [ ] Só ficam no menu as páginas com conteúdo real. Páginas ainda provisórias saem do menu no lançamento e voltam quando tiverem conteúdo.
-- [ ] Aprovar ou substituir os 5 posts de exemplo e remover os avisos e os selos EXEMPLO.
+- [x] Cinco posts fictícios removidos; primeiro artigo real aprovado publicado na tarefa23, sem selo EXEMPLO.
 - [ ] Teste completo em 1440 px e 390 px.
 
 ### Checklist de lançamento no Google (tarefa 19)
@@ -359,7 +367,7 @@ Para lançar no Google, trocar site.indexar para true em dados/igreja.json e rod
 1. Primeira vez no computador: npm install --prefix scripts (instala mammoth, marked e sharp, só para desenvolvimento).
 2. Copie o modelo-post.docx (ou um .md com as mesmas convenções) para textos-blog/, preencha e coloque as imagens na mesma pasta ou em textos-blog/imagens/. Confira a licença de cada imagem e registre em dados/creditos-imagens.json.
 3. Converta: node scripts/converter-post.mjs textos-blog/arquivo.docx. Confira conteudo/blog/[slug].md e as imagens em assets/img/blog/[slug]/.
-4. O conversor gera também capa-card-600/900/1400.webp a partir do original, sem ampliação; manter os créditos/licenças ao publicar. Informe de 2 a 4 temas no campo Temas: (separados por vírgula) do rascunho ou no array temas do front matter. Monte: node scripts/montar-paginas.mjs (gera blog/[slug].html, dados/posts.json e dados/busca.json; rodar de novo não muda nada).
+4. O conversor gera também capa-card-600/900/1400.webp a partir do original, sem ampliação; manter os créditos/licenças ao publicar. Informe pelo menos 2 temas distintos no campo Temas: (separados por vírgula) do rascunho ou no array temas do front matter. Monte: node scripts/montar-paginas.mjs (gera blog/[slug].html, dados/posts.json e dados/busca.json; rodar de novo não muda nada).
 5. Abra o post por servidor local, em 1440 px e 390 px, e confira texto, capa, legenda e crédito.
 6. Atualize o HANDOFF e faça commit e push dos arquivos do post (conteudo/, blog/, assets/img/blog/, dados/posts.json, dados/busca.json e dados/creditos-imagens.json), nunca de textos-blog/.
 
@@ -381,7 +389,13 @@ Para lançar no Google, trocar site.indexar para true em dados/igreja.json e rod
 
 ## 13. Como manter a busca
 
-1. Cada post completo ou em breve tem 2 a 4 temas coerentes no front matter, como array JSON; a montagem valida. Revisar os temas ao publicar um texto novo e testar os atalhos de momento. Atalho sem post relacionado não aparece.
+1. Cada post completo tem pelo menos 2 temas coerentes no front matter, como array JSON; a montagem valida. Revisar os temas ao publicar um texto novo e testar os atalhos de momento. Atalho sem post relacionado não aparece.
 2. Acrescentar palavras do dia a dia e seus temas em dados/sinonimos.json, com grafia natural; a busca normaliza. Não incluir dados de visitantes nem registrar consultas. dados/livros-biblia.json contém os 66 livros, nomes sem acento e abreviações; preservar a ambiguidade de Jo e testar capítulos/intervalos ao alterar.
 3. Rodar node scripts/montar-paginas.mjs duas vezes. Nunca editar dados/posts.json ou dados/busca.json à mão. Texto completo só de posts publicados; em breve tem apenas metadados, sem leitura/link. Os três JSONs de busca são públicos e não podem conter rascunhos nem dados privados.
 4. Conferir erro de digitação, sinônimo, passagem e termo só do corpo em 1440/390; teclado nas sugestões (setas, Enter e Esc), caso vazio e WhatsApp de exemplo até número oficial. Publicar somente os arquivos revisados com HANDOFF atualizado.
+
+## 14. Autoria e blog independente
+
+- Para incluir foto do autor, salvar assets/img/autores/alisson-segecs.webp, preencher foto com esse caminho em dados/autores.json e montar novamente. Nome e foto só nesse JSON; null mostra AS. A montagem valida arquivo e caminho; --author-avatar-size mantém 64px sem deslocamento de layout.
+- Para sair do modo independente no lançamento, definir blog.independente:false em dados/igreja.json e montar novamente. site.indexar continua false até autorização específica. blog.indexar:true já foi expressamente autorizado para /blog e posts reais, não para o restante.
+- Conversão deste DOCX literal: node scripts/converter-post.mjs --literal-docx referencias/blog-artigos/por-que-deus-permite-mal-no-mundo.docx --metadata [JSON público de metadados] --pandoc [executável pandoc]. Conferir texto e negritos com o XML antes de publicar. Não reconverter sem preservar o front matter de imagens e as figuras inseridas.

@@ -10,6 +10,7 @@ Regras fixas do projeto do site da Igreja Kemuel.
 - O projeto usa apenas a branch main. Commit e push da main ao final de toda tarefa, para o HANDOFF sempre ir para o GitHub.
 - A Vercel está conectada à main. Todo push na main vai para o ar em igrejakemuel.com.br.
 - O index.html é a página principal em construção, com marcadores entre colchetes visíveis e meta robots noindex até o lançamento.
+- Exceção expressa autorizada na tarefa 23: blog.indexar=true libera somente /blog e posts reais (exemplo:false); site.indexar permanece false. blog.independente=true aplica navegação própria sem páginas em revisão. Na aprovação do site completo, blog.independente=false restaura a navegação geral; site.indexar só muda com autorização de lançamento.
 - Os tokens e estilos compartilhados ficam em arquivos próprios (por exemplo assets/css/), nunca só dentro do design_system.html, porque ele não vai para o ar.
 - Tipografia oficial (opção A, tarefa 11): Outfit 600/800 para títulos e números; Public Sans 400/600 para texto curto e interface; Newsreader 300/400, itálico 400 e 600 somente nos títulos de post. Lettering vazado: derivado Outfit Kemuel Static 800. Anton removida. Esta decisão substitui as regras anteriores de quatro famílias.
 - Combinação tipográfica: a base de toda dobra é Outfit (títulos e números) com Public Sans (texto e interface).

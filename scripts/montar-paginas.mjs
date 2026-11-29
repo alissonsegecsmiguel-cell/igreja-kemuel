@@ -13,6 +13,7 @@ import { blogPortal } from './blog-portal.mjs';
 import { loadGoals, giveSections } from './contribua.mjs';
 import { searchIndex } from './busca.mjs';
 import { prepareAssets } from './performance.mjs';
+import { loadAuthors, authorCard } from './autores.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const optimizeDelivery = await prepareAssets(root);
@@ -55,6 +56,7 @@ function symbols(html, file) {
 }
 
 function shared(html, file) {
+  if (html.includes('<!-- author-demo:start -->')) html = apply(html, 'author-demo', authorCard(authors['alisson-segecs']), file);
   if (html.includes('<!-- blog-navigation-demo:start -->')) html = apply(html, 'blog-navigation-demo', partial('header-blog.html').replace('k-header--blog', 'k-header--blog k-header--demo').replaceAll('menu-blog', 'menu-blog-demo') + '\n' + partial('footer-blog.html'), file);
   // Vídeos do discipulado: dados/videos.json; sem youtube_id, player de exemplo sem requisições externas.
   const video = videos.discipulado || {};
@@ -84,6 +86,7 @@ function shared(html, file) {
 }
 
 const posts = await loadPosts(root);
+const authors = loadAuthors(root);
 const videos = loadVideos(root);
 const materials = loadMaterials(root);
 const verse = JSON.parse(read(join(root, 'dados', 'versiculos.json'))).blog;
@@ -109,7 +112,7 @@ outputs.push({ file: manual, before, html: shared(before, manual) });
 for (const post of posts.filter(post => post.em_breve !== true)) {
   const file = `blog/${post.slug}.html`;
   const before = existsSync(join(root, file)) ? read(join(root, file)) : '';
-  let html = apply(postPage(post, posts, church), 'icons', partial('head-icons.html').replaceAll('"assets/', '"../assets/'), file);
+  let html = apply(postPage(post, posts, church, authors), 'icons', partial('head-icons.html').replaceAll('"assets/', '"../assets/'), file);
   html = apply(html, 'header', header('blog'), file);
   html = apply(html, 'footer', partial(church.blog?.independente ? 'footer-blog.html' : 'footer.html'), file);
   outputs.push({ file, before, html: shared(html, file) });

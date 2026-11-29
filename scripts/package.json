@@ -5,6 +5,7 @@
   "type": "module",
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "jszip": "^3.10.2",
     "lightningcss": "^1.33.0",
     "mammoth": "^1.13.0",
     "marked": "^18.2.0",

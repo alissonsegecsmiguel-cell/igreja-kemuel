@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { robots, twitterTags } from './dados-igreja.mjs';
 import { readingCallout } from './blog-callout.mjs';
+import { authorCard } from './autores.mjs';
 
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const CSP = "default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
@@ -79,7 +80,7 @@ function related(post, posts) {
   return [...same, ...others.filter(p => !same.includes(p))].slice(0, 3);
 }
 
-export function postPage(post, posts, church) {
+export function postPage(post, posts, church, authors = {}) {
   const summary = post.subtitulo || post.resumo || '';
   const description = summary.length > 160 ? summary.slice(0, 160).replace(/\s+\S*$/, '') + '…' : summary;
   const site = church.site.url;
@@ -160,6 +161,7 @@ ${post.html.trim()}
       </div>
 ${post.referencia ? `      <p class="k-article__reference">Texto base: ${esc(post.referencia)}</p>\n` : ''}      <footer class="k-article__footer">
         <div class="k-article__share"><p class="k-article__label">Compartilhar</p><button class="k-article__link" type="button" data-share-copy data-url="${url}">Copiar link</button><a class="k-article__link" href="https://wa.me/?text=${share}" target="_blank" rel="noopener noreferrer">WhatsApp<span class="k-sr-only"> (abre em nova aba)</span></a></div>
+        ${authorCard(Object.values(authors).find(author => author.nome === post.autor))}
         ${reading ? `<nav class="k-article__related" aria-labelledby="leia-tambem"><h2 class="k-article__label" id="leia-tambem">Leia também</h2><ul>${reading}</ul></nav>` : ''}
       </footer>
     </article>
@@ -207,7 +209,7 @@ export function blogFeature(posts, prefixo = 'assets/', id = 'caminhada') {
       + `<p class="k-blog-card__summary">${esc(p.subtitulo || p.resumo || '')}</p>`
       + `${readingCallout(p)}</div></a></li>`;
   }).join('');
-  return `        <div class="k-blog${live.length === 1 ? ' k-blog--single' : live.length < 5 ? ' k-blog--compact' : ''}" data-blog>
+  return `        <div class="k-blog${live.length === 1 ? ' k-blog--single' : live.length < 5 ? ' k-blog--compact' : ''}${live.length === 3 ? ' k-blog--three' : ''}" data-blog>
           <header class="k-blog-header">
             <h2 class="k-blog-header__title" id="${id}-titulo">Reflexões para levar a fé aos <em>outros dias da semana</em><span class="k-blog-header__dot">.</span></h2>
             <div class="k-blog-header__aside">
