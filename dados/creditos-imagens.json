@@ -97,7 +97,8 @@
         "largura": 465,
         "altura": 584
       },
-      "sha256_original": "1d839f8842a953a079f8fb83516816814985b7bc9e853debc22fa17dc27a4319"
+      "sha256_original": "1d839f8842a953a079f8fb83516816814985b7bc9e853debc22fa17dc27a4319",
+      "uso": "Arquivo histórico: prancha colorida substituída no artigo por curadoria visual; não exibida."
     },
     {
       "arquivo": "assets/img/blog/originais/por-que-deus-permite-mal-no-mundo/cosmos.jpg",
@@ -113,6 +114,24 @@
         "altura": 3027
       },
       "sha256_original": "2f9fb47bbe9d044e061aacfc7e782e2048f3686b85221c10adbbe45f6335785f"
+    },
+    {
+      "arquivo": "assets/img/blog/originais/por-que-deus-permite-mal-no-mundo/arvore-frutifera-blake.jpg",
+      "obra": "Thenot Under a Fruit Tree, from Thornton’s Pastorals of Virgil",
+      "autor": "William Blake",
+      "data": "1821",
+      "acervo": "The Metropolitan Museum of Art, 31.87.14, Harris Brisbane Dick Fund, 1931",
+      "url_origem": "https://commons.wikimedia.org/wiki/File:Thenot%20Under%20a%20Fruit%20Tree%2C%20from%20Thornton%27s%20Pastorals%20of%20Virgil%20MET%20DP816867.jpg",
+      "url_acervo": "https://www.metmuseum.org/art/collection/search/383527",
+      "licenca": "CC0 1.0 — Met Open Access",
+      "fonte": "Wikimedia Commons",
+      "credito": "William Blake, Thenot Under a Fruit Tree, from Thornton’s Pastorals of Virgil, 1821. The Metropolitan Museum of Art, 31.87.14, Harris Brisbane Dick Fund, 1931. CC0 / Met Open Access, via Wikimedia Commons.",
+      "resolucao_original": {
+        "largura": 4000,
+        "altura": 1924
+      },
+      "sha256_original": "b469d694b23728637c0f2a975c63df2c9822553ed9b4884dd20ca7d7adee477b",
+      "tratamento": "Redimensionamento sem recorte ou ampliação; cores originais de tinta sobre papel, sem filtros CSS ou geração por IA."
     }
   ]
 }

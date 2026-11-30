@@ -89,7 +89,7 @@ capa_credito: "William Blake, Satan Smiting Job with Boils, Illustrations of the
 
 <h2>Deus é bom e pronto.</h2>
 
-<figure class="k-article__figure k-article__figure--natural"><img src="../assets/img/blog/por-que-deus-permite-mal-no-mundo/macieira-960.webp" width="465" height="584" alt="Ramos de macieira com flores, frutos e detalhes das sementes." loading="lazy" decoding="async"><figcaption>Ramos de macieira com flores, frutos e detalhes das sementes.<span class="k-article__credit">Franz Eugen Köhler, Malus domestica, Köhler’s Medizinal-Pflanzen, prancha 108, 1897. Köhler’s Medizinal-Pflanzen. Domínio público (PD-Art / PD-old), via Wikimedia Commons.</span></figcaption></figure>
+<figure class="k-article__figure"><img src="../assets/img/blog/por-que-deus-permite-mal-no-mundo/arvore-frutifera-blake-960.webp" width="960" height="462" alt="Dois pastores sentados sob árvores, com frutos à esquerda e ovelhas ao fundo." loading="lazy" decoding="async"><figcaption>Pastores sob uma árvore frutífera.<span class="k-article__credit">William Blake, Thenot Under a Fruit Tree, from Thornton’s Pastorals of Virgil, 1821. The Metropolitan Museum of Art, 31.87.14, Harris Brisbane Dick Fund, 1931. CC0 / Met Open Access, via Wikimedia Commons.</span></figcaption></figure>
 
 <p>Você pode insistir na sua pergunta, e querer mais respostas. “Se Deus é todo-poderoso, e preza pelo livre-arbítrio, então ele criou o mal.”</p>
 

@@ -18,7 +18,7 @@ copyFileSync(join(source, 'blake-job.jpg'), join(master, 'capa-card-original.jpg
 for (const width of [600, 900, 1400]) await sharp(input).resize({ width, withoutEnlargement: true }).webp({ quality: 84, effort: 6 }).toFile(join(dir, `capa-card-${width}.webp`));
 for (const width of [480, 960, 1600]) await sharp(input).resize({ width, height: Math.round(width * 2 / 3), fit: 'cover' }).webp({ quality: 80, effort: 6 }).toFile(join(dir, `capa-${width}.webp`));
 await sharp(input).resize({ width: 1200, height: 630, fit: 'cover' }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(dir, 'og-1200x630.jpg'));
-for (const name of ['adao-e-eva', 'macieira', 'cosmos']) {
+for (const name of ['adao-e-eva', 'arvore-frutifera-blake', 'cosmos']) {
   const data = readFileSync(join(source, name + '.jpg'));
   copyFileSync(join(source, name + '.jpg'), join(originals, name + '.jpg'));
   await sharp(data).resize({ width: 960, withoutEnlargement: true }).webp({ quality: 72, effort: 6 }).toFile(join(dir, name + '-960.webp'));
