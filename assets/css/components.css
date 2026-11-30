@@ -1118,7 +1118,9 @@ textarea.k-input { resize: vertical; min-height: var(--textarea-min-height); }
 /* Tipografia opção A: papéis canônicos, compartilhados por todas as páginas. */
 body { font-synthesis: none; }
 strong, b { font-weight: var(--weight-semibold); }
-.k-article__body :is(strong,b), .k-bible-pages__page :is(strong,b), .k-editorial__opening strong { font-weight: var(--weight-regular); }
+.k-article__body :is(strong,b) { font-weight: var(--weight-semibold); }
+.k-article__body .k-article__emphasis { color: var(--color-red-hover); }
+.k-bible-pages__page :is(strong,b), .k-editorial__opening strong { font-weight: var(--weight-regular); }
 :is(span.k-label,.k-label,.k-eyebrow,.k-section-number,.k-article__category,.k-article__label,.k-blog-card__meta,.k-blog-note__text,.k-collage-cover__tag,.k-collage-cover__badge,.k-story-stage__caption,figcaption) { font-family: var(--font-body); font-size: var(--text-caption); font-weight: var(--weight-semibold); line-height: var(--leading-label); letter-spacing: var(--tracking-label); text-transform: var(--case-label); }
 .k-article :is(.k-article__cover,.k-article__figure) figcaption, .k-verse figcaption, .k-give-quote figcaption { font-family: var(--font-body); font-size: var(--text-caption); font-weight: var(--weight-semibold); line-height: var(--leading-label); letter-spacing: var(--tracking-label); text-transform: var(--case-label); }
 :is(.k-section-heading,.k-spec-section__intro) > p:not(.k-eyebrow,.k-section-number), .k-materials-header__bottom p, .k-timeline__lead { font-family: var(--font-body); font-weight: var(--weight-regular); font-size: var(--text-body-lg); line-height: var(--leading-body); }

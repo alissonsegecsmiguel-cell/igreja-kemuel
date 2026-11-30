@@ -21,7 +21,7 @@ capa_credito: "William Blake, Satan Smiting Job with Boils, Illustrations of the
 
 <p>Pois eu digo sempre que desconfie do pastor, padre, teólogo ou filósofo que traga a resposta para essa pergunta de forma 100% certa.</p>
 
-<p><strong>Não existe resposta definitiva, mas há teses</strong> — e muitas delas podem ser suficientes para você.</p>
+<p><strong class="k-article__emphasis">Não existe resposta definitiva, mas há teses</strong> — e muitas delas podem ser suficientes para você.</p>
 
 <p>Nos próximos parágrafos vou lhe trazer como pode ser respondida essa pergunta.</p>
 
@@ -61,7 +61,7 @@ capa_credito: "William Blake, Satan Smiting Job with Boils, Illustrations of the
 
 <p>Os cristãos, nossos irmãos, também têm sua culpa, também seguem a mesma linha. Amam Deus por sua cartilha: “não irei para o inferno, terei muito, me salvará de situações difíceis”. Por um momento tudo bem, afinal, “a ovelha perdida é a que o pastor MAIS correrá atrás” — mas depois de salvo, seja uma ou centenas de vezes, <strong>amar a Deus apenas pelas consequências da salvação fará que, quando não houver mais essas razões, deixe de amá-lo.</strong></p>
 
-<p><strong>Escolhemos o cristianismo pela graça, e não por suas obras em nossa vida</strong>; essas últimas são as consequências.</p>
+<p><strong class="k-article__emphasis">Escolhemos o cristianismo pela graça, e não por suas obras em nossa vida</strong>; essas últimas são as consequências.</p>
 
 <p>Ame a criação de Deus por inteiro, assim como o marido ama sua mulher (vice-versa) irracionalmente — só assim poderá transformar o mal em algo mais próximo de Cristo, mesmo que a perfeição seja só na vida eterna. Impossível evangelizar amando apenas os convertidos; precisa amar a criação como um todo para também chegar naqueles perdidos, em dúvida e distantes da graça.</p>
 
@@ -79,7 +79,7 @@ capa_credito: "William Blake, Satan Smiting Job with Boils, Illustrations of the
 
 <p>“Livre-arbítrio, mesmo sendo possível existir o mal, também é a única coisa que permite os amores, a bondade e felicidade.”</p>
 
-<p>A ideia de Lewis, e de muitos outros pensadores, é que <strong>a existência do mal surge junto com o livre-arbítrio</strong>. Porém, antes que diga que se não existisse livre-arbítrio não existiria mal, você precisa lembrar do pensamento de Chesterton que expliquei logo acima: da mesma forma que há mal, o livre-arbítrio também tende à criação daquilo que é bom.</p>
+<p>A ideia de Lewis, e de muitos outros pensadores, é que <strong class="k-article__emphasis">a existência do mal surge junto com o livre-arbítrio</strong>. Porém, antes que diga que se não existisse livre-arbítrio não existiria mal, você precisa lembrar do pensamento de Chesterton que expliquei logo acima: da mesma forma que há mal, o livre-arbítrio também tende à criação daquilo que é bom.</p>
 
 <p>Se Deus não permitisse o livre-arbítrio, por que você escolheria a graça de Deus? Por que você escolheria Deus? Por que você se humilharia a Deus? Por que uma vida de sacrifício se não existe escolha?</p>
 
@@ -99,7 +99,7 @@ capa_credito: "William Blake, Satan Smiting Job with Boils, Illustrations of the
 
 <p>Ou seja, Deus é a verdade e é bom. Logo, o contrário não pode ser causa de outra, o mal é contrário de bom. Logo, o bem não pode ser causa do mal.</p>
 
-<p>Deixando mais simples: Deus é o bem supremo, e tudo o que Ele criou é bom. <strong>O mal não foi criado por Deus como algo independente, mas aparece quando algo que deveria ser bom é corrompido ou deixa de ser como deveria.</strong> No caso do pecado, isso acontece quando o ser humano usa seu livre-arbítrio para se afastar do bem.</p>
+<p>Deixando mais simples: Deus é o bem supremo, e tudo o que Ele criou é bom. <strong class="k-article__emphasis">O mal não foi criado por Deus como algo independente, mas aparece quando algo que deveria ser bom é corrompido ou deixa de ser como deveria.</strong> No caso do pecado, isso acontece quando o ser humano usa seu livre-arbítrio para se afastar do bem.</p>
 
 <p>É um pensamento complexo, que seria impossível compreender por completo em poucas linhas, mas que oferece uma resposta importante à nossa pergunta: o mal surge quando algo deixa de possuir o bem que deveria ter.</p>
 
@@ -115,7 +115,7 @@ capa_credito: "William Blake, Satan Smiting Job with Boils, Illustrations of the
 
 <p>Qualquer moral de Bem e Mal em que tentamos encaixar Deus não será suficiente. Podemos arranhar ou chegar perto através da razão, segundo Tomás, mas nunca entendemos como um todo.</p>
 
-<p>Então o argumento final de por que Deus permite o mal no mundo é: <strong>porque ele é Deus e nunca conseguiremos entender por completo suas ações</strong>, já que elas estão longe da nossa capacidade — o que podemos fazer é ter fé e saber que faz isso pelo bem porque Deus é o bem supremo.</p>
+<p>Então o argumento final de por que Deus permite o mal no mundo é: <strong class="k-article__emphasis">porque ele é Deus e nunca conseguiremos entender por completo suas ações</strong>, já que elas estão longe da nossa capacidade — o que podemos fazer é ter fé e saber que faz isso pelo bem porque Deus é o bem supremo.</p>
 
 <h2>Suficiente para alguns, insuficiente para quem quer se aprofundar.</h2>
 
