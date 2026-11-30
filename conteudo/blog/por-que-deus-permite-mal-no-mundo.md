@@ -23,7 +23,7 @@ capa_credito: "William Blake, Satan Smiting Job with Boils, Illustrations of the
 
 <p><strong>Não existe resposta definitiva, mas há teses</strong> — e muitas delas podem ser suficientes para você.</p>
 
-<h2>Nos próximos parágrafos vou lhe trazer como pode ser respondida essa pergunta.</h2>
+<p>Nos próximos parágrafos vou lhe trazer como pode ser respondida essa pergunta.</p>
 
 <h2>ANTES DE TUDO, AME.</h2>
 
