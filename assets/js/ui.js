@@ -385,8 +385,8 @@
       const value = name => tokens.getPropertyValue('--timeline-' + name).trim();
       const mobile = matchMedia(`(max-width: ${value('breakpoint')})`);
       const cache = new Map(), exits = new Map(), panelAnimations = new Map();
-      let current = 0, currentScene = null, visible = false, readingPrepared = false;
-      const syncMotion = () => timeline.classList.toggle('is-story-running', visible && !document.hidden && !reduced.matches);
+      let current = 0, currentScene = null, visible = false, readingPrepared = false, panelOpen = true;
+      const syncMotion = () => timeline.classList.toggle('is-story-running', panelOpen && visible && !document.hidden && !reduced.matches);
       function prepareReading() {
         if (readingPrepared) return;
         readingPrepared = true;
@@ -411,7 +411,7 @@
         if (mobile.matches) { list.removeAttribute('role');list.removeAttribute('aria-orientation'); }
         else { list.setAttribute('role', 'tablist');list.setAttribute('aria-orientation', 'vertical'); }
         chapters.forEach((chapter, i) => {
-          const active = i === current;
+          const active = i === current && panelOpen;
           chapter.classList.toggle('is-active', active);
           if (mobile.matches) {
             chapter.removeAttribute('role');buttons[i].removeAttribute('role');buttons[i].removeAttribute('aria-selected');
@@ -420,7 +420,7 @@
           } else {
             chapter.setAttribute('role', 'presentation');buttons[i].setAttribute('role', 'tab');
             buttons[i].setAttribute('aria-selected', String(active));buttons[i].removeAttribute('aria-expanded');
-            buttons[i].tabIndex = active ? 0 : -1;panels[i].setAttribute('role', 'tabpanel');panels[i].tabIndex = 0;
+            buttons[i].tabIndex = i === current ? 0 : -1;panels[i].setAttribute('role', 'tabpanel');panels[i].tabIndex = 0;
           }
         });
       }
@@ -480,7 +480,7 @@
       function select(index, initial = false) {
         index = Math.max(0, Math.min(chapters.length - 1, index));
         const previous = current;
-        settlePanels();current = index;
+        settlePanels();current = index;panelOpen = true;
         const incoming = panels[current];
         const target = mobile.matches ? chapters[current] : home;
         if (incoming.parentNode !== target) target.append(incoming);
@@ -523,10 +523,27 @@
           if (rect.top < top || rect.bottom > innerHeight) buttons[current].scrollIntoView({ block: 'start', behavior: 'instant' });
         }
       }
+      function closePanel() {
+        if (!panelOpen) return;
+        panelAnimations.forEach(animation => animation.cancel());panelAnimations.clear();
+        panelOpen = false;panels.forEach((_, index) => hidePanel(index));
+        syncSemantics();syncMotion();
+        status.textContent = `Capítulo ${String(current + 1).padStart(2, '0')} fechado.`;
+        buttons[current].focus({ preventScroll: true });
+        buttons[current].scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
+      panels.forEach(panel => panel.querySelector('[data-story-close]')?.addEventListener('click', closePanel));
+      timeline.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !panelOpen || !(panels[current].contains(event.target) || buttons[current] === event.target)) return;
+        event.preventDefault();closePanel();
+      });
       buttons.forEach((button, index) => {
         button.id = `${timeline.id}-capitulo-${index + 1}`;panels[index].id = `${button.id}-texto`;
         button.setAttribute('aria-controls', panels[index].id);panels[index].setAttribute('aria-labelledby', button.id);
-        button.addEventListener('click', () => select(index));
+        button.addEventListener('click', () => {
+          if (mobile.matches && panelOpen && current === index) closePanel();
+          else select(index);
+        });
         button.addEventListener('keydown', event => {
           const steps = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
           let next;
@@ -541,7 +558,9 @@
       });
       select(0, true);timeline.classList.add('is-timeline-ready');
       mobile.addEventListener('change', () => {
-        cache.forEach(scene => scene.classList.remove('is-playing'));select(current, true);
+        cache.forEach(scene => scene.classList.remove('is-playing'));
+        if (panelOpen) select(current, true);
+        else { syncSemantics();syncMotion(); }
       });
       reduced.addEventListener('change', () => {
         if (reduced.matches) {

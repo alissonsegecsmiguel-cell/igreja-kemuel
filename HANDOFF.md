@@ -2,6 +2,9 @@
 
 ## 1. Última sessão
 
+- 16/12/2026: história oficial recebida do pastor em referencias/historia/historia-igreja-kemuel.md aplicada em Quem somos, sem a nota editorial do topo e sem mudar palavras. Capítulo 01: 2019, significado do nome, subtítulo e partes 1–4. Capítulo 02: Nossa identidade e nosso propósito, partes 5–6 e citação final. Assinatura da fonte mantida na legenda da citação. Capítulo 03: Desde 2022 e chegada a Iguatu em 2022 antes do conteúdo preservado. Capítulo 04 idêntico. Fonte canônica partials/timeline.html aplicada pela montagem na home e no manual. A igreja deste site é a sede principal na Av. Dr. José Holanda Montenegro, Iguatu; a narrativa é a história do ministério como um todo. Por decisão expressa do Alisson em 16/12/2026, o antigo No que cremos não é da Kemuel e foi removido desta dobra. Ocorrências remanescentes fora dela apenas levantadas, sem alterar /discipulado ou dados da apostila.
+- Validação desta história: comparação literal dos parágrafos e dos seis subtítulos com a fonte, sem nota editorial; capítulo 04 idêntico e capítulo 03 alterado somente no rótulo e na frase de chegada. Chrome por servidor local em 1440/1024/760/390 px: leitura Newsreader carregada, resumos completos, rolagem natural até o fim, fechar/retornar foco, Enter/Espaço/Escape/setas, troca rápida, redimensionamento aberto/fechado e movimento reduzido passaram, sem overflow ou erros de console/rede. Catálogo também conferido; montagem repetida sem alterações. Home publicada antes do push sem erros nas quatro larguras. Nenhum CSS/token novo; demais páginas só recebem o hash do JavaScript compartilhado, e a montagem atualiza a data do sitemap do blog, sem incluir a home noindex. Única ocorrência remanescente levantada no HTML/dados: /discipulado, lição 10, “Princípios batistas”; conteúdo preservado para revisão própria. Evidências e relatório em relatorios/historia-oficial/, fora do Git/deploy.
+
 - 29/11/2026, ajuste de curadoria visual do artigo: a prancha botânica multicolorida de Köhler destoava da sequência de gravuras em tinta sobre papel. Substituída por “Thenot Under a Fruit Tree”, William Blake, 1821 (Met 31.87.14, CC0), mantendo o tema da árvore frutífera e a linguagem da capa. Original 4000×1924 obtido da Wikimedia com identificação honesta, HTTP 200; WebP 960×462, sem recorte, filtros ou IA. Legenda, alt, crédito e script de preparo atualizados; original anterior preservado como histórico, sem exclusões. Nenhum texto, negrito, título, CSS ou token alterado. Curadoria documentada no design system. Testes em 1440/390 px: proporção, imagem carregada, 20 negritos/cinco vermelhos preservados, sem overflow/erros; montagem idempotente e texto/negritos dos 61 blocos idênticos ao DOCX. Tempo de leitura continua 10min; índice da busca regenerado por causa da nova legenda/crédito.
 
 - 29/11/2026, destaques editoriais no artigo: os strong já estavam preservados do DOCX, mas a regra canônica .k-article__body :is(strong,b) forçava peso 400, anulando visualmente o negrito. Corrigida na origem para --weight-semibold/600, já disponível na Newsreader local. Cinco frases centrais receberam k-article__emphasis com --color-red-hover, vermelho de texto da identidade; demais negritos ficam pretos. Nenhuma palavra ou marcação strong original alterada; apenas classes de cor adicionadas. Variante e exemplo documentados no design system; AGENTS atualizado para permitir 600 nos destaques do corpo, conforme este pedido. Nenhum token, fonte ou estilo de outras dobras criado. Testes do artigo e do manual em 1440/390 px: 20 strong em peso 600, cinco vermelhos, contraste #C1232C/branco 5,93:1 AA, sem overflow/erros. Montagem idempotente; texto e negritos por caractere continuam idênticos ao DOCX. Páginas restantes só receberam o novo hash do CSS compartilhado.
@@ -127,7 +130,7 @@
 - No ar: a página principal em construção, com marcadores entre colchetes e noindex. O design system permanece excluído do deploy por .vercelignore.
 - Design system oficial criado; logo oficial pendente e vermelho provisório. Tokens, componentes, JavaScript e fontes ficam em arquivos compartilhados em assets/.
 - Dobra Bíblia aberta com dois cultos grandes antes do livro, quatro páginas decorativas/duas duplas 3D no computador e carrossel no celular; endereço e mapa abaixo. Dados não confirmados seguem como marcadores. Regressão de Lighthouse móvel local registrada para revisão antes do lançamento.
-- Dobra Quem somos com painel de leitura sticky/abas no computador e acordeão até 760 px; conteúdo da apostila, fundação ainda como marcador e ilustrações de exemplo. Princípios batistas aguardam confirmação pastoral.
+- Dobra Quem somos com história oficial publicada nos capítulos 01/02, chegada a Iguatu em 2022 no 03, painel Newsreader/abas no computador e acordeão até 760px. O antigo No que cremos foi retirado por não ser texto da Kemuel. Ilustrações existentes preservadas; capítulo 04 inalterado.
 
 ## 3. Em andamento
 
@@ -165,10 +168,8 @@
 - Revisão da apostila: a lição 10 traz história e doutrinas da Comunidade Batista Cristã, de Vila Velha, ES; substituir pela história e posições da Kemuel. Confirmar crédito ou autorização do texto de origem e crédito ou permissão das traduções RC e BLH. Confirmar dia/horário dos encontros e as três respostas do “Como funciona”.
 - Foto opcional do autor para substituir AS no artigo, se o Alisson desejar; os cinco textos fictícios foram removidos.
 - Número do endereço da sede (hoje [número] visível no site).
-- Confirmar se há congregações em outras cidades.
 - Corrigir a ficha do Google da igreja, se algum dado estiver diferente.
-- História real da fundação: ano, quem começou, primeiros encontros e chegada à Av. Dr. José Holanda Montenegro. Capítulo 01 mantém [ANO] e texto reservado visível, aguardando o pastor.
-- Confirmar com o pastor que a Kemuel adota os sete princípios batistas da lição 10 da apostila antes do lançamento. Revisar a síntese de três parágrafos e o convite ao serviço.
+- Rever as menções remanescentes a princípios batistas na lição 10 de /discipulado e na apostila. O texto anterior de No que cremos não é da Kemuel (decisão do Alisson em 16/12/2026); o levantamento desta sessão não altera esses arquivos.
 - Decidir entre ilustrações e fotos reais autorizadas por capítulo, se houver.
 - Visita editorial: confirmar endereço completo e observação de estacionamento/acesso.
 - Aprovar os textos transcritos do protótipo da Bíblia aberta: recepção, vestimenta, descrição dos cultos, espaço infantil e estacionamento. Confirmar número do endereço e o pino exato do mapa; por ora, consulta por avenida/bairro com aviso visível.
@@ -203,6 +204,9 @@
 - Organização dos quatro estudos locais: primeiro nível com design system renomeado, notas.md e arquivos/; cópias de segurança e diagnóstico preservados localmente.
 
 ## 8. Decisões registradas
+
+- 16/12/2026: a história oficial fornecida pelo pastor substitui a fundação reservada e a síntese doutrinária dos capítulos 01/02. Não publicar a nota editorial da fonte nem reescrever os parágrafos. Manter as seis partes com seus subtítulos; a assinatura final fica na legenda da citação. O site representa a sede principal de Iguatu, Av. Dr. José Holanda Montenegro; chegada a Iguatu em 2022, informada pelo Alisson. O antigo No que cremos não é da Kemuel: sua remoção substitui a antiga decisão de aguardar confirmação desses princípios. Demais menções apenas reportadas, aguardando tarefa própria.
+- Capítulos longos: botão Fechar capítulo nos painéis 01/02, Escape em todos e toque novamente no cartão ativo no celular. Fechar devolve foco ao cartão e pausa o brilho; redimensionar conserva o estado. Rolagem natural da página, leitura Newsreader e componentes/tokens existentes; sem novas cores, tamanhos, durações ou CSS.
 
 - Tarefa23: /blog e primeiro artigo real com index, follow por autorização expressa; site.indexar permanece false, demais páginas em revisão noindex. Modo independente no mesmo domínio, sem subdomínio; header/footer próprios em partials. Cinco posts de exemplo, dez itens em breve e 120 imagens exclusivas removidos após auditoria individual, com backup local.
 - Conversão literal por Pandoc/estilo 838 do XML: seis H2, incluindo os dois trechos adicionais com o mesmo estilo; nenhum parágrafo, negrito ou pontuação reescrito. Temas aceitam pelo menos dois, sem limite de quatro, para incluir os seis pedidos e sinônimos (decidido sem o Alisson, revisar).
@@ -344,7 +348,8 @@
 - [ ] Materiais 02–05 com conteúdo e PDFs reais, curso 06 ligado à plataforma e selos EXEMPLO removidos somente após validação.
 
 - [ ] Substituir assets/materiais/discipulado-basico.pdf pela apostila revisada e aprovada antes de tirar noindex; regenerar as capas e conferir os dados do item 01.
-- [ ] Preencher o [ANO] e a história da fundação do capítulo 01; confirmar com o pastor os princípios batistas do capítulo 02 e aprovar os conteúdos dos capítulos 03/04.
+- [x] História oficial publicada nos capítulos 01/02 e chegada a Iguatu em 2022 acrescentada no 03; antigo No que cremos removido por decisão do Alisson em 16/12/2026.
+- [ ] Rever menções remanescentes a princípios batistas no Discipulado e na apostila; capítulo 04 preservado nesta tarefa.
 - [ ] Decidir entre ilustrações e fotos reais autorizadas por capítulo; se usar fotos, instalar os arquivos e preencher alt descritivo antes de ativar data-story-photo.
 - [ ] Nenhum marcador [ ] restante nas páginas.
 - [ ] Logo redesenhado aprovado pelo Alisson ou substituído pelo arquivo original.
