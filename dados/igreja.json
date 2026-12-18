@@ -5,7 +5,7 @@
   "uf": "CE",
   "pais": "BR",
   "site": {
-    "indexar": false,
+    "indexar": true,
     "url": "https://www.igrejakemuel.com.br"
   },
   "endereco": {
@@ -101,7 +101,7 @@
   },
   "fuso": "America/Fortaleza",
   "blog": {
-    "independente": true,
+    "independente": false,
     "indexar": true
   }
 }
