@@ -10,7 +10,7 @@
   },
   "endereco": {
     "rua": "Av. Dr. José Holanda Montenegro",
-    "numero": "[número]",
+    "numero": "",
     "bairro": "Centro",
     "cidade": "Iguatu",
     "uf": "CE",

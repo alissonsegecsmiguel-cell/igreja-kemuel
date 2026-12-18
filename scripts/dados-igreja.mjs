@@ -3,6 +3,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Número do endereço: vazio ou marcador entre colchetes não aparece no site.
+const numeroTexto = (n) => (!n || /^\[.*\]$/.test(String(n).trim())) ? '' : `, ${n}`;
+
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export function loadData(root) {
@@ -21,12 +24,12 @@ function generators(d) {
     'cidade-uf': () => escape(`${e.cidade} · ${e.uf}`),
     uf: () => escape(e.uf),
     bairro: () => escape(e.bairro),
-    'rua-numero': () => escape(`${e.rua}, ${e.numero}`),
+    'rua-numero': () => escape(`${e.rua}${numeroTexto(e.numero)}`),
     'endereco-curto': () => escape(`${e.rua}, ${e.bairro}`),
     'endereco-regiao': () => escape(`${e.bairro} de ${e.cidade}, ${d.estado}`),
     'cultos-destaque': () => pairs(c => `<li class="k-service-times__item"><span class="k-service-times__day">${escape(c.dia)}</span><strong class="k-service-times__time">${escape(c.hora)}</strong></li>`, ''),
-    endereco: () => `${e.rua}, ${e.numero} · ${e.bairro} · ${e.cidade} - ${e.uf}`,
-    'endereco-linhas': () => `${e.rua}, ${e.numero}<br><span class="k-muted">${e.bairro} · ${e.cidade} - ${e.uf}</span>`,
+    endereco: () => `${e.rua}${numeroTexto(e.numero)} · ${e.bairro} · ${e.cidade} - ${e.uf}`,
+    'endereco-linhas': () => `${e.rua}${numeroTexto(e.numero)}<br><span class="k-muted">${e.bairro} · ${e.cidade} - ${e.uf}</span>`,
     cidade: () => `${d.cidade}, ${d.estado}`,
     // Batismos: o número só existe em dados/igreja.json.
     'batismos-total': () => String(d.batismos.total),
@@ -54,7 +57,7 @@ function generators(d) {
     // Hero: mesma marcação de k-schedule, com o anel do brilho, a etiqueta do próximo culto e dia/hora para o ui.js.
     'cultos-schedule-glint': () => pairs(c => `<li class="k-schedule__item k-schedule__item--glint" data-weekday="${WEEKDAYS[c.diaSchema]}" data-time="${c.horaISO}"><span class="k-schedule__glint" aria-hidden="true"><span class="k-schedule__glint-sweep"></span></span><span class="k-schedule__next"><span class="k-schedule__next-dot" aria-hidden="true"></span>Próximo culto</span><span class="k-schedule__head">${icon}<span class="k-schedule__mark"></span></span><span class="k-eyebrow k-schedule__day">${c.dia}</span><span class="k-schedule__time">${c.hora}</span><span class="k-schedule__label">${c.nome}</span></li>`, ''),
     'cultos-biblia': () => pairs(c => `<li><span>${c.dia}</span><strong>${c.hora}</strong><small>${c.nome}</small></li>`, ''),
-    'cultos-tabela': () => pairs(c => `<tr><th scope="row">${c.dia}</th><td>${c.hora}</td></tr>`, '') + `<tr><th scope="row">Endereço</th><td class="k-info-table__address">${e.rua}, ${e.numero} · ${e.bairro} · ${e.cidade} - ${e.uf}</td></tr>`
+    'cultos-tabela': () => pairs(c => `<tr><th scope="row">${c.dia}</th><td>${c.hora}</td></tr>`, '') + `<tr><th scope="row">Endereço</th><td class="k-info-table__address">${e.rua}${numeroTexto(e.numero)} · ${e.bairro} · ${e.cidade} - ${e.uf}</td></tr>`
   };
   d.cultos.forEach((c, i) => {
     fields[`culto-${i}-dia`] = () => escape(c.dia);
@@ -102,7 +105,7 @@ export function fillData(html, d, file) {
     if (!urls[key]) throw new Error(`${file}: data-dado-href="${key}" desconhecido`);
     return tag.replace(/(\s)href="[^"]*"/, (_, space) => `${space}href="${escape(urls[key])}"`);
   });
-  const number = /^\[.*\]$/.test(d.endereco.numero) ? '' : `, ${d.endereco.numero}`;
+  const number = numeroTexto(d.endereco.numero);
   const mapQuery = `${d.nome}, ${d.endereco.rua}${number}, ${d.endereco.bairro}, ${d.endereco.cidade} - ${d.endereco.uf}`;
   const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
   return html.replace(/<iframe\b[^>]*\bdata-dado-src="mapa-embed"[^>]*>/g, tag => {
@@ -166,7 +169,7 @@ export function fillHead(html, d, page, file) {
 // JSON-LD da igreja. Número ainda marcado com colchetes fica fora do endereço.
 export function jsonLd(d) {
   const e = d.endereco;
-  const number = /^\[.*\]$/.test(e.numero) ? '' : `, ${e.numero}`;
+  const number = numeroTexto(e.numero);
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Church',
