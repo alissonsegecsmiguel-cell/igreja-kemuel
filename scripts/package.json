@@ -3,12 +3,17 @@
   "private": true,
   "description": "Ferramentas locais de montagem e conversão. Nada daqui vai para o site (scripts/ está no .vercelignore).",
   "type": "module",
+  "scripts": {
+    "test:pix": "node --test pix.test.mjs"
+  },
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "jsqr": "1.4.0",
     "jszip": "^3.10.2",
     "lightningcss": "^1.33.0",
     "mammoth": "^1.13.0",
     "marked": "^18.2.0",
+    "qrcode": "1.5.4",
     "sharp": "^0.35.5"
   }
 }

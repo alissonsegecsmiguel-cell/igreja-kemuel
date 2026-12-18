@@ -80,9 +80,11 @@
     }
   },
   "pix": {
-    "chave": "[Chave PIX institucional]",
-    "titular": "[Nome do titular institucional]",
-    "qr_codigo": "[QR Code institucional]"
+    "tipo": "e-mail",
+    "chave": "igrejakemueliguatu@outlook.com",
+    "titular": "IGREJA EVANGÉLICA KEMUEL",
+    "cnpj": "52.476.905/0001-36",
+    "cidade": "IGUATU"
   },
   "contato": {
     "whatsapp": {

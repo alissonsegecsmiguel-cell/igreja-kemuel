@@ -537,7 +537,7 @@
   --dialog-max-width: 32rem;
   --photo-min-height: 12rem;
   --placeholder-min-height: 13rem;
-  --qr-size: 12rem;
+  --qr-size: 13rem; /* PIX: 208 px com fonte padrão; nunca abaixo de 200 px nas telas atendidas. */
   --mobile-demo-max-width: 24rem;
   --event-date-width: 5rem;
   --toast-offset: 5.5rem;

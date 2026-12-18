@@ -304,6 +304,8 @@
         clearTimeout(feedbackTimer);
         button.classList.remove('is-copied');
         if (label) label.textContent = originalLabel;
+        const disclosure = field.closest('details');
+        if (disclosure) disclosure.open = true;
         field.focus?.({ preventScroll: true });
         if (field.select) field.select();
         else { const range = document.createRange(); range.selectNodeContents(field); const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range); }

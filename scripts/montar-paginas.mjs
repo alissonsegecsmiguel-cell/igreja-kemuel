@@ -14,8 +14,17 @@ import { loadGoals, giveSections } from './contribua.mjs';
 import { searchIndex } from './busca.mjs';
 import { prepareAssets } from './performance.mjs';
 import { loadAuthors, authorCard } from './autores.mjs';
+import { generatePix } from './gerar-pix.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+// Falha antes de escrever o site se o destino aprovado do PIX for alterado.
+try {
+  execFileSync(process.execPath, ['--test', join(root, 'scripts/pix.test.mjs')], { stdio: 'pipe' });
+} catch (error) {
+  console.error(error.stdout?.toString());
+  throw error;
+}
+await generatePix(root);
 const optimizeDelivery = await prepareAssets(root);
 const read = file => readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const partial = name => read(join(root, 'partials', name)).trimEnd();

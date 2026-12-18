@@ -22,6 +22,7 @@ Regras fixas do projeto do site da Igreja Kemuel.
 ## Segurança (repositório público)
 
 - Nunca registrar dados pessoais, dados de membros, pedidos de oração, dados financeiros, credenciais, links privados ou falhas de segurança em nenhum arquivo. Itens sensíveis são acompanhados fora do repositório.
+- Exceção pública autorizada em 18/12/2026: chave PIX institucional, titular, CNPJ e cidade de dados/igreja.json podem aparecer na página Contribua e no mesmo componente da home. Não publicar extratos, saldos, dados de doadores ou transações. A montagem testa o destino aprovado antes de gerar o QR; trocar a chave exige nova autorização e atualização deliberada de scripts/pix.test.mjs.
 - Antes de todo push, conferir que nada sensível entrou nos commits.
 - Antes de todo push, abrir o index.html publicado e conferir no console que nenhum CSS ou JS deu erro. Repetir a conferência no endereço publicado ao final do deploy.
 - Nunca usar git add . sem antes conferir o git status.
