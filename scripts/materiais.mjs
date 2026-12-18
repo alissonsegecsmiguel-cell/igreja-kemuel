@@ -19,11 +19,13 @@ export function loadMaterials(root) {
 }
 
 const typeKey = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll(' ', '-');
+// O caminho físico permanece estável; a URL troca de versão para invalidar caches.
+const versioned = (path, item) => path + (item.versao && !item.exemplo ? `?v=${encodeURIComponent(item.versao)}` : '');
 export function materialCards(materials, prefix = 'assets/', home = false, level = 2) {
   const local = path => escape(path.replace(/^assets\//, prefix));
   return `<div class="k-materials-grid${home ? ' k-materials-grid--home' : ''}">${materials.map(item => {
     const course = item.formato === 'Curso externo';
-    const image = `<img class="k-material-cover__image" src="${local(item.imagem_640 || item.imagem)}" srcset="${local(item.imagem_640 || item.imagem)} 640w, ${local(item.imagem)} 1280w" sizes="(min-width: 56.25rem) 30vw, ${home ? '80vw' : '90vw'}" width="${item.imagem_largura}" height="${item.imagem_altura}" loading="lazy" decoding="async" alt="${escape(item.imagem_alt || 'Capa da apostila ' + item.titulo)}">`;
+    const image = `<img class="k-material-cover__image" src="${local(versioned(item.imagem_640 || item.imagem, item))}" srcset="${local(versioned(item.imagem_640 || item.imagem, item))} 640w, ${local(versioned(item.imagem, item))} 1280w" sizes="(min-width: 56.25rem) 30vw, ${home ? '80vw' : '90vw'}" width="${item.imagem_largura}" height="${item.imagem_altura}" loading="lazy" decoding="async" alt="${escape(item.imagem_alt || 'Capa da apostila ' + item.titulo)}">`;
     // Capa real (apostila já diagramada) vai inteira; as demais seguem o modelo de capa de apostila.
     const cover = item.capa_real
       ? `<div class="k-material-cover k-material-cover--real">${image}</div>`
@@ -38,7 +40,7 @@ export function materialCards(materials, prefix = 'assets/', home = false, level
       return `<article class="k-material-card k-material-card--page" ${category}><a class="k-material-card__link" href="${escape(item.pagina)}">${cover}${meta}${text}<span class="k-button k-button--secondary k-material-card__button">${escape(item.chamada)}<svg class="k-icon" aria-hidden="true"><use href="#k-arrow"/></svg></span></a>${credits}</article>`;
     }
     const action = item.arquivo
-      ? `<a class="k-button k-button--secondary k-material-card__button" href="${local(item.arquivo)}" download="${escape(item.nome_download)}">Baixar PDF<svg class="k-icon" aria-hidden="true"><use href="#k-download"/></svg><span class="k-sr-only">: ${escape(item.titulo)}</span></a>`
+      ? `<a class="k-button k-button--secondary k-material-card__button" href="${local(versioned(item.arquivo, item))}" download="${escape(item.nome_download)}">Baixar PDF<svg class="k-icon" aria-hidden="true"><use href="#k-download"/></svg><span class="k-sr-only">: ${escape(item.titulo)}</span></a>`
       : `<button class="k-button k-button--secondary k-material-card__button" type="button" aria-disabled="true">Em breve<span class="k-sr-only">: ${escape(item.titulo)}${course ? ', curso' : ''}</span></button>`;
     return `<article class="k-material-card" ${category}>${cover}${meta}${text}${action}${credits}</article>`;
   }).join('')}</div>`;
@@ -50,7 +52,7 @@ export function discipleshipDownload(materials, prefix = 'assets/') {
   const item = materials.find(m => m.pagina === '/discipulado' && m.arquivo);
   if (!item) throw new Error('Material do discipulado sem arquivo em dados/materiais.json');
   const label = [item.formato, item.tamanho].filter(Boolean).join(' · ');
-  return `<div class="k-download-teaser"><img class="k-download-teaser__cover" src="${local(item.imagem_640 || item.imagem)}" srcset="${local(item.imagem_640 || item.imagem)} 640w, ${local(item.imagem)} 1280w" sizes="5rem" width="${item.imagem_largura}" height="${item.imagem_altura}" alt="" loading="lazy" decoding="async"><div class="k-download-teaser__body"><p class="k-download-teaser__question">Quer conhecer a apostila antes?</p><a class="k-button k-button--secondary" href="${local(item.arquivo)}" download="${escape(item.nome_download)}">Baixar a apostila (${escape(label)})<svg class="k-icon" aria-hidden="true"><use href="#k-download"/></svg></a>${item.paginas ? `<p class="k-download-teaser__meta">${item.paginas} páginas${item.exemplo ? ' · versão de exemplo' : ''}</p>` : ''}</div></div>`;
+  return `<div class="k-download-teaser"><img class="k-download-teaser__cover" src="${local(versioned(item.imagem_640 || item.imagem, item))}" srcset="${local(versioned(item.imagem_640 || item.imagem, item))} 640w, ${local(versioned(item.imagem, item))} 1280w" sizes="5rem" width="${item.imagem_largura}" height="${item.imagem_altura}" alt="" loading="lazy" decoding="async"><div class="k-download-teaser__body"><p class="k-download-teaser__question">Quer conhecer a apostila antes?</p><a class="k-button k-button--secondary" href="${local(versioned(item.arquivo, item))}" download="${escape(item.nome_download)}">Baixar a apostila (${escape(label)})<svg class="k-icon" aria-hidden="true"><use href="#k-download"/></svg></a>${item.paginas ? `<p class="k-download-teaser__meta">${item.paginas} páginas${item.versao ? ` · versão ${escape(item.versao)}` : ''}${item.exemplo ? ' · versão de exemplo' : ''}</p>` : ''}</div></div>`;
 }
 
 export function materialsHeader(level = 2, id = 'materiais-home') {

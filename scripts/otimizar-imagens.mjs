@@ -1,6 +1,7 @@
 // Recomprime as imagens publicadas a partir das pastas "originais", com os mesmos nomes e tamanhos.
 // Rodar depois de trocar ou acrescentar uma imagem: node scripts/otimizar-imagens.mjs (precisa de sharp: npm install --prefix scripts)
 // Depois, node scripts/montar-paginas.mjs troca por <picture> os <img> que tiverem versão AVIF.
+// Para atualizar só uma família: --only=discipulado-basico-capa
 //
 // Fonte de cada família (arquivos [nome]-[largura].webp de uma pasta):
 //   1. o original com a mesma proporção (materiais/originais/NN-nome.jpg, blog/originais/NN-slug.jpg,
@@ -24,6 +25,7 @@ const save = (path, data) => {
 };
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const only = process.argv.find(arg => arg.startsWith('--only='))?.slice('--only='.length);
 const img = join(root, 'assets', 'img');
 // Capas dos posts publicados: os originais ficam em textos-blog/ (fora do Git); sem eles, vale a cópia mestre.
 const POST_ORIGINALS = {
@@ -72,6 +74,7 @@ for (const [area, dirs] of [['materiais', ['']], ['contribua', ['']], ['blog', r
   for (const sub of dirs) {
     const dir = join(img, area, sub);
     for (const [base, files] of families(dir)) {
+      if (only && base !== only) continue;
       // Imagens internas dos posts (nome-960.webp) e famílias de um arquivo só sem largura no nome ficam como estão, exceto a capa da apostila.
       if (area === 'blog' && !/^capa(-card)?$/.test(base)) continue;
       const variants = await Promise.all(files.map(async file => ({ file, ...(await load(join(dir, file)).metadata()) })));

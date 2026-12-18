@@ -42,15 +42,15 @@ export async function prepareAssets(root) {
     html = html.replace(/<img\b[^>]*>/g, original => {
       let img = original;
       const src = img.match(/\bsrc="([^"]+)"/)?.[1];
-      if (!src || !src.endsWith('.webp')) return img;
+      if (!src || !/\.webp(?:\?[^#]*)?$/.test(src)) return img;
       // Imagens lazy usam a caixa real; evita escolher 1280px para uma janela de capa de ~300px.
       if (img.includes('loading="lazy"')) img = img.replace(/sizes="(?!auto, )/g, 'sizes="auto, ');
       if (file === 'materiais.html' && !firstMaterial && img.includes('k-material-cover__image')) {
         firstMaterial = true;
         img = img.replace(/\sloading="lazy"/, '').replace(/\sfetchpriority="high"/, '').replace('sizes="auto, ', 'sizes="').replace('<img', '<img fetchpriority="high"');
       }
-      const local = url => resolve(root, url.startsWith('/') ? url.slice(1) : dirname(file) + '/' + url);
-      const avif = url => url.replace(/\.webp$/, '.avif');
+      const local = url => { const path = url.split(/[?#]/)[0]; return resolve(root, path.startsWith('/') ? path.slice(1) : dirname(file) + '/' + path); };
+      const avif = url => url.replace(/\.webp(?=\?|$)/, '.avif');
       const candidates = (img.match(/\bsrcset="([^"]+)"/)?.[1] || src).split(',').map(s => s.trim().split(/\s+/));
       if (!candidates.every(([url]) => existsSync(local(avif(url))))) return img;
       const sizes = img.match(/\bsizes="([^"]+)"/)?.[1];
