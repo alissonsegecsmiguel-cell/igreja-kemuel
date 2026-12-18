@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { pixPayload, pixSvg, crc16 } from './pix.mjs';
+import { pixPayload, pixSvg, pixSvgPath, crc16 } from './pix.mjs';
 import sharp from 'sharp';
 import jsQR from 'jsqr';
 
@@ -28,6 +28,12 @@ test('limites do padrão e ausência de marcadores', () => {
   assert.throws(() => pixPayload({ ...approved, cidade: 'A'.repeat(16) }), /15 caracteres/);
   assert.throws(() => pixPayload({ ...approved, chave: 'x'.repeat(78) }), /Chave PIX/);
   assert.throws(() => pixPayload({ ...approved, chave: '[Chave PIX institucional]' }), /Chave PIX/);
+});
+test('arquivo do QR muda com o payload para não reutilizar cache de outro destino', () => {
+  const payload=pixPayload(readPix());
+  assert.match(pixSvgPath(payload), /^assets\/img\/pix-institucional\.[a-f0-9]{12}\.svg$/);
+  assert.equal(pixSvgPath(payload), pixSvgPath(payload));
+  assert.notEqual(pixSvgPath(payload), pixSvgPath(reference));
 });
 function parse(text) {
   const fields = {};

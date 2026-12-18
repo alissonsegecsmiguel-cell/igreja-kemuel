@@ -1,13 +1,13 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pixPayload, pixSvg, PIX_SVG_PATH } from './pix.mjs';
+import { pixPayload, pixSvg, pixSvgPath } from './pix.mjs';
 
 export async function generatePix(root) {
   const { pix } = JSON.parse(readFileSync(resolve(root, 'dados/igreja.json'), 'utf8'));
   const payload = pixPayload(pix);
   const svg = await pixSvg(payload);
-  const dest = resolve(root, PIX_SVG_PATH);
+  const dest = resolve(root, pixSvgPath(payload));
   mkdirSync(dirname(dest), { recursive: true });
   if (!existsSync(dest) || readFileSync(dest, 'utf8') !== svg) writeFileSync(dest, svg);
   return payload;

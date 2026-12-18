@@ -3,8 +3,10 @@
 // https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf
 // https://www.bcb.gov.br/content/estabilidadefinanceira/spb_docs/ManualBRCode.pdf
 import QRCode from 'qrcode';
+import { createHash } from 'node:crypto';
 
-export const PIX_SVG_PATH = 'assets/img/pix-institucional.svg';
+// As imagens usam cache immutable de um ano. Cada payload tem arquivo próprio.
+export const pixSvgPath = payload => `assets/img/pix-institucional.${createHash('sha256').update(payload).digest('hex').slice(0,12)}.svg`;
 
 export function crc16(text) {
   let crc = 0xFFFF;
