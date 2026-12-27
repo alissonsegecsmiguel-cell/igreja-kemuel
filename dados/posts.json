@@ -1,10 +1,48 @@
 [
   {
+    "slug": "o-que-quer-dizer-deus-me-atraiu",
+    "url": "/blog/o-que-quer-dizer-deus-me-atraiu",
+    "titulo": "O QUE QUER DIZER “DEUS ME ATRAIU”?",
+    "subtitulo": "“Há muito que o SENHOR me apareceu, dizendo: Com amor eterno te amei; também com amável benignidade te atraí.” Jeremias 31:3 (ARC)",
+    "categoria": "Fé",
+    "etiquetas": [
+      "Discipulado"
+    ],
+    "autor": "Alisson Segecs",
+    "data": "2026-12-27",
+    "referencia": "",
+    "temas": [
+      "amor",
+      "graça",
+      "salvação",
+      "fé",
+      "paz",
+      "liberdade",
+      "esperança",
+      "discipulado"
+    ],
+    "leitura": 6,
+    "exemplo": false,
+    "em_breve": false,
+    "recomendado": false,
+    "capa": {
+      "480": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-480.webp",
+      "600": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-600.webp",
+      "900": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-900.webp",
+      "960": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-960.webp",
+      "1400": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-1400.webp",
+      "1600": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-1600.webp",
+      "legenda": "Um pai se inclina para acolher o filho ajoelhado à porta.",
+      "credito": "Rembrandt van Rijn, The Return of the Prodigal Son, 1636. The Metropolitan Museum of Art, 66.521.49, Bequest of Harry G. Friedman, 1965. CC0 1.0 — Met Open Access, via Wikimedia Commons."
+    }
+  },
+  {
     "slug": "por-que-deus-permite-mal-no-mundo",
     "url": "/blog/por-que-deus-permite-mal-no-mundo",
     "titulo": "Por que Deus permite mal no mundo?",
     "subtitulo": "Essa pergunta atravessa os 2 mil anos de cristianismo, e até antes de Cristo, essa dúvida também existia com os hebreus/judeus.",
     "categoria": "Fé",
+    "etiquetas": [],
     "autor": "Alisson Segecs",
     "data": "2026-11-29",
     "referencia": "",

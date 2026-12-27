@@ -10,12 +10,14 @@ partials/
 scripts/
 dados/*
 !dados/posts.json
+!dados/artigos-app.json
 !dados/busca.json
 !dados/sinonimos.json
 !dados/livros-biblia.json
 textos-blog/
 node_modules/
 conteudo/
+docs/
 assets/img/blog/originais/
 assets/img/materiais/originais/
 assets/img/contribua/originais/

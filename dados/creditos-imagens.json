@@ -132,6 +132,40 @@
       },
       "sha256_original": "b469d694b23728637c0f2a975c63df2c9822553ed9b4884dd20ca7d7adee477b",
       "tratamento": "Redimensionamento sem recorte ou ampliação; cores originais de tinta sobre papel, sem filtros CSS ou geração por IA."
+    },
+    {
+      "arquivo": "assets/img/blog/originais/o-que-quer-dizer-deus-me-atraiu/filho-prodigo-rembrandt.jpg",
+      "obra": "The Return of the Prodigal Son",
+      "autor": "Rembrandt van Rijn",
+      "data": "1636",
+      "acervo": "The Metropolitan Museum of Art, 66.521.49, Bequest of Harry G. Friedman, 1965",
+      "url_origem": "https://commons.wikimedia.org/wiki/File:The_Return_of_the_Prodigal_Son_MET_DP814523.jpg",
+      "licenca": "CC0 1.0 — Met Open Access",
+      "fonte": "Wikimedia Commons",
+      "credito": "Rembrandt van Rijn, The Return of the Prodigal Son, 1636. The Metropolitan Museum of Art, 66.521.49, Bequest of Harry G. Friedman, 1965. CC0 1.0 — Met Open Access, via Wikimedia Commons.",
+      "resolucao_original": {
+        "largura": 3005,
+        "altura": 3354
+      },
+      "sha256_original": "4ea95639c061bd1668388bd144a04586b03e607b5ad6dd5a2a2902cdbc90f5f8",
+      "tratamento": "Recortes 3:2 e 1200×630 com foco 50% 30%; cards compartilham o recorte focal. Cor original; sem ampliação, filtros ou geração por IA."
+    },
+    {
+      "arquivo": "assets/img/blog/originais/o-que-quer-dizer-deus-me-atraiu/paes-pencz.jpg",
+      "obra": "The Miracle of the Loaves and the Fishes, from The Story of Christ",
+      "autor": "Georg Pencz",
+      "data": "1534–35",
+      "acervo": "The Metropolitan Museum of Art, 1986.1180.115, Bequest of Grace M. Pugh, 1985",
+      "url_origem": "https://commons.wikimedia.org/wiki/File:The_Miracle_of_the_Loaves_and_the_Fishes,_from_The_Story_of_Christ_MET_DP855490.jpg",
+      "licenca": "CC0 1.0 — Met Open Access",
+      "fonte": "Wikimedia Commons",
+      "credito": "Georg Pencz, The Miracle of the Loaves and the Fishes, from The Story of Christ, 1534–35. The Metropolitan Museum of Art, 1986.1180.115, Bequest of Grace M. Pugh, 1985. CC0 1.0 — Met Open Access, via Wikimedia Commons.",
+      "resolucao_original": {
+        "largura": 2762,
+        "altura": 1855
+      },
+      "sha256_original": "ec8c2b4fbd8da1b81d7effa043182090704b5d9452e38028260e97517a89f7b7",
+      "tratamento": "Redimensionamento proporcional, sem recorte, ampliação, filtros ou geração por IA."
     }
   ]
 }

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { robots, twitterTags } from './dados-igreja.mjs';
 import { readingCallout } from './blog-callout.mjs';
 import { authorCard } from './autores.mjs';
+import { postCategories, categoryLabel, categoryKeys, matchesCategory } from '../assets/js/blog-categories.mjs';
 
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const CSP = "default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
@@ -40,6 +41,7 @@ export async function loadPosts(root) {
     const slug = file.split('/').at(-1).replace(/\.md$/, '');
     const { meta, body } = parse(readFileSync(join(dir, file), 'utf8'), file);
     if (!Array.isArray(meta.temas) || meta.temas.length < 2 || meta.temas.some(t => typeof t !== 'string' || !t.trim()) || new Set(meta.temas).size !== meta.temas.length) throw new Error(`${file}: informe pelo menos 2 temas distintos no front matter`);
+    if (meta.etiquetas !== undefined && (!Array.isArray(meta.etiquetas) || meta.etiquetas.some(t => typeof t !== 'string' || !t.trim()))) throw new Error(`${file}: etiquetas deve ser uma lista de textos não vazios`);
     const img = `../assets/img/blog/${slug}/`;
     let html = marked.parse(body, { gfm: true, breaks: false });
     // Citação em destaque e imagem sozinha num parágrafo viram figuras do k-article.
@@ -68,7 +70,7 @@ export async function loadPosts(root) {
 // Lista gerada para dados/posts.json (nunca editada à mão).
 export function postsIndex(posts) {
   return JSON.stringify(posts.map(p => ({
-    slug: p.slug, url: p.url, numero: p.numero, titulo: p.titulo, subtitulo: p.subtitulo || p.resumo, categoria: p.categoria, autor: p.autor, data: p.data,
+    slug: p.slug, url: p.url, numero: p.numero, titulo: p.titulo, subtitulo: p.subtitulo || p.resumo, categoria: p.categoria, etiquetas: p.etiquetas || [], autor: p.autor, data: p.data,
     referencia: p.referencia, temas: p.temas, leitura: p.leitura, exemplo: p.exemplo === true, em_breve: p.em_breve === true, recomendado: p.recomendado === true,
     capa: p.capa ? { 480: `/assets/img/blog/${p.slug}/capa-480.webp`, 960: `/assets/img/blog/${p.slug}/capa-960.webp`, ...(p.cardCover ? Object.fromEntries(p.cardCover.map(v => [v.size, `/assets/img/blog/${p.slug}/${v.file}`])) : {}), ...(!p.em_breve ? { 1600: `/assets/img/blog/${p.slug}/capa-1600.webp` } : {}), legenda: p.capa_legenda, credito: p.capa_credito } : null
   })), null, 2) + '\n';
@@ -105,7 +107,7 @@ export function postPage(post, posts, church, authors = {}) {
   const share = encodeURIComponent(`${post.titulo} ${url}`);
   const coverHtml = post.capa ? `
       <figure class="k-article__cover"><img src="../assets/img/blog/${post.slug}/capa-960.webp" srcset="../assets/img/blog/${post.slug}/capa-960.webp 960w, ../assets/img/blog/${post.slug}/capa-1600.webp 1600w" sizes="(min-width: 60rem) 52rem, 100vw" width="1600" height="1067" alt="${esc(post.capa_legenda || post.titulo)}" fetchpriority="high" decoding="async"><figcaption>${esc(post.capa_legenda)} <span class="k-article__credit">${esc(post.capa_credito)}</span></figcaption></figure>` : '';
-  const reading = related(post, posts).map(p => `<li><a class="k-post-link" href="${p.url}" aria-label="Ler: ${esc(p.titulo)}"><span class="k-article__category">${esc(p.categoria)}</span><span class="k-article__related-title">${esc(p.titulo)}</span>${readingCallout(p)}</a></li>`).join('');
+  const reading = related(post, posts).map(p => `<li><a class="k-post-link" href="${p.url}" aria-label="Ler: ${esc(p.titulo)}"><span class="k-article__category">${esc(categoryLabel(p))}</span><span class="k-article__related-title">${esc(p.titulo)}</span>${readingCallout(p)}</a></li>`).join('');
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -151,7 +153,7 @@ x
   <main id="conteudo" class="k-article-main">
     <article class="k-article" aria-labelledby="post-titulo">
 ${post.exemplo === true ? '      <p class="k-article__notice">Este é um texto de exemplo para mostrar como o blog vai funcionar.</p>\n' : ''}      <header class="k-article__header">
-        <p class="k-article__category">${esc(post.categoria)}</p>
+        <p class="k-article__category">${esc(categoryLabel(post))}</p>
         <h1 class="k-article__title" id="post-titulo">${esc(post.titulo)}</h1>
         ${post.subtitulo ? `<p class="k-article__dek">${esc(post.subtitulo)}</p>` : ''}
         <p class="k-article__byline">Por ${esc(post.autor)} · <time datetime="${post.data}">${longDate(post.data)}</time> · ${post.leitura} min de leitura</p>
@@ -187,9 +189,9 @@ export function blogFeature(posts, prefixo = 'assets/', id = 'caminhada') {
   const ordered = [...live].sort((a, b) => b.data.localeCompare(a.data) || a.slug.localeCompare(b.slug));
   // A ordem dos filtros é preservada; a dos cards passa a ser cronológica inversa.
   const categoryOrder = [...live].sort((a, b) => a.data.localeCompare(b.data) || a.slug.localeCompare(b.slug));
-  const categories = [...new Map(categoryOrder.map(p => [slug(p.categoria), p.categoria])).entries()];
+  const categories = [...new Map(categoryOrder.flatMap(p => postCategories(p).map(label => [slug(label), label]))).entries()];
   const chip = (key, label, count, active) => `<button class="k-blog-filter__chip" type="button" data-blog-filter="${key}" aria-pressed="${active}"><span>${esc(label)}</span><span class="k-blog-filter__count">${count}</span></button>`;
-  const filters = chip('todos', 'Todos', live.length, true) + categories.map(([key, label]) => chip(key, label, live.filter(p => slug(p.categoria) === key).length, false)).join('');
+  const filters = chip('todos', 'Todos', live.length, true) + categories.map(([key, label]) => chip(key, label, live.filter(p => matchesCategory(p, key)).length, false)).join('');
   const cards = ordered.map((p, i) => {
     const img = `${prefixo}img/blog/${p.slug}/`;
     const large = i === 0;
@@ -202,8 +204,8 @@ export function blogFeature(posts, prefixo = 'assets/', id = 'caminhada') {
       ? [...new Map(p.cardCover.map(v => [v.width, `${img}${v.file} ${v.width}w`])).values()].join(', ')
       : `${img}capa-480.webp 480w, ${img}capa-960.webp 960w`;
     const cover = p.capa ? `<img class="k-blog-cover__image" src="${img}${source?.file || 'capa-960.webp'}" srcset="${srcset}" sizes="${sizes}" width="${source?.width || 960}" height="${source?.height || 640}" alt="${esc(p.capa_legenda || '')}" loading="lazy" decoding="async">` : '';
-    return `<li class="k-blog-card${large ? ' k-blog-card--featured' : ''}" data-blog-category="${slug(p.categoria)}"><a class="k-blog-card__link k-post-link" href="${p.url}" aria-label="Ler: ${esc(p.titulo)}">`
-      + `<span class="k-blog-cover">${cover}<span class="k-label k-blog-cover__tag">${esc(p.categoria)}</span></span>`
+    return `<li class="k-blog-card${large ? ' k-blog-card--featured' : ''}" data-blog-category="${categoryKeys(p).join(' ')}"><a class="k-blog-card__link k-post-link" href="${p.url}" aria-label="Ler: ${esc(p.titulo)}">`
+      + `<span class="k-blog-cover">${cover}<span class="k-label k-blog-cover__tag">${esc(categoryLabel(p))}</span></span>`
       + `<div class="k-blog-card__copy"><span class="k-blog-card__meta">Nº ${pad(i + 1)} · ${p.data.slice(0, 4)}${p.exemplo === true ? ' · Exemplo' : ''}</span>`
       + `<h3 class="k-blog-card__title">${esc(p.titulo)}</h3>`
       + `<p class="k-blog-card__summary">${esc(p.subtitulo || p.resumo || '')}</p>`

@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadData, fillData, fillHead, jsonLd, pageUrl } from './dados-igreja.mjs';
 import { loadPosts, postPage, postsIndex, blogFeature } from './blog.mjs';
+import { artigosApp } from './artigos-app.mjs';
 import { loadVideos, videoSlot, testimonials, closingBackground } from './videos.mjs';
 import { loadMaterials, materialsHome, materialsPage, discipleshipDownload } from './materiais.mjs';
 import { blogPortal } from './blog-portal.mjs';
@@ -130,6 +131,9 @@ const index = 'dados/posts.json';
 outputs.push({ file: index, before: existsSync(join(root, index)) ? read(join(root, index)) : '', html: postsIndex(posts) });
 const searchFile = 'dados/busca.json';
 outputs.push({ file: searchFile, before: existsSync(join(root, searchFile)) ? read(join(root, searchFile)) : '', html: searchIndex(posts) });
+const appFile = 'dados/artigos-app.json';
+const appBefore = existsSync(join(root, appFile)) ? read(join(root, appFile)) : '';
+outputs.push({ file: appFile, before: appBefore, html: artigosApp(posts, church, appBefore) });
 mkdirSync(join(root, 'blog'), { recursive: true });
 for (const output of outputs) {
   if (output.file.endsWith('.html')) output.html = optimizeDelivery(output.html, output.file).replace(/^[ \t]+$/gm, '');

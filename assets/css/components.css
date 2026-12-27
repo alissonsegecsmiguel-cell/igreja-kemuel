@@ -255,6 +255,8 @@ textarea.k-input { resize: vertical; min-height: var(--textarea-min-height); }
 .k-article__cover figcaption { padding-inline: var(--article-media-bleed); }
 .k-article__credit { display: block; }
 .k-article__body > * + * { margin-top: var(--article-paragraph-gap); }
+.k-article__body :is(ul,ol) { padding-inline-start: var(--space-4); }
+.k-article__body li + li { margin-top: var(--space-2); }
 .k-article__body h2 { margin-top: var(--article-block-gap); font: var(--weight-heavy) var(--text-h3)/var(--leading-medium) var(--font-heading); letter-spacing: var(--tracking-body); }
 .k-article__body h2 + * { margin-top: var(--space-2); }
 .k-article__body .k-article__quote, .k-article__body .k-article__figure { margin-block: var(--article-block-gap); }
@@ -325,6 +327,8 @@ textarea.k-input { resize: vertical; min-height: var(--textarea-min-height); }
 .k-blog-feature { min-width: 0; }
 .k-blog-feature > a { display: flex; position: relative; isolation: isolate; align-items: end; min-height: var(--blog-feature-height); overflow: clip; border-radius: var(--blog-feature-radius); color: var(--color-white); background: var(--color-black); text-decoration: none; }
 .k-blog-feature__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+/* Front matter capa_destaque: "base", quando a cena principal fica na metade de baixo da capa. */
+.k-blog-feature__image--base { object-position: center bottom; }
 .k-blog-feature__copy { display: grid; gap: var(--space-2); width: 100%; padding: var(--space-4); background: var(--blog-feature-scrim); }
 .k-blog-feature h2 { font: var(--weight-semibold) var(--text-h5)/var(--leading-medium) var(--font-heading); letter-spacing: var(--tracking-heading); text-wrap: balance; }
 .k-blog-feature .k-link { color: var(--color-white); }

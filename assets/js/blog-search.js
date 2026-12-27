@@ -1,3 +1,4 @@
+import { matchesCategory } from './blog-categories.mjs';
 import { createSearch, normalize, moods } from './search.mjs';
 
 // Exclusivo do portal; o manual usa a mesma demonstração, sem duplicar lógica.
@@ -15,7 +16,7 @@ document.querySelectorAll('[data-blog-portal]').forEach(portal => {
   const maxSuggestions = parseInt(tokens.getPropertyValue('--search-suggestions'), 10);
   const snippetLength = parseInt(tokens.getPropertyValue('--search-snippet-length'), 10);
   let engine, pending, timer, category = 'todos', mood = '', limit = pageSize, selected = -1, suggestions = [], dismissed = false;
-  const metadata = row => ({ slug: row.dataset.portalSlug, categoria: row.dataset.portalCategoryKey });
+  const metadata = row => ({ slug: row.dataset.portalSlug, categoria: row.dataset.portalCategoryKey, etiquetas: (row.dataset.portalCategoryKeys || row.dataset.portalCategoryKey).split(/\s+/) });
   const title = row => row.querySelector('h3').textContent;
   function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); selected = -1; }
   function highlighted(text, terms) {
@@ -58,7 +59,7 @@ document.querySelectorAll('[data-blog-portal]').forEach(portal => {
     history.replaceState(null, '', location.pathname + location.search + (hash ? '#' + hash : ''));
   }
   function render(save = false, suggest = false) {
-    const result = engine ? engine.search(input.value.trim(), { category, mood }) : { hits: rows.map(row => ({ post: metadata(row) })).filter(h => category === 'todos' || h.post.categoria === category), terms: [] };
+    const result = engine ? engine.search(input.value.trim(), { category, mood }) : { hits: rows.map(row => ({ post: metadata(row) })).filter(h => matchesCategory(h.post, category)), terms: [] };
     const shown = new Set(result.hits.slice(0, limit).map(h => h.post.slug));
     rows.forEach(row => { row.hidden = !shown.has(row.dataset.portalSlug); row.querySelector('[data-search-snippet]').hidden = true; });
     result.hits.forEach(hit => { const row = bySlug.get(hit.post.slug); row.parentElement.append(row); if (engine) snippet(hit, row); });

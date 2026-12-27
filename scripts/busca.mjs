@@ -4,6 +4,6 @@ const plain = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]*>/g, 
 export function searchIndex(posts) {
   return JSON.stringify(posts.map(p => {
     const texto = p.em_breve ? '' : plain(p.html);
-    return { slug: p.slug, titulo: normalize(p.titulo), resumo: normalize(p.subtitulo || p.resumo), categoria: normalize(p.categoria), referencia: normalize(p.referencia), referencia_original: p.referencia || '', temas: p.temas.map(normalize), texto: normalize(texto), texto_original: texto };
+    return { slug: p.slug, titulo: normalize(p.titulo), resumo: normalize(p.subtitulo || p.resumo), categoria: normalize(p.categoria), etiquetas: (p.etiquetas || []).map(normalize), referencia: normalize(p.referencia), referencia_original: p.referencia || '', temas: p.temas.map(normalize), texto: normalize(texto), texto_original: texto };
   }), null, 2) + '\n';
 }

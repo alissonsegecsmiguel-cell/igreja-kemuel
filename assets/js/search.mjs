@@ -1,3 +1,4 @@
+import { matchesCategory } from './blog-categories.mjs';
 // Busca local Kemuel: funções puras, sem biblioteca, rede, DOM ou rastreamento.
 export const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
 const stop = new Set('a o as os um uma de da do das dos e em no na nos nas para por com que quem como estou esta estamos meu minha quero querendo se ser deus'.split(' '));
@@ -58,7 +59,7 @@ export const moods = [
 export function createSearch(index, synonyms, books) {
   const fields = ['titulo', 'temas', 'referencia', 'categoria', 'resumo', 'texto'];
   const weights = [12, 8, 8, 6, 4, 1];
-  const documents = index.map(post => ({ ...post, fields: fields.map(f => words(Array.isArray(post[f]) ? post[f].join(' ') : post[f])), passage: passage(post.referencia_original || post.referencia, books) }));
+  const documents = index.map(post => ({ ...post, fields: fields.map(f => words(f === 'categoria' ? [post.categoria, ...(post.etiquetas || [])].join(' ') : Array.isArray(post[f]) ? post[f].join(' ') : post[f])), passage: passage(post.referencia_original || post.referencia, books) }));
   const vocabulary = [...new Set(documents.flatMap(p => p.fields.flat()).filter(w => w.length >= 4 && !stop.has(w)))];
   const spellings = new Map();
   for (const text of [...index.map(p => p.texto_original), ...Object.keys(synonyms), ...Object.values(synonyms).flat()]) for (const word of String(text || '').match(/[\p{L}]+/gu) || []) spellings.set(normalize(word), word.toLowerCase());
@@ -79,7 +80,7 @@ export function createSearch(index, synonyms, books) {
     const targetThemes = (moment?.themes || expanded).map(normalize);
     const hits = [];
     for (const post of documents) {
-      if (category !== 'todos' && normalize(post.categoria).replace(/ /g, '-') !== category) continue;
+      if (!matchesCategory(post, category)) continue;
       const thematic = targetThemes.length && post.temas.some(t => targetThemes.includes(t));
       let score = 0, found = [], bodyMatch = '';
       if (ref) { if (!overlaps(ref, post.passage)) continue; score = 40; }

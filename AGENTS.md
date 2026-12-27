@@ -19,6 +19,8 @@ Regras fixas do projeto do site da Igreja Kemuel.
 - Nenhum peso, tamanho ou espaçamento fora dos tokens. Nenhuma família nova sem autorização do Alisson.
 - Escala única: --text-caption, --text-small, --text-body, --text-body-lg, --text-h5, --text-h4, --text-h3, --text-h2, --text-h1 e --text-display (hero/versículo). Rótulos: Public Sans 600, caption, tracking .14em, caixa alta; seções Outfit 800/h2, cards Outfit 600/h5 e números Outfit 800/tabular-nums.
 
+- Publicar artigo no blog (e, com isso, no app): seguir docs/PUBLICAR-ARTIGO.md do começo ao fim.
+
 ## Segurança (repositório público)
 
 - Nunca registrar dados pessoais, dados de membros, pedidos de oração, dados financeiros, credenciais, links privados ou falhas de segurança em nenhum arquivo. Itens sensíveis são acompanhados fora do repositório.

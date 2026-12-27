@@ -809,7 +809,7 @@
       let shown = 0;
       grid.classList.toggle('is-filtered', value !== 'todos');
       cards.forEach(card => {
-        const visible = value === 'todos' || card.dataset.blogCategory === value;
+        const visible = value === 'todos' || card.dataset.blogCategory.split(/\s+/).includes(value);
         card.hidden = !visible;
         card.classList.toggle('k-blog-card--featured', visible && shown === 0);
         card.classList.remove('is-entering');

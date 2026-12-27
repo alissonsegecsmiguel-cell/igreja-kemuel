@@ -1,6 +1,7 @@
 // Converte um rascunho de textos-blog/ (.md ou .docx) em conteudo/blog/[slug].md e gera as imagens .webp.
 // Uso: node scripts/converter-post.mjs textos-blog/arquivo.docx   |   node scripts/converter-post.mjs --todos
-// Dependências só de desenvolvimento (scripts/package.json): mammoth, sharp. Rodar antes: npm install --prefix scripts
+// Literal: --literal-docx arquivo.docx --metadata arquivo.json [--forcar] (sem Pandoc).
+// Dependências só de desenvolvimento (scripts/package.json). Rodar antes: npm install --prefix scripts
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, resolve, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -92,6 +93,7 @@ async function convert(file) {
   const themes = [...new Set((meta.temas || '').split(/[,;]/).map(t => t.trim()).filter(Boolean))];
   if (themes.length < 2 || themes.length > 4) throw new Error('Informe Temas: com 2 a 4 temas separados por vírgula.');
   const slug = slugify(title);
+  if (existsSync(join(root, 'conteudo/blog', `${slug}.md`)) && !process.argv.includes('--forcar')) throw new Error(`${slug}.md já existe; use --forcar para sobrescrever.`);
   const source = dirname(path);
   const imgDir = join(root, 'assets', 'img', 'blog', slug);
   mkdirSync(imgDir, { recursive: true });
@@ -165,6 +167,6 @@ if (args[0] === '--literal-docx') {
 const inbox = join(root, 'textos-blog');
 const files = args.includes('--todos')
   ? readdirSync(inbox).filter(f => /\.(md|docx)$/i.test(f) && !/^leiame/i.test(f) && statSync(join(inbox, f)).isFile()).map(f => join(inbox, f))
-  : args;
+  : args.filter(arg => arg !== '--forcar');
 if (!files.length) { console.log('Uso: node scripts/converter-post.mjs textos-blog/arquivo.docx | --todos'); process.exit(1); }
 for (const file of files) await convert(file);
