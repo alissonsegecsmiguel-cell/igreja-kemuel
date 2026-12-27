@@ -72,4 +72,4 @@ Primeira vez no computador: `npm install --prefix scripts`.
 
 ## Como o app recebe
 
-A montagem gera `dados/artigos-app.json` com os posts reais já publicados. O `vercel.json` permite a leitura só por https://app.igrejakemuel.com.br. Para testar o app no computador, usar `node scripts/previa-reflexoes.mjs` no projeto do app, que traz um feed de exemplo, ou responder ao endereço do feed pelo navegador de testes. Não liberar localhost no `vercel.json`.
+A montagem gera `dados/artigos-app.json` com os posts reais já publicados. O app busca esse arquivo pelo próprio servidor, por isso funciona nos dois endereços dele (app.igrejakemuel.com.br e app-kemuel.vercel.app). A leitura direta pelo navegador de outro site continua liberada só para https://app.igrejakemuel.com.br, no `vercel.json`. Para testar o app no computador, usar `node scripts/previa-reflexoes.mjs` no projeto do app, que traz um feed de exemplo, ou responder ao endereço do feed pelo navegador de testes. Não liberar localhost no `vercel.json`.
