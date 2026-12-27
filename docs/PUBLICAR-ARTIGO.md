@@ -59,7 +59,7 @@ Primeira vez no computador: `npm install --prefix scripts`.
 
 9. **Publicar:** atualizar o HANDOFF.md, adicionar arquivo por arquivo (nunca `git add .`), commit e push na main.
 
-10. **Conferir no ar:** abrir o post, ver o console e confirmar que o artigo está em https://www.igrejakemuel.com.br/dados/artigos-app.json. O app mostra na próxima vez que alguém abrir Reflexões.
+10. **Conferir no ar:** abrir o post, ver o console e confirmar que o artigo está em https://www.igrejakemuel.com.br/dados/artigos-app.json. O app guarda a lista por até 5 minutos; depois disso o artigo aparece sozinho ao abrir Reflexões ou o Início.
 
 11. **Relatório para o Alisson:** link do post, imagens com fonte e licença, categoria, etiquetas e temas, resultado da comparação, possíveis erros de digitação (não corrigidos) e status do push.
 

@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "gerado_em": "2026-12-27T18:44:49.294Z",
+  "gerado_em": "2026-12-27T21:13:15.322Z",
   "artigos": [
     {
       "slug": "o-que-quer-dizer-deus-me-atraiu",
@@ -26,6 +26,11 @@
         "480": "https://www.igrejakemuel.com.br/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-480.webp",
         "960": "https://www.igrejakemuel.com.br/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-960.webp",
         "1600": "https://www.igrejakemuel.com.br/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-1600.webp",
+        "avif": {
+          "480": "https://www.igrejakemuel.com.br/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-480.avif",
+          "960": "https://www.igrejakemuel.com.br/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-960.avif",
+          "1600": "https://www.igrejakemuel.com.br/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-1600.avif"
+        },
         "legenda": "Um pai se inclina para acolher o filho ajoelhado à porta.",
         "credito": "Rembrandt van Rijn, The Return of the Prodigal Son, 1636. The Metropolitan Museum of Art, 66.521.49, Bequest of Harry G. Friedman, 1965. CC0 1.0 — Met Open Access, via Wikimedia Commons."
       },
@@ -58,6 +63,11 @@
         "480": "https://www.igrejakemuel.com.br/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-480.webp",
         "960": "https://www.igrejakemuel.com.br/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-960.webp",
         "1600": "https://www.igrejakemuel.com.br/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-1600.webp",
+        "avif": {
+          "480": "https://www.igrejakemuel.com.br/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-480.avif",
+          "960": "https://www.igrejakemuel.com.br/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-960.avif",
+          "1600": "https://www.igrejakemuel.com.br/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-1600.avif"
+        },
         "legenda": "Jó deitado, sua esposa e Satanás na gravura de William Blake.",
         "credito": "William Blake, Satan Smiting Job with Boils, Illustrations of the Book of Job, 1825–26. The Metropolitan Museum of Art, 17.17.1–6, Gift of Edward Bement, 1917. CC0 1.0 — Met Open Access, via Wikimedia Commons."
       },

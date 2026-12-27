@@ -19,6 +19,10 @@ test('feed publicado: artigos reais em ordem, URLs absolutas e corpo igual ao si
     if (a.capa) for (const size of [480, 960, 1600]) {
       assert.equal(a.capa[size], `https://www.igrejakemuel.com.br/assets/img/blog/${a.slug}/capa-${size}.webp`);
       assert.ok(existsSync(join(root, new URL(a.capa[size]).pathname)));
+      if (a.capa.avif) {
+        assert.equal(a.capa.avif[size], a.capa[size].replace('.webp', '.avif'));
+        assert.ok(existsSync(join(root, new URL(a.capa.avif[size]).pathname)));
+      }
     }
     const html = readFileSync(join(root, 'blog', `${a.slug}.html`), 'utf8');
     const body = html.match(/<div class="k-article__body">([\s\S]*?)<\/div>/)[1].trim();

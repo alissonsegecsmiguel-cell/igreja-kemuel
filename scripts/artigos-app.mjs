@@ -1,5 +1,6 @@
 import { categoryLabel } from '../assets/js/blog-categories.mjs';
 import { DOMParser } from '@xmldom/xmldom';
+import { existsSync } from 'node:fs';
 
 export const TAGS = new Set('p h2 h3 strong em blockquote figure img figcaption a ul ol li br span'.split(' '));
 export const CLASSES = new Set(['k-article__emphasis', 'k-article__figure', 'k-article__figure--natural', 'k-article__credit']);
@@ -32,15 +33,23 @@ export function appHtml(html, pageUrl) {
   }
   return Array.from(fragment(html).childNodes).map(render).join('').trim();
 }
+const TAMANHOS = [480, 960, 1600];
+// AVIF pesa menos que o WebP. Só entra no feed quando os três tamanhos existem.
+function capas(slug, tipo, base) {
+  const caminho = size => `assets/img/blog/${slug}/capa-${size}.${tipo}`;
+  if (tipo === 'avif' && !TAMANHOS.every(size => existsSync(new URL(`../${caminho(size)}`, import.meta.url)))) return null;
+  return Object.fromEntries(TAMANHOS.map(size => [size, absolute(`/${caminho(size)}`, base)]));
+}
 export function artigosApp(posts, church, previous = '') {
   const base = church.site.url.replace(/\/$/, '');
   const artigos = posts.filter(p => p.exemplo === false && p.em_breve !== true)
     .sort((a, b) => b.data.localeCompare(a.data) || a.slug.localeCompare(b.slug)).map(p => {
       const url_site = absolute(`/blog/${p.slug}`, base);
+      const avif = p.capa && capas(p.slug, 'avif', base);
       return {
         slug: p.slug, titulo: p.titulo, subtitulo: p.subtitulo || '', resumo: p.resumo || '', categoria: categoryLabel(p),
         temas: p.temas, autor: p.autor, data: p.data, ...(p.atualizado ? { atualizado: p.atualizado } : {}), leitura: p.leitura, url_site,
-        capa: p.capa ? { ...Object.fromEntries([480, 960, 1600].map(size => [size, absolute(`/assets/img/blog/${p.slug}/capa-${size}.webp`, base)])), legenda: p.capa_legenda || '', credito: p.capa_credito || '' } : null,
+        capa: p.capa ? { ...capas(p.slug, 'webp', base), ...(avif ? { avif } : {}), legenda: p.capa_legenda || '', credito: p.capa_credito || '' } : null,
         conteudo_html: appHtml(p.html, url_site)
       };
     });

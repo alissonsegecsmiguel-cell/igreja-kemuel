@@ -2,6 +2,7 @@
 
 ## 1. Última sessão
 
+- 27/12/2026: o feed do app (dados/artigos-app.json) passou a trazer capa.avif, a mesma capa em formato mais leve, somente quando os três tamanhos existem. O campo é opcional e a versão do feed continua 1. scripts/preparar-imagens-artigo.mjs já gera esses arquivos: nenhum passo novo para publicar artigo. Nenhuma página do site mudou.
 - 27/12/2026: docs/PUBLICAR-ARTIGO.md atualizado: o app passou a buscar o feed pelo próprio servidor e funciona nos dois endereços dele. Nenhuma página do site mudou.
 
 - 27/12/2026, artigo “O QUE QUER DIZER “DEUS ME ATRAIU”?” e caminho único de publicação para blog e app. Código, destaques e imagens pelo Codex; conferência, ajuste do destaque do /blog, documentos e publicação pelo Claude Code. A montagem gera dados/artigos-app.json (versão 1, só posts reais, URLs absolutas, tags e classes em lista fechada, gerado_em estável quando nada muda); vercel.json libera a leitura só para https://app.igrejakemuel.com.br com cache de 5 minutos. O app lê esse arquivo ao abrir Reflexões: não há passo no app a cada artigo. Procedimento em docs/PUBLICAR-ARTIGO.md (docs/ fora do deploy).
