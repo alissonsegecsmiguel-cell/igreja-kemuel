@@ -44,6 +44,12 @@
 }
 
 :root {
+  /* Convite do app: telas reais em molduras estáticas, recortadas no celular. */
+  --app-phone-width: clamp(11rem, 24vw, 16rem);
+  --app-phones-width: calc(var(--app-phone-width) * 1.65);
+  --app-screens-mobile-height: calc(var(--qr-size) + var(--space-5));
+  --app-screens-height: calc(var(--qr-size) * 3);
+  --app-phone-offset: var(--space-5);
   --weight-light: 300;
   --case-label: uppercase;
   --case-natural: none;

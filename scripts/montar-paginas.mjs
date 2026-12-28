@@ -16,6 +16,7 @@ import { searchIndex } from './busca.mjs';
 import { prepareAssets } from './performance.mjs';
 import { loadAuthors, authorCard } from './autores.mjs';
 import { generatePix } from './gerar-pix.mjs';
+import { generateAppQr } from './gerar-app-qr.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Falha antes de escrever o site se o destino aprovado do PIX for alterado.
@@ -26,6 +27,7 @@ try {
   throw error;
 }
 await generatePix(root);
+await generateAppQr(root);
 const optimizeDelivery = await prepareAssets(root);
 const read = file => readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const partial = name => read(join(root, 'partials', name)).trimEnd();
@@ -83,6 +85,11 @@ function shared(html, file) {
   if (html.includes('<!-- blog-destaque:start -->')) html = apply(html, 'blog-destaque', file.startsWith('assets/') ? blogFeature(posts, '', 'demo-blog') : blogFeature(posts), file);
   // Visita: livro, cultos e mapa têm fonte única no partial.
   if (html.includes('<!-- bible-visit:start -->')) html = apply(html, 'bible-visit', partial('bible-visit.html'), file);
+  // Convite estático para o app: uma fonte na home e no catálogo.
+  if (html.includes('<!-- app-convite:start -->')) {
+    const app = partial('app-convite.html');
+    html = apply(html, 'app-convite', file.startsWith('assets/') ? app.replaceAll('src="assets/', 'src="').replaceAll('id="app', 'id="demo-app').replaceAll('aria-labelledby="app-', 'aria-labelledby="demo-app-') : app, file);
+  }
   // História: o manual e a home compartilham o painel e os capítulos.
   if (html.includes('<!-- timeline:start -->')) html = apply(html, 'timeline', partial('timeline.html'), file);
   // As cenas têm fonte única; templates inertes evitam montar SVGs fora da dobra.

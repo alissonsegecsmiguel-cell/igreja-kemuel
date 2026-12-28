@@ -15,7 +15,7 @@
   <script src="../assets/js/ui.6f322d0aea6f.min.js" defer></script>
   <script type="module" src="../assets/js/blog-search.395d90137544.min.js"></script>
   <link rel="preload" href="../assets/fonts/outfit-latin-variable.woff2" as="font" type="font/woff2" crossorigin data-performance-font>
-  <link rel="stylesheet" href="../assets/css/site.d7a418615f4f.min.css">
+  <link rel="stylesheet" href="../assets/css/site.7ab2dcdba6e0.min.css">
 </head>
 <body data-design-system>
   <!-- Ícones originais Kemuel. Fonte canônica e licença em icons/. Não são o logo. -->
@@ -394,6 +394,37 @@
         </div>
       </div>
     </section>
+    <section class="k-section" id="app-documentacao" aria-labelledby="app-documentacao-titulo">
+      <div class="k-container k-stack">
+        <p class="k-eyebrow">Componente · k-app-convite</p>
+        <h2 class="k-h3" id="app-documentacao-titulo">A igreja no seu celular.</h2>
+        <p>Convite para instalar o app, logo depois da hero e antes de #visite na home. Fonte única em <code>partials/app-convite.html</code>, aplicada pelo marcador <code>app-convite</code> na montagem. O catálogo recebe caminhos relativos a assets/ e IDs com prefixo demo-.</p>
+        <p>Fundo vermelho da marca e painel branco de leitura, com Outfit 800/h2 e Public Sans. Botão primário vermelho, fonte body-lg e alvo de pelo menos 56px, antes das imagens. Branco/vermelho: 4,61:1 AA; texto preto/branco e QR preto/branco mantêm contraste total. Link externo com aviso acessível de nova aba e rel noopener noreferrer.</p>
+        <p>Início à frente, Bíblia decorativa atrás; telas reais com dados fictícios, dimensões 640×1385, lazy e decoding async. Molduras em CSS com tokens --app-*, raios e sombra do sistema. Até 959px, a base das telas é recortada para encurtar a seção. Sem animação, data-reveal ou JavaScript novo; texto e botão ficam disponíveis imediatamente.</p>
+        <p>QR visível a partir de 1024px, com 208px, fundo branco, preto puro e margem de silêncio de quatro módulos. Gerado localmente por <code>scripts/gerar-app-qr.mjs</code> durante a montagem com a biblioteca qrcode já usada no PIX. Destino do QR e dos links: <code>https://app.igrejakemuel.com.br/instalar</code>. Nenhum serviço externo de QR ou mudança de CSP.</p>
+      </div>
+    </section>
+    <!-- app-convite:start -->
+    <section class="k-app-convite" id="demo-app" aria-labelledby="demo-app-titulo">
+      <div class="k-container k-app-convite__layout">
+        <div class="k-app-convite__copy k-stack">
+          <p class="k-eyebrow">App da Igreja Kemuel</p>
+          <h2 id="demo-app-titulo">A igreja no seu celular.</h2>
+          <p class="k-body-lg">Veja o próximo culto, leia a Bíblia, faça anotações e envie pedidos de oração. É gratuito e ocupa pouco espaço.</p>
+          <a class="k-button k-app-convite__button" href="https://app.igrejakemuel.com.br/instalar" target="_blank" rel="noopener noreferrer">Baixar o app<span class="k-sr-only"> (abre em nova aba)</span></a>
+          <p class="k-body-sm">Para Android e iPhone. Não precisa de loja de aplicativos.</p>
+          <div class="k-app-convite__qr">
+            <img src="img/app/instalar.svg" width="208" height="208" loading="lazy" decoding="async" alt="QR para baixar o app da Igreja Kemuel">
+            <p class="k-body-sm">Aponte a câmera do celular</p>
+          </div>
+        </div>
+        <div class="k-app-convite__screens">
+          <div class="k-app-convite__phone k-app-convite__phone--back" aria-hidden="true"><img src="img/app/biblia.webp" width="640" height="1385" loading="lazy" decoding="async" alt=""></div>
+          <div class="k-app-convite__phone k-app-convite__phone--front"><img src="img/app/inicio.webp" width="640" height="1385" loading="lazy" decoding="async" alt="Tela inicial do app com o próximo culto e atalhos"></div>
+        </div>
+      </div>
+    </section>    <!-- app-convite:end -->
+
     <section class="k-section" id="biblia-documentacao" aria-labelledby="biblia-documentacao-titulo">
       <div class="k-container k-stack">
         <p class="k-eyebrow">Componentes · k-service-times, k-bible e k-bible-page</p>
@@ -776,14 +807,14 @@
 <header class="k-header k-header--blog k-header--demo">
   <div class="k-container k-header__inner">
     <a class="k-brand" href="/blog" aria-label="Blog da Igreja Kemuel"><img class="k-logo k-logo--horizontal" src="/assets/brand/logo-horizontal-escuro.svg" width="394" height="142" alt="Igreja Kemuel"></a>
-    <nav class="k-doc-nav" aria-label="Navegação do blog"><a href="/blog">Reflexões</a><a href="https://www.instagram.com/igrejakemueliguatu/" data-dado-href="instagram" target="_blank" rel="noopener noreferrer">Instagram<span class="k-sr-only"> (abre em nova aba)</span></a><a href="https://www.youtube.com/@Igreja.kemuelsede" data-dado-href="youtube" target="_blank" rel="noopener noreferrer">YouTube<span class="k-sr-only"> (abre em nova aba)</span></a></nav>
+    <nav class="k-doc-nav" aria-label="Navegação do blog"><a href="https://app.igrejakemuel.com.br/instalar" target="_blank" rel="noopener noreferrer">App<span class="k-sr-only"> (abre em nova aba)</span></a><a href="/blog">Reflexões</a><a href="https://www.instagram.com/igrejakemueliguatu/" data-dado-href="instagram" target="_blank" rel="noopener noreferrer">Instagram<span class="k-sr-only"> (abre em nova aba)</span></a><a href="https://www.youtube.com/@Igreja.kemuelsede" data-dado-href="youtube" target="_blank" rel="noopener noreferrer">YouTube<span class="k-sr-only"> (abre em nova aba)</span></a></nav>
     <button class="k-menu-toggle" type="button" data-menu-toggle="menu-blog-demo" data-overlay-menu aria-controls="menu-blog-demo" aria-expanded="false"><svg class="k-icon" aria-hidden="true"><use href="#k-menu"/></svg><span data-menu-label>Menu</span></button>
   </div>
-  <nav class="k-mobile-panel" id="menu-blog-demo" aria-label="Navegação mobile do blog" hidden inert><a href="/blog">Reflexões</a><a href="https://www.instagram.com/igrejakemueliguatu/" data-dado-href="instagram" target="_blank" rel="noopener noreferrer">Instagram<span class="k-sr-only"> (abre em nova aba)</span></a><a href="https://www.youtube.com/@Igreja.kemuelsede" data-dado-href="youtube" target="_blank" rel="noopener noreferrer">YouTube<span class="k-sr-only"> (abre em nova aba)</span></a></nav>
+  <nav class="k-mobile-panel" id="menu-blog-demo" aria-label="Navegação mobile do blog" hidden inert><a href="https://app.igrejakemuel.com.br/instalar" target="_blank" rel="noopener noreferrer">Baixe o app<span class="k-sr-only"> (abre em nova aba)</span></a><a href="/blog">Reflexões</a><a href="https://www.instagram.com/igrejakemueliguatu/" data-dado-href="instagram" target="_blank" rel="noopener noreferrer">Instagram<span class="k-sr-only"> (abre em nova aba)</span></a><a href="https://www.youtube.com/@Igreja.kemuelsede" data-dado-href="youtube" target="_blank" rel="noopener noreferrer">YouTube<span class="k-sr-only"> (abre em nova aba)</span></a></nav>
 </header>
 <footer class="k-footer k-footer--page k-footer--blog k-dark">
   <div class="k-container k-grid k-grid--3">
-    <div class="k-stack"><p class="k-h5" data-dado="nome">Igreja Kemuel</p><p class="k-body-sm" data-dado="cidade">Iguatu, Ceará</p><a href="/blog">Reflexões</a></div>
+    <div class="k-stack"><p class="k-h5" data-dado="nome">Igreja Kemuel</p><p class="k-body-sm" data-dado="cidade">Iguatu, Ceará</p><a href="/blog">Reflexões</a><a href="https://app.igrejakemuel.com.br/instalar" target="_blank" rel="noopener noreferrer">App da igreja<span class="k-sr-only"> (abre em nova aba)</span></a></div>
     <div class="k-stack"><p class="k-body-sm" data-dado="endereco">Av. Dr. José Holanda Montenegro · Centro · Iguatu - CE</p><p class="k-body-sm" data-dado="cultos-resumo">Quinta-feira, 19h30 · Domingo, 18h</p><a class="k-button k-button--secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Igreja%20Kemuel%2C%20Av.%20Dr.%20Jos%C3%A9%20Holanda%20Montenegro%2C%20Centro%2C%20Iguatu%20-%20CE" data-dado-href="mapa" target="_blank" rel="noopener noreferrer">Como chegar<span class="k-sr-only"> (abre em nova aba)</span></a></div>
     <nav class="k-stack k-footer__links" aria-label="Redes da igreja"><a href="https://www.instagram.com/igrejakemueliguatu/" data-dado-href="instagram" target="_blank" rel="noopener noreferrer">Instagram<span class="k-sr-only"> (abre em nova aba)</span></a><a href="https://www.youtube.com/@Igreja.kemuelsede" data-dado-href="youtube" target="_blank" rel="noopener noreferrer">YouTube<span class="k-sr-only"> (abre em nova aba)</span></a></nav>
   </div>

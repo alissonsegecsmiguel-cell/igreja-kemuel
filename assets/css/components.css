@@ -22,6 +22,26 @@ button { touch-action: manipulation; }
 .k-section { padding-block: var(--space-section); }
 .k-section--soft { background: var(--color-surface-soft); }
 .k-page { margin-top: var(--header-height); }
+/* Convite do app: leitura e ação antes das telas, sem JavaScript ou movimento. */
+.k-app-convite { background: var(--color-red); padding-top: var(--space-5); }
+.k-app-convite__layout { display: grid; gap: var(--space-4); align-items: center; }
+.k-app-convite__copy { min-width: 0; padding: var(--space-4); border-radius: var(--radius-lg); color: var(--color-text); background: var(--color-white); }
+.k-app-convite .k-app-convite__button { display: flex; min-height: calc(var(--control-height) + var(--size-xs)); font-size: var(--text-body-lg); }
+.k-app-convite__qr { display: none; }
+.k-app-convite__screens { position: relative; width: min(100%, var(--app-phones-width)); height: var(--app-screens-mobile-height); justify-self: center; overflow: hidden; }
+.k-app-convite__phone { position: absolute; width: var(--app-phone-width); padding: var(--size-2xs); border-radius: var(--radius-lg); background: var(--color-black); box-shadow: var(--shadow-soft); overflow: hidden; }
+.k-app-convite__phone img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.k-app-convite__phone--back { inset: 0 0 auto auto; }
+.k-app-convite__phone--front { top: var(--app-phone-offset); left: 0; }
+@media (min-width: 60rem) {
+  .k-app-convite { padding-block: var(--space-5); }
+  .k-app-convite__layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .k-app-convite__screens { height: var(--app-screens-height); }
+}
+@media (min-width: 64rem) {
+  .k-app-convite__qr { display: flex; align-items: center; gap: var(--space-3); }
+  .k-app-convite__qr img { flex: none; width: var(--qr-size); height: var(--qr-size); background: var(--color-white); }
+}
 /* Discipulado reutiliza container, grid, ficha, botões e FAQ do sistema. */
 .k-discipleship-cover { display: block; width: min(100%, var(--discipleship-cover-width)); height: auto; margin-inline: auto; box-shadow: var(--shadow-soft); }
 .k-lesson-list { list-style: none; margin: 0; padding: 0; }
