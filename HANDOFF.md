@@ -2,6 +2,7 @@
 
 ## 1. Última sessão
 
+- 28/12/2026: a home mostra mudanças de um culto específico feitas por administrador no app. ui.js lê /dados/cultos-alterados.json (rewrite no vercel.json para o app, por isso connect-src self só na home) depois que a página abre, troca dia, hora e rótulo do cartão da hero e acrescenta uma linha em Venha nos visitar. Depois do culto volta sozinho; em falha vale dados/igreja.json, que continua sendo a agenda fixa. Rodapé, livro, descrições e dados estruturados mostram sempre a agenda fixa. Conferido em 360, 390 e 1440 px, com casos de Natal, Ano Novo, adiamento e falha.
 - 27/12/2026: o feed do app (dados/artigos-app.json) passou a trazer capa.avif, a mesma capa em formato mais leve, somente quando os três tamanhos existem. O campo é opcional e a versão do feed continua 1. scripts/preparar-imagens-artigo.mjs já gera esses arquivos: nenhum passo novo para publicar artigo. Nenhuma página do site mudou.
 - 27/12/2026: docs/PUBLICAR-ARTIGO.md atualizado: o app passou a buscar o feed pelo próprio servidor e funciona nos dois endereços dele. Nenhuma página do site mudou.
 

@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/dados/cultos-alterados.json",
+      "destination": "https://app.igrejakemuel.com.br/api/cultos-alterados"
+    }
+  ],
   "headers": [
     {
       "source": "/dados/artigos-app.json",

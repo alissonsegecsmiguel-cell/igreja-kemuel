@@ -939,13 +939,52 @@
   document.querySelectorAll('.k-schedule--glint').forEach(list => whenIdle(() => {
     const cards = [...list.querySelectorAll('.k-schedule__item--glint')];
     if (!cards.length) return;
-    // Próximo culto no fuso da igreja; depois do horário de início, conta o seguinte.
+    // Próximo culto no fuso da igreja; depois do horário de início, conta o seguinte. Datas civis em UTC.
     const zone = list.dataset.timezone || 'America/Fortaleza';
-    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(part => [part.type, part.value]));
-    const now = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday) * 1440 + Number(parts.hour) * 60 + Number(parts.minute);
-    const until = card => { const [h, m] = card.dataset.time.split(':').map(Number); const at = Number(card.dataset.weekday) * 1440 + h * 60 + m; return (at - now + 10080) % 10080 || 10080; };
-    const next = cards.reduce((best, card) => until(card) < until(best) ? card : best);
-    next.classList.add('is-next');
+    const day = 864e5;
+    const civil = (date, time) => Date.parse(`${date}T${time}:00Z`);
+    const short = at => { const d = new Date(at); return `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
+    const weekdays = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+    const showNext = changes => {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(part => [part.type, part.value]));
+      const today = civil(`${p.year}-${p.month}-${p.day}`, '00:00'), now = civil(`${p.year}-${p.month}-${p.day}`, `${p.hour}:${p.minute}`);
+      const services = cards.map(card => {
+        const first = today + ((Number(card.dataset.weekday) - new Date(today).getUTCDay() + 7) % 7) * day;
+        const dates = [-2, -1, 0, 1, 2, 3].map(week => {
+          const date = new Date(first + week * 7 * day).toISOString().slice(0, 10);
+          const change = changes.find(item => item.data === date && item.hora === card.dataset.time);
+          return { original: civil(date, '00:00'), at: change ? civil(change.novaData, change.novaHora) : civil(date, card.dataset.time), change };
+        });
+        const next = dates.filter(item => item.at > now).sort((a, b) => a.at - b.at)[0];
+        // Culto adiantado que já aconteceu: avisa quando é o próximo, para ninguém vir no dia de costume.
+        return { card, ...next, moved: !next.change && dates.some(item => item.change && item.original >= today && item.at <= now) };
+      });
+      const soonest = services.reduce((best, item) => item.at < best.at ? item : best);
+      services.forEach(({ card, at, change, moved }) => {
+        card.classList.toggle('is-next', card === soonest.card);
+        const write = (part, text) => { const el = card.querySelector(`.k-schedule__${part}`); if (el) el.textContent = text; };
+        if (change) {
+          const [hour, minute] = change.novaHora.split(':');
+          write('day', weekdays[new Date(at).getUTCDay()]);
+          write('time', `${Number(hour)}h${minute === '00' ? '' : minute}`);
+          write('label', `Só dia ${short(at)}`);
+        } else if (moved) write('label', `Próximo: ${short(at)}`);
+      });
+      const special = services.filter(item => item.change).sort((a, b) => a.at - b.at);
+      const times = document.querySelector('#visite .k-service-times');
+      if (times && special.length) {
+        const note = document.createElement('p');
+        note.className = 'k-body-sm';
+        note.textContent = special.map(({ at, change }) => `Horário especial${change.motivo ? ` (${change.motivo})` : ''}: ${weekdays[new Date(at).getUTCDay()].toLowerCase()}, ${short(at)}, às ${change.novaHora.replace(':00', 'h').replace(':', 'h')}.`).join(' ');
+        times.after(note);
+      }
+    };
+    showNext([]);
+    // Mudanças de um culto específico vêm do app (rewrite no mesmo domínio). Sem resposta, vale o horário fixo.
+    if (location.protocol.startsWith('http')) fetch('/dados/cultos-alterados.json', { credentials: 'omit' })
+      .then(answer => answer.ok ? answer.json() : null)
+      .then(data => { if (Array.isArray(data?.alteracoes) && data.alteracoes.length) showNext(data.alteracoes); })
+      .catch(() => {});
     // Reinicia pelas próprias animações (sem forçar layout); o pulso do ponto segue sozinho.
     const glint = (targets, now) => targets.forEach(card => {
       card.classList.toggle('is-glint-now', Boolean(now));
