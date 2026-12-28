@@ -2,6 +2,7 @@
 
 ## 1. Última sessão
 
+- 28/12/2026: no convite do app, a tela da frente passou a ser a leitura do Salmo 23 com um versículo destacado (assets/img/app/biblia-salmo.webp), a pedido do Alisson; o Início ficou atrás.
 - 28/12/2026: convite do app na home (partials/app-convite.html, id app, logo depois da hero), item App no menu e no rodapé, tudo para https://app.igrejakemuel.com.br/instalar. Telas em assets/img/app/ são do app real com dados fictícios. O QR (instalar.svg) sai de scripts/gerar-app-qr.mjs na montagem e tem teste de leitura. Construção pelo Codex, conferência pelo Claude Code em 360, 390, 768, 1024 e 1440 px.
 - 28/12/2026: referência do endereço (do outro lado do SB Mercado, campo endereco.referencia em dados/igreja.json) e estacionamento no livro, no Como chegar e nas perguntas. O endereço não tem número. WhatsApp fora do site por decisão do Alisson: o botão flutuante só volta quando contato.whatsapp.exemplo for false com número oficial; o botão de dúvidas leva ao Instagram. Perguntas de roupa e crianças respondidas com o que a igreja já informou. Faltam: duração do culto e se o visitante precisa se apresentar.
 - 28/12/2026: livro da home com o culto profético de quinta e o ministério infantil (informação do Alisson).
