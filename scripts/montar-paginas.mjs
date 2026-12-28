@@ -90,7 +90,8 @@ function shared(html, file) {
   html = apply(html, 'symbols', symbols(html, file), file);
   // Posts não têm o botão flutuante: o bloco só entra onde houver marcador.
   if (html.includes('<!-- whatsapp:start -->')) html = apply(html, 'whatsapp', partial('whatsapp.html'), file);
-  if ((file === 'blog.html' || file.startsWith('blog/')) && church.blog?.independente && church.contato.whatsapp.exemplo) html = html.replace(/<!-- whatsapp:start -->[\s\S]*?<!-- whatsapp:end -->/, '<!-- whatsapp:start -->\n<!-- whatsapp:end -->');
+  // Sem número oficial, o botão não aparece no site; o manual mantém o exemplo.
+  if (!file.startsWith('assets/') && church.contato.whatsapp.exemplo) html = html.replace(/<!-- whatsapp:start -->[\s\S]*?<!-- whatsapp:end -->/, '<!-- whatsapp:start -->\n<!-- whatsapp:end -->');
   html = apply(html, 'toast', partial('toast.html'), file);
   return fillData(html, church, file);
 }

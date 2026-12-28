@@ -24,6 +24,7 @@ function generators(d) {
     'cidade-uf': () => escape(`${e.cidade} · ${e.uf}`),
     uf: () => escape(e.uf),
     bairro: () => escape(e.bairro),
+    referencia: () => escape(e.referencia || ''),
     'rua-numero': () => escape(`${e.rua}${numeroTexto(e.numero)}`),
     'endereco-curto': () => escape(`${e.rua}, ${e.bairro}`),
     'endereco-regiao': () => escape(`${e.bairro} de ${e.cidade}, ${d.estado}`),
