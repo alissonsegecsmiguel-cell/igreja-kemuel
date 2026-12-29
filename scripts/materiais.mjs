@@ -46,13 +46,23 @@ export function materialCards(materials, prefix = 'assets/', home = false, level
   }).join('')}</div>`;
 }
 
-// Fechamento de /discipulado: o ÚNICO link do site para o PDF da apostila.
+// Versão anterior preservada para o catálogo e a página guardada no backlog.
 export function discipleshipDownload(materials, prefix = 'assets/') {
   const local = path => escape(path.replace(/^assets\//, prefix));
   const item = materials.find(m => m.pagina === '/discipulado' && m.arquivo);
   if (!item) throw new Error('Material do discipulado sem arquivo em dados/materiais.json');
   const label = [item.formato, item.tamanho].filter(Boolean).join(' · ');
   return `<div class="k-download-teaser"><img class="k-download-teaser__cover" src="${local(versioned(item.imagem_640 || item.imagem, item))}" srcset="${local(versioned(item.imagem_640 || item.imagem, item))} 640w, ${local(versioned(item.imagem, item))} 1280w" sizes="5rem" width="${item.imagem_largura}" height="${item.imagem_altura}" alt="" loading="lazy" decoding="async"><div class="k-download-teaser__body"><p class="k-download-teaser__question">Quer conhecer a apostila antes?</p><a class="k-button k-button--secondary" href="${local(versioned(item.arquivo, item))}" download="${escape(item.nome_download)}">Baixar a apostila (${escape(label)})<svg class="k-icon" aria-hidden="true"><use href="#k-download"/></svg></a>${item.paginas ? `<p class="k-download-teaser__meta">${item.paginas} páginas${item.versao ? ` · versão ${escape(item.versao)}` : ''}${item.exemplo ? ' · versão de exemplo' : ''}</p>` : ''}</div></div>`;
+}
+
+// Material no topo de /discipulado. Capa, versão, metadados e PDF têm fonte única.
+export function discipleshipMaterial(materials, prefix = 'assets/', id = 'apostila') {
+  const titleId = `${id}-arquivo-titulo`;
+  const item = materials.find(m => m.pagina === '/discipulado' && m.arquivo);
+  if (!item) throw new Error('Material do discipulado sem arquivo em dados/materiais.json');
+  const local = path => escape(versioned(path, item).replace(/^assets\//, prefix));
+  const meta = [item.paginas ? `${item.paginas} páginas` : '', item.formato, item.tamanho].filter(Boolean).map(escape).join(' · ');
+  return `<section class="k-apostila" id="${id}" aria-labelledby="${titleId}"><img class="k-apostila__cover" src="${local(item.imagem_640 || item.imagem)}" srcset="${local(item.imagem_640 || item.imagem)} 640w, ${local(item.imagem)} 1280w" sizes="(min-width: 40rem) 10rem, 5rem" width="${item.imagem_largura}" height="${item.imagem_altura}" alt="${escape(item.imagem_alt || 'Capa da apostila ' + item.titulo)}" decoding="async"><div class="k-stack"><h2 class="k-h5" id="${titleId}">${escape(item.titulo)}</h2><p class="k-body-sm k-muted">${meta}</p></div><div class="k-apostila__actions k-row"><a class="k-button" href="${local(item.arquivo)}" target="_blank" rel="noopener noreferrer" data-apostila-read>Ler a apostila<span class="k-sr-only"> (abre em nova aba)</span></a><a class="k-button k-button--secondary" href="${local(item.arquivo)}" download="${escape(item.nome_download)}">Baixar<svg class="k-icon" aria-hidden="true"><use href="#k-download"/></svg></a></div></section>`;
 }
 
 export function materialsHeader(level = 2, id = 'materiais-home') {

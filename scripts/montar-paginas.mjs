@@ -9,7 +9,8 @@ import { loadData, fillData, fillHead, jsonLd, pageUrl } from './dados-igreja.mj
 import { loadPosts, postPage, postsIndex, blogFeature } from './blog.mjs';
 import { artigosApp } from './artigos-app.mjs';
 import { loadVideos, videoSlot, testimonials, closingBackground } from './videos.mjs';
-import { loadMaterials, materialsHome, materialsPage, discipleshipDownload } from './materiais.mjs';
+import { loadMaterials, materialsHome, materialsPage, discipleshipDownload, discipleshipMaterial } from './materiais.mjs';
+import { turmaNotice, turmaHighlight, turmaOrientation } from './turma.mjs';
 import { blogPortal } from './blog-portal.mjs';
 import { loadGoals, giveSections } from './contribua.mjs';
 import { searchIndex } from './busca.mjs';
@@ -37,6 +38,7 @@ const church = loadData(root);
 function header(page) {
   if (page === 'blog' && church.blog?.independente) return partial('header-blog.html');
   let html = partial('header.html');
+  html = html.replace(/^[ \t]*<!-- turma-aviso -->\n/m, page === 'index' && church.turma?.aberta === true ? `    ${turmaNotice(church)}\n` : '');
   // Item ativo: o endereço limpo do menu é o nome do arquivo.
   html = html.replaceAll(`<a href="/${page}">`, `<a href="/${page}" aria-current="page">`);
   // Variante transparente e âncora local só na página principal.
@@ -68,6 +70,11 @@ function symbols(html, file) {
 }
 
 function shared(html, file) {
+  if (html.includes('<!-- apostila-topo:start -->')) html = apply(html, 'apostila-topo', discipleshipMaterial(materials), file);
+  if (html.includes('<!-- turma-destaque:start -->')) html = apply(html, 'turma-destaque', turmaHighlight(church), file);
+  if (html.includes('<!-- turma-aviso-demo:start -->')) html = apply(html, 'turma-aviso-demo', turmaNotice(church, true), file);
+  if (html.includes('<!-- turma-destaque-demo:start -->')) html = apply(html, 'turma-destaque-demo', turmaHighlight(church, '', 'demo-participar'), file);
+  html = html.replace(/(<span data-turma-orientacao>)[\s\S]*?(<\/span>)/g, (_, start, end) => start + turmaOrientation(church) + end);
   if (html.includes('<!-- author-demo:start -->')) html = apply(html, 'author-demo', authorCard(authors['alisson-segecs']), file);
   if (html.includes('<!-- blog-navigation-demo:start -->')) html = apply(html, 'blog-navigation-demo', partial('header-blog.html').replace('k-header--blog', 'k-header--blog k-header--demo').replaceAll('menu-blog', 'menu-blog-demo') + '\n' + partial('footer-blog.html'), file);
   // Vídeos do discipulado: dados/videos.json; sem youtube_id, player de exemplo sem requisições externas.

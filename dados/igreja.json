@@ -4,6 +4,11 @@
   "estado": "Ceará",
   "uf": "CE",
   "pais": "BR",
+  "turma": {
+    "aberta": true,
+    "nome": "Discipulado 2027",
+    "link": "/turma"
+  },
   "site": {
     "indexar": true,
     "url": "https://www.igrejakemuel.com.br"

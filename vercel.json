@@ -78,6 +78,11 @@
   ],
   "redirects": [
     {
+      "source": "/turma",
+      "destination": "https://chat.whatsapp.com/E1Qd0hzgkMrEn6RmY4BWOK",
+      "permanent": false
+    },
+    {
       "source": "/quem-somos",
       "destination": "/#quem-somos",
       "permanent": true

@@ -1,6 +1,7 @@
 /* Código Kemuel. Sem frameworks; SVGs da história autorizados do protótipo próprio. */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: calc(var(--header-height) + var(--space-3)); }
+html { --turma-notice-height: 0px; scroll-padding-top: calc(var(--header-height) + var(--turma-notice-height) + var(--space-3)); }
+html:has(body > .k-header [data-turma-notice]:not([hidden])) { --turma-notice-height: calc(var(--touch-min) + var(--space-3)); }
 body { margin: 0; color: var(--color-text); background: var(--color-surface); font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-body); letter-spacing: var(--tracking-body); overflow-wrap: break-word; }
 body.k-menu-open { overflow: hidden; }
 button, input, select, textarea { font: inherit; }
@@ -22,6 +23,38 @@ button { touch-action: manipulation; }
 .k-section { padding-block: var(--space-section); }
 .k-section--soft { background: var(--color-surface-soft); }
 .k-page { margin-top: var(--header-height); }
+/* Inscrições: faixa estática no cabeçalho; reserva espaço sem alterar a hero. */
+.k-turma-notice { color: var(--color-white); background: var(--color-red-hover); }
+.k-turma-notice__inner { display: flex; align-items: center; gap: var(--space-2); height: calc(var(--touch-min) + var(--space-3)); }
+.k-turma-notice__link { display: flex; flex: 1; align-items: center; justify-content: center; gap: var(--space-2); min-width: 0; min-height: var(--touch-min); color: inherit; font-size: var(--text-small); font-weight: var(--weight-semibold); line-height: var(--leading-heading); text-decoration: none; }
+.k-turma-notice__action { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.k-turma-notice__close { display: grid; place-items: center; flex: 0 0 var(--touch-min); width: var(--touch-min); height: var(--touch-min); padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; }
+.k-turma-notice :focus-visible { outline-color: var(--color-white); }
+.k-header:has([data-turma-notice]:not([hidden])) .k-mobile-panel { max-height: calc(100svh - var(--header-height) - var(--turma-notice-height)); }
+body:has(> .k-header [data-turma-notice]:not([hidden])) .k-hero.k-hero-led { padding-top: calc(var(--header-height) + var(--turma-notice-height) + var(--hero-led-pad-y)); }
+/* Página simples: ficha da apostila e destaque usam os tokens e botões existentes. */
+.k-discipleship-page { padding-block: var(--space-4) var(--space-6); }
+.k-discipleship-page__content { max-width: var(--discipleship-intro-width); }
+.k-apostila { display: grid; grid-template-columns: var(--discipleship-download-cover) minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-soft); }
+.k-apostila > picture { display: contents; }
+.k-apostila__cover { display: block; width: 100%; height: auto; box-shadow: var(--shadow-soft); }
+.k-apostila__actions { grid-column: 1 / -1; }
+.k-apostila__actions .k-button { flex: 1; }
+.k-turma-card { overflow: hidden; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-soft); }
+.k-turma-card__image { display: block; width: 100%; height: auto; }
+.k-turma-card__body { padding: var(--space-4); }
+.k-turma-card .k-button { display: flex; white-space: normal; text-align: center; }
+.k-discipleship-page .k-faq > summary { font-size: var(--text-h5); }
+.k-discipleship-page .k-faq__body { font-size: var(--text-body); }
+.k-discipleship-steps { margin: 0; padding-left: var(--space-4); }
+.k-discipleship-page .k-faq__body ol:not(.k-lesson-list) { padding-left: var(--space-4); }
+@media (min-width: 40rem) {
+  html:has(body > .k-header [data-turma-notice]:not([hidden])) { --turma-notice-height: var(--touch-min); }
+  .k-turma-notice__inner { height: var(--touch-min); }
+  .k-apostila { grid-template-columns: calc(var(--discipleship-download-cover) * 2) minmax(0, 1fr); }
+  .k-apostila__cover { grid-row: 1 / 3; }
+  .k-apostila__actions { grid-column: 2; }
+}
 /* Convite do app: leitura e ação antes das telas, sem JavaScript ou movimento. */
 .k-app-convite { background: var(--color-red); padding-top: var(--space-5); }
 .k-app-convite__layout { display: grid; gap: var(--space-4); align-items: center; }

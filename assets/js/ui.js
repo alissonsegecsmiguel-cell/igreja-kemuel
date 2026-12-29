@@ -2,17 +2,43 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  // Preferência por turma; armazenamento bloqueado não impede ler nem fechar o aviso.
+  document.querySelectorAll('[data-turma-notice]').forEach(notice => {
+    try { notice.hidden = localStorage.getItem(notice.dataset.turmaKey) === '1'; } catch {}
+    notice.querySelector('[data-turma-close]')?.addEventListener('click', () => {
+      notice.hidden = true;
+      try { localStorage.setItem(notice.dataset.turmaKey, '1'); } catch {}
+      document.querySelector('.k-brand')?.focus({ preventScroll: true });
+    });
+  });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const tokens = getComputedStyle(root);
   // Ler a altura antes de escrever os atributos SVG evita um segundo layout síncrono.
   const overHeader = document.querySelector('.k-header--over');
-  const overHeaderHeight = overHeader?.offsetHeight || 0;
+  const overHeaderInner = overHeader?.querySelector('.k-header__inner');
   // CSS minificado pode expressar o mesmo tempo em s ou ms.
   const milliseconds = value => parseFloat(value) * (value.trim().endsWith('ms') ? 1 : 1000);
   const duration = name => milliseconds(tokens.getPropertyValue('--duration-' + name));
   const easing = tokens.getPropertyValue('--ease').trim();
   const faqShift = `translateY(calc(${tokens.getPropertyValue('--tooltip-offset').trim()} * -1))`;
   const faqAnimations = new Map();
+  // Links antigos também revelam conteúdo dentro de sanfonas nativas.
+  function revealHash() {
+    if (!location.hash) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let disclosure = target.closest('details');
+    if (!disclosure) return;
+    while (disclosure) {
+      disclosure.open = true;
+      disclosure = disclosure.parentElement?.closest('details');
+    }
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  }
+  revealHash();
+  window.addEventListener('hashchange', revealHash);
   // Loop somente no fundo da hero. Vídeo opt-in após os arquivos serem instalados.
   const assetBase = new URL('../', document.currentScript.src);
   const mobileVideo = matchMedia(`(max-width: ${parseFloat(tokens.getPropertyValue('--hero-led-media-mobile')) - .01}px)`);
@@ -141,9 +167,23 @@
   // Cabeçalho sobre a hero: sólido assim que a hero sai de trás dele.
   if (overHeader) {
     if ('IntersectionObserver' in window && heroes.length) {
-      new IntersectionObserver(([entry]) => {
-        overHeader.classList.toggle('is-solid', !entry.isIntersecting);
-      }, { rootMargin: `-${overHeaderHeight}px 0px 0px 0px` }).observe(heroes[0]);
+      let headerObserver;
+      const trackHeader = () => {
+        headerObserver?.disconnect();
+        // O painel aberto não faz parte da altura do cabeçalho sobre a hero.
+        const height = (overHeaderInner?.offsetHeight || 0) + (overHeader.querySelector('[data-turma-notice]')?.offsetHeight || 0);
+        headerObserver = new IntersectionObserver(([entry]) => {
+          overHeader.classList.toggle('is-solid', !entry.isIntersecting);
+        }, { rootMargin: `-${height}px 0px 0px 0px` });
+        headerObserver.observe(heroes[0]);
+      };
+      trackHeader();
+      if ('ResizeObserver' in window) {
+        const resize = new ResizeObserver(trackHeader);
+        if (overHeaderInner) resize.observe(overHeaderInner);
+        const notice = overHeader.querySelector('[data-turma-notice]');
+        if (notice) resize.observe(notice);
+      }
     } else overHeader.classList.add('is-solid');
   }
   let toastTimer;
@@ -184,7 +224,7 @@
       }
       if (overlay) {
         document.body.classList.toggle('k-menu-open', open);
-        document.querySelectorAll('main, .k-whatsapp, .k-endnote, .k-footer--page').forEach(el => { el.inert = open; });
+        document.querySelectorAll('main, .k-whatsapp, .k-endnote, .k-footer--page, [data-turma-notice]').forEach(el => { el.inert = open; });
       }
       panel.classList.remove('is-closing');
       if (open) {

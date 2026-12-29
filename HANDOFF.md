@@ -2,6 +2,8 @@
 
 ## 1. Última sessão
 
+- 29/12/2026: inscrições do Discipulado 2027. Interruptor único em dados/igreja.json (turma.aberta): liga a faixa no topo da home e o convite em /discipulado; com false os dois somem e o texto volta a orientar a falar com o pastor. O endereço /turma redireciona (temporário, em vercel.json) para o grupo de WhatsApp, por pedido do Alisson; trocar o grupo é só ali. O app tem interruptor próprio (conteudo/app/links.json). **Desligar os dois quando a turma começar.**
+- 29/12/2026, BACKLOG: a página completa do Discipulado (vídeos, fotos, depoimentos e contador ainda de exemplo) está inteira em backlog/discipulado-completa.html, fora da montagem e do deploy. Retomar quando houver material real. O app sincroniza os textos a partir desse arquivo, então não apagar. No ar ficou uma versão simples, igual à do app, com a apostila no topo. Construção pelo Codex, conferência pelo Claude Code em 360, 390, 768, 1024 e 1440 px.
 - 28/12/2026: Primeira vez? sem textos provisórios. Informado pelo Alisson: culto de cerca de 2 horas; visitante não precisa se apresentar.
 - 28/12/2026: no convite do app, a tela da frente passou a ser a leitura do Salmo 23 com um versículo destacado (assets/img/app/biblia-salmo.webp), a pedido do Alisson; o Início ficou atrás.
 - 28/12/2026: convite do app na home (partials/app-convite.html, id app, logo depois da hero), item App no menu e no rodapé, tudo para https://app.igrejakemuel.com.br/instalar. Telas em assets/img/app/ são do app real com dados fictícios. O QR (instalar.svg) sai de scripts/gerar-app-qr.mjs na montagem e tem teste de leitura. Construção pelo Codex, conferência pelo Claude Code em 360, 390, 768, 1024 e 1440 px.
