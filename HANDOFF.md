@@ -163,7 +163,7 @@
 
 ## 3. Em andamento
 
-- Nada. Em 01/01/2027: conto "O menino que descobriu o livro" publicado (Fé · Contos cristãos; o texto guarda um segredo, não revelar em legenda, temas ou etiquetas) e as três capas refeitas no padrão de docs/CAPAS.md 2.0. Capa do conto trocada pela ideia do Alisson (menino assustado com a maleta, homens de preto); capas sem legenda visível; texto dos artigos maior (--article-size, 21 a 24px, no site e no app). Leitura igual nos dois: fundo creme, capitular, botão "Aa" (4 tamanhos e Claro/Noite, chave kemuel-leitura), travessão preso às palavras vizinhas e cabeçalho que se esconde ao descer no site. Falta: "continuar de onde parei" (sugerido, não pedido). Separadores "***" dos contos centralizados (classe k-article__separator, no site e no app).
+- Nada. Em 01/01/2027: conto "O menino que descobriu o livro" publicado (Fé · Contos cristãos; o texto guarda um segredo, não revelar em legenda, temas ou etiquetas) e as três capas refeitas no padrão de docs/CAPAS.md 2.0. Capa do conto trocada pela ideia do Alisson (menino assustado com a maleta, homens de preto); capas sem legenda visível; texto dos artigos maior (--article-size, 21 a 24px, no site e no app). Leitura igual nos dois: fundo creme, capitular, botão "Aa" (4 tamanhos e Claro/Noite, chave kemuel-leitura), travessão preso às palavras vizinhas e cabeçalho que se esconde ao descer no site. Velocidade conferida em 01/01/2027 (celular simulado): capa 960 no artigo em telefone, texto e capa em cerca de 2 s. Falta: "continuar de onde parei" (sugerido, não pedido). Separadores "***" dos contos centralizados (classe k-article__separator, no site e no app).
 
 ## 4. Próximas tarefas
 
