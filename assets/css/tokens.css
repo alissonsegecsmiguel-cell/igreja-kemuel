@@ -573,6 +573,7 @@
   /* Post do blog (k-article): leitura em coluna, Newsreader no texto. */
   --article-measure: 60ch; /* Na Newsreader, 60ch dá cerca de 65 caracteres por linha (medido). */
 
+  --article-size: clamp(1.3125rem, 1.26rem + .22vw, 1.5rem); /* Texto dos artigos: 21px no celular, até 24px. Pedido do Alisson em 01/01/2027. */
   --article-leading: var(--leading-body);
   --article-paragraph-gap: 1.1em;
 
