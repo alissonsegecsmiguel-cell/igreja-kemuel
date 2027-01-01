@@ -35,7 +35,8 @@ As imagens de referência ficam em `referencias/capas-livro-ilustrado/arquivos/`
 3. **Um personagem principal**, no máximo um secundário e um animal.
 4. **Movimento em diagonal:** caminho, capa ao vento, braço esticado, folhas.
 5. **Marca da série:** um toque de vermelho tijolo em cada capa.
-6. **Não entregar o segredo.** Se o texto guarda uma revelação para o leitor (comum em conto), a capa não a mostra, e legenda, resumo, temas e etiquetas também não a dizem.
+6. **Fiel ao que o texto conta.** Roupa, objetos e situação combinam com o momento: nada de uniforme num dia sem aula. Na dúvida, reler o trecho antes de escrever a cena.
+7. **Não entregar o segredo.** Se o texto guarda uma revelação para o leitor (comum em conto), a capa não a mostra, e legenda, resumo, temas e etiquetas também não a dizem.
 
 ## Formato e cortes
 
@@ -56,6 +57,8 @@ Se um dia a capa precisar de título (peça para rede social), ele é aplicado d
    - os seis sinais, um por um;
    - mãos, rostos e letras acidentais;
    - lógica do espaço (paredes, janelas, portas: o que está fora só aparece pela abertura);
+   - cada objeto é um só e faz sentido (uma janela não pode parecer duas, um livro não pode parecer ter duas capas): ampliar e olhar objeto por objeto;
+   - roupa e objetos conferidos com o trecho do texto;
    - semelhança com personagem conhecido;
    - segredo do texto preservado;
    - cortes nos três formatos.

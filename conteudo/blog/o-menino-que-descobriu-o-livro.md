@@ -12,7 +12,8 @@ exemplo: false
 recomendado: false
 temas: ["família","infância","segredo","mistério","coragem","perseguição","contos cristãos"]
 capa: "capa"
-capa_legenda: "Um menino de óculos, ajoelhado na cama, levanta o travesseiro e abre um livro grosso de capa preta."
+capa_versao: 2
+capa_legenda: "À noite, um menino pequeno de uniforme preto abraça sua maleta na rua, assustado, cercado por homens de preto."
 capa_credito: "Ilustração original criada com inteligência artificial para a Igreja Kemuel."
 ---
 

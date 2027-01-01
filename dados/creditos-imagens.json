@@ -236,6 +236,20 @@
       },
       "sha256_original": "6151e2db81ab886ebea16ad7a2fbe0b2cdc006abc463cdccf64bec27eee4e8ae",
       "tratamento": "Capas 3:2 e cards proporcionais; prévia 1200×630 com foco 50% 50%; sem ampliação. capa_versao: 1."
+    },
+    {
+      "arquivo": "assets/img/blog/originais/o-menino-que-descobriu-o-livro/capa-livro-ia-v2.png",
+      "obra": "À noite, um menino pequeno de uniforme preto abraça sua maleta na rua, assustado, cercado por homens de preto.",
+      "data": "2027-01-01",
+      "licenca": "Ilustração original por IA; uso autorizado pelo Alisson em 01/01/2027, conforme docs/CAPAS.md.",
+      "fonte": "geração por IA no Codex",
+      "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel.",
+      "resolucao_original": {
+        "largura": 1536,
+        "altura": 1024
+      },
+      "sha256_original": "c698b84b412232ff58007fd210dbd361f9a90d1026a72769d7bf7ef6eab8d12e",
+      "tratamento": "Capas 3:2 e cards proporcionais; prévia 1200×630 com foco 50% 75%; sem ampliação. capa_versao: 2."
     }
   ]
 }
