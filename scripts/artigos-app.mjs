@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { capaUrl } from './capas.mjs';
 
 export const TAGS = new Set('p h2 h3 strong em blockquote figure img figcaption a ul ol li br span'.split(' '));
-export const CLASSES = new Set(['k-article__emphasis', 'k-article__figure', 'k-article__figure--natural', 'k-article__credit']);
+export const CLASSES = new Set(['k-article__emphasis', 'k-article__separator', 'k-article__figure', 'k-article__figure--natural', 'k-article__credit']);
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 export function fragment(html) {
   return new DOMParser({ errorHandler: { warning: m => { throw new Error(`HTML inválido: ${m}`); }, error: m => { throw new Error(m); }, fatalError: m => { throw new Error(m); } } })

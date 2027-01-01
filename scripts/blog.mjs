@@ -46,6 +46,8 @@ export async function loadPosts(root) {
     if (meta.etiquetas !== undefined && (!Array.isArray(meta.etiquetas) || meta.etiquetas.some(t => typeof t !== 'string' || !t.trim()))) throw new Error(`${file}: etiquetas deve ser uma lista de textos não vazios`);
     const img = `../assets/img/blog/${slug}/`;
     let html = marked.parse(body, { gfm: true, breaks: false });
+    // Separador de cenas dos contos: o texto continua literal, só ganha a classe que centraliza.
+    html = html.replace(/<p>\*\*\*<\/p>/g, '<p class="k-article__separator">***</p>');
     // Citação em destaque e imagem sozinha num parágrafo viram figuras do k-article.
     html = html.replace(/<blockquote>\s*<p>([\s\S]*?)<\/p>\s*<\/blockquote>/g, '<figure class="k-article__quote"><blockquote><p>$1</p></blockquote></figure>');
     html = html.replace(/<p><img src="([^"]+)" alt="([^"]*)"(?: title="([^"]*)")?\s*\/?><\/p>/g, (_, src, alt, credit = '') =>

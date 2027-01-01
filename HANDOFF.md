@@ -163,7 +163,7 @@
 
 ## 3. Em andamento
 
-- Nada. Em 01/01/2027: conto "O menino que descobriu o livro" publicado (Fé · Contos cristãos; o texto guarda um segredo, não revelar em legenda, temas ou etiquetas) e as três capas refeitas no padrão de docs/CAPAS.md 2.0. Ideia aberta: centralizar os separadores "***" dos contos.
+- Nada. Em 01/01/2027: conto "O menino que descobriu o livro" publicado (Fé · Contos cristãos; o texto guarda um segredo, não revelar em legenda, temas ou etiquetas) e as três capas refeitas no padrão de docs/CAPAS.md 2.0. Separadores "***" dos contos centralizados (classe k-article__separator, no site e no app).
 
 ## 4. Próximas tarefas
 
