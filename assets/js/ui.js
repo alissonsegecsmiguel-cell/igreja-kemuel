@@ -1125,6 +1125,8 @@
     };
     addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(updateReading); } }, { passive: true });
     addEventListener('resize', updateReading);
+    document.addEventListener('kemuel:reading-change', updateReading);
+    if ('ResizeObserver' in window) new ResizeObserver(updateReading).observe(article);
     updateReading();
   }
   document.querySelectorAll('[data-share-copy]').forEach(button => {

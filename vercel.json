@@ -67,7 +67,7 @@
       ]
     },
     {
-      "source": "/assets/js/:name(ui|blog-search).:hash([a-f0-9]+).min.js",
+      "source": "/assets/js/:name(ui|blog-search|reading).:hash([a-f0-9]+).min.js",
       "headers": [
         {
           "key": "Cache-Control",

@@ -42,7 +42,7 @@ function header(page) {
   // Item ativo: o endereço limpo do menu é o nome do arquivo.
   html = html.replaceAll(`<a href="/${page}">`, `<a href="/${page}" aria-current="page">`);
   // Variante transparente e âncora local só na página principal.
-  if (page === 'index') html = html.replace('<header class="k-header">', '<header class="k-header k-header--over">').replaceAll('href="/#visite"', 'href="#visite"');
+  if (page === 'index') html = html.replace('<header class="k-header"', '<header class="k-header k-header--over"').replaceAll('href="/#visite"', 'href="#visite"');
   return html;
 }
 

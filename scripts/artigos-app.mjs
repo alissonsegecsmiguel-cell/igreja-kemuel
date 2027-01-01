@@ -21,6 +21,8 @@ export function appHtml(html, pageUrl) {
     if (node.nodeType !== 1) throw new Error('Feed: comentário ou nó HTML não permitido.');
     const tag = node.nodeName;
     if (!TAGS.has(tag)) throw new Error(`Feed: tag <${tag}> fora da lista permitida em ${pageUrl}.`);
+    // Marcação de capitular do site não faz parte do conteúdo/editorial do app.
+    if (tag === 'span' && ['k-article__opening-mark', 'k-article__initial'].includes(node.getAttribute('class'))) return Array.from(node.childNodes).map(render).join('');
     const classes = (node.getAttribute('class') || '').split(/\s+/).filter(c => CLASSES.has(c));
     if (tag === 'span' && !classes.includes('k-article__credit')) throw new Error(`Feed: span só é permitido para crédito em ${pageUrl}.`);
     let attrs = classes.length ? ` class="${classes.join(' ')}"` : '';

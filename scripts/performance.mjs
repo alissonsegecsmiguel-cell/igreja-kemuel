@@ -21,7 +21,7 @@ export async function prepareAssets(root) {
   const css = transform({ filename: 'site.css', code: Buffer.concat([read('assets/css/tokens.css'), Buffer.from('\n'), read('assets/css/components.css')]), minify: true }).code;
   const styles = version('assets/css/site.min.css', css);
   const scripts = {};
-  for (const [name, module] of [['ui', false], ['blog-search', true]]) {
+  for (const [name, module] of [['ui', false], ['blog-search', true], ['reading', false]]) {
     const result = await build({ entryPoints: [resolve(root, `assets/js/${name}.js`)], bundle: module, minify: true, write: false, target: 'es2020', ...(module ? { format: 'esm' } : {}) });
     scripts[name] = version(`assets/js/${name}.min.js`, result.outputFiles[0].contents);
   }

@@ -6,11 +6,52 @@ import { robots, twitterTags } from './dados-igreja.mjs';
 import { readingCallout } from './blog-callout.mjs';
 import { authorCard } from './autores.mjs';
 import { capaUrl } from './capas.mjs';
+import { fragment } from './artigos-app.mjs';
 import { postCategories, categoryLabel, categoryKeys, matchesCategory } from '../assets/js/blog-categories.mjs';
 
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const CSP = "default-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const WORDS_PER_MINUTE = 200;
+
+// Só nós de texto do HTML montado: atributos e fontes editoriais permanecem literais.
+// No meio da frase, palavra, travessão e palavra seguinte andam juntos: o travessão não fica no fim
+// nem no começo da linha (no começo pareceria a fala de outra pessoa).
+export const bindReadingDashes = html => html.replace(/(<(?:[^>"']|"[^"]*"|'[^']*')*>)|([ \t]*)—[ \t]+/g, (match, tag, antes) => tag || `${antes ? '\u00a0' : ''}—\u00a0`);
+
+// ::first-letter inclui pontuação de abertura. Não ampliar aspas/travessão junto à letra.
+// Anota só o HTML do site; o feed remove esses invólucros de apresentação.
+export function articleOpening(html) {
+  return html.replace(/^\s*<p>([\s\S]*?)<\/p>/, full => {
+    const paragraph = fragment(full.trim()).firstChild;
+    const match = paragraph.textContent.match(/^([\s\p{P}]*\p{P}[\s\p{P}]*)(\p{L})/u);
+    if (!match) return full;
+    let prefix = match[1].length, letter = match[2].length;
+    const nodes = [];
+    const collect = node => {
+      if (node.nodeType === 3) nodes.push(node);
+      else Array.from(node.childNodes).forEach(collect);
+    };
+    collect(paragraph);
+    for (const node of nodes) {
+      let remaining = node.data;
+      for (const [length, className] of [[Math.min(prefix, remaining.length), 'k-article__opening-mark'], [0, 'k-article__initial']]) {
+        const count = className === 'k-article__initial' ? (prefix === 0 ? Math.min(letter, remaining.length) : 0) : length;
+        if (!count) continue;
+        const span = paragraph.ownerDocument.createElement('span');
+        span.setAttribute('class', className);
+        span.appendChild(paragraph.ownerDocument.createTextNode(remaining.slice(0, count)));
+        node.parentNode.insertBefore(span, node);
+        remaining = remaining.slice(count);
+        if (className === 'k-article__opening-mark') prefix -= count;
+        else letter -= count;
+      }
+      node.data = remaining;
+      if (!prefix && !letter) break;
+    }
+    paragraph.setAttribute('class', 'k-article__opening--punctuated');
+    return paragraph.toString();
+  });
+}
 
 function parse(source, file) {
   const m = source.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -52,6 +93,7 @@ export async function loadPosts(root) {
     html = html.replace(/<blockquote>\s*<p>([\s\S]*?)<\/p>\s*<\/blockquote>/g, '<figure class="k-article__quote"><blockquote><p>$1</p></blockquote></figure>');
     html = html.replace(/<p><img src="([^"]+)" alt="([^"]*)"(?: title="([^"]*)")?\s*\/?><\/p>/g, (_, src, alt, credit = '') =>
       `<figure class="k-article__figure"><img src="${img}${src}" alt="${alt}" width="960" loading="lazy" decoding="async"><figcaption>${alt}${credit ? ` <span class="k-article__credit">${credit}</span>` : ''}</figcaption></figure>`);
+    html = bindReadingDashes(html);
     const minutes = Math.max(1, Math.ceil((words(body) + words(meta.subtitulo || '') + words(meta.titulo)) / WORDS_PER_MINUTE));
     if (file.startsWith('em-breve/') && meta.em_breve !== true) throw new Error(`${file}: mova o texto completo para conteudo/blog/ antes de publicar`);
     if (meta.slug && meta.slug !== slug) throw new Error(`${file}: slug diferente do nome do arquivo`);
@@ -113,13 +155,14 @@ export function postPage(post, posts, church, authors = {}) {
       <figure class="k-article__cover"><img src="${capaUrl(post, `../assets/img/blog/${post.slug}/capa-960.webp`)}" srcset="${capaUrl(post, `../assets/img/blog/${post.slug}/capa-960.webp`)} 960w, ${capaUrl(post, `../assets/img/blog/${post.slug}/capa-1600.webp`)} 1600w" sizes="(min-width: 60rem) 52rem, 100vw" width="1600" height="1067" alt="${esc(post.capa_legenda || post.titulo)}" fetchpriority="high" decoding="async"></figure>` : '';
   const reading = related(post, posts).map(p => `<li><a class="k-post-link" href="${p.url}" aria-label="Ler: ${esc(p.titulo)}"><span class="k-article__category">${esc(categoryLabel(p))}</span><span class="k-article__related-title">${esc(p.titulo)}</span>${readingCallout(p)}</a></li>`).join('');
   return `<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-reading-page>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${robots(church, post.exemplo === true, true)}">
   <meta http-equiv="Content-Security-Policy" content="${CSP}">
+  <script src="../assets/js/reading.js"></script>
   <title>${esc(title)}</title>
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="article">
@@ -160,10 +203,29 @@ ${post.exemplo === true ? '      <p class="k-article__notice">Este é um texto d
         <p class="k-article__category">${esc(categoryLabel(post))}</p>
         <h1 class="k-article__title" id="post-titulo">${esc(post.titulo)}</h1>
         ${post.subtitulo ? `<p class="k-article__dek">${esc(post.subtitulo)}</p>` : ''}
+        <div class="k-article__meta-row">
         <p class="k-article__byline">Por ${esc(post.autor)} · <time datetime="${post.data}">${longDate(post.data)}</time> · ${post.leitura} min de leitura</p>
+        <div class="k-reading-settings" data-reading-settings hidden>
+          <button class="k-reading-settings__trigger" type="button" aria-label="Ajustes de leitura" aria-controls="ajustes-leitura" aria-expanded="false" data-reading-toggle>Aa</button>
+          <section class="k-reading-settings__panel" id="ajustes-leitura" aria-label="Ajustes de leitura" hidden>
+            <div class="k-reading-settings__heading">
+              <p class="k-label" id="leitura-tamanho">Tamanho da letra</p>
+              <button type="button" data-reading-close aria-label="Fechar ajustes de leitura">×</button>
+            </div>
+            <div class="k-reading-settings__sizes" role="group" aria-labelledby="leitura-tamanho">
+              ${['Menor', 'Padrão', 'Maior', 'Máximo'].map((name, size) => `<button type="button" data-reading-size-choice="${size}" aria-label="${name}" aria-pressed="${size === 1}">A</button>`).join('')}
+            </div>
+            <p class="k-label" id="leitura-tema">Tema</p>
+            <div class="k-reading-settings__themes" role="group" aria-labelledby="leitura-tema">
+              <button type="button" data-reading-theme-choice="light" aria-pressed="true">Claro</button><button type="button" data-reading-theme-choice="night" aria-pressed="false">Noite</button>
+            </div>
+            <p class="k-caption" role="status" aria-atomic="true" data-reading-storage-status></p>
+          </section>
+        </div>
+        </div>
       </header>${coverHtml}
       <div class="k-article__body">
-${post.html.trim()}
+${articleOpening(post.html.trim())}
       </div>
 ${post.referencia ? `      <p class="k-article__reference">Texto base: ${esc(post.referencia)}</p>\n` : ''}      <footer class="k-article__footer">
         <div class="k-article__share"><p class="k-article__label">Compartilhar</p><button class="k-article__link" type="button" data-share-copy data-url="${url}">Copiar link</button><a class="k-article__link" href="https://wa.me/?text=${share}" target="_blank" rel="noopener noreferrer">WhatsApp<span class="k-sr-only"> (abre em nova aba)</span></a></div>

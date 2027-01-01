@@ -574,7 +574,29 @@
   --article-measure: 60ch; /* Na Newsreader, 60ch dá cerca de 65 caracteres por linha (medido). */
 
   --article-size: clamp(1.3125rem, 1.26rem + .22vw, 1.5rem); /* Texto dos artigos: 21px no celular, até 24px. Pedido do Alisson em 01/01/2027. */
-  --article-leading: var(--leading-body);
+  --article-leading: 1.75;
+  /* Leitura: padrão preservado, um degrau abaixo e dois acima. */
+  --reading-size-0: calc(var(--article-size) * .875);
+  --reading-size-1: var(--article-size);
+  --reading-size-2: calc(var(--article-size) * 1.125);
+  --reading-size-3: calc(var(--article-size) * 1.25);
+  --reading-body-size: var(--reading-size-1);
+  --reading-paper: var(--paper-warm);
+  --reading-panel-width: 19rem;
+  --reading-panel-z: 2;
+  --reading-accent: var(--color-red-hover);
+  --reading-night-paper: #191b20;
+  --reading-night-panel: var(--reading-night-paper);
+  --reading-night-text: #f1eee7;
+  --reading-night-muted: #c2beb6;
+  --reading-night-rule: #8d9099;
+  --reading-night-control: var(--reading-night-rule);
+  --reading-night-accent: #ff9da4;
+  --reading-night-selection: #383c48;
+  --reading-dropcap-size: calc(var(--reading-body-size) * 4.5);
+  --reading-dropcap-leading: 1;
+  --reading-dropcap-lines: 3;
+  --reading-header-shift: -100%;
   --article-paragraph-gap: 1.1em;
 
   --article-title-leading: var(--leading-heading);
