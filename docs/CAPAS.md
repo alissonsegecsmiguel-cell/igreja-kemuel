@@ -1,74 +1,83 @@
 # Design system das capas do blog e do app
 
-Versão 1.0, aprovada pelo Alisson em 01/01/2027.
+Versão 2.0, de 01/01/2027. Substitui a 1.0 (pintura densa, que misturava Nárnia e Harry Potter).
 Vale apenas para capas de artigo. O resto do site segue `assets/design_system.html`.
 
 ## Ideia em uma frase
 
-Cada artigo é a capa de um livro de aventura: uma cena pintada à mão, com um momento em movimento, que se desfaz em papel creme.
+Cada capa é uma ilustração de livro infantil clássico, como as de Pauline Baynes nas edições coloridas de As Crônicas de Nárnia: um **desenho a nanquim**, colorido depois, sobre muito papel claro.
 
-## O que vem das referências
+Referência única: Nárnia. Harry Potter e pintura de fantasia atual não entram mais.
+As imagens de referência ficam em `referencias/capas-livro-ilustrado/arquivos/` (fora do Git e do site).
 
-| De onde | O que usamos | O que não usamos |
-|---|---|---|
-| Nárnia (HarperCollins Brasil, ilustrações de Pauline Baynes) | traço de nanquim com aquarela, fundo que se dissolve no papel, cena clara e legível, dourado | personagens, criaturas, logotipo, composições |
-| Harry Potter (capas de Mary GrandPré, Selznick, Kay) | céu dramático, luz quente contra azul, movimento em diagonal, moldura natural em arco | personagens, símbolos, letreiro, composições |
+## Os seis sinais (todos obrigatórios)
 
-Referências guardadas em `referencias/capas-livro-ilustrado/` (fora do Git e do site).
+1. **O traço aparece.** Contorno fino de pena em tudo, com hachuras e pontilhado fazendo a sombra e a textura.
+2. **A cor é fina e clara.** Aguadas chapadas sobre o desenho: verde grama, verde sálvia, azul céu, ocre, marrom, vermelho tijolo, amarelo mostarda. Luz de dia, limpa.
+3. **Figuras simples e elegantes**, rostos pequenos, poucas linhas. Folhas, capim, dobras e nuvens tratados de forma decorativa.
+4. **Pouca profundidade.** Nada de cinema: sem luz volumétrica, brilho, partículas ou desfoque.
+5. **Pinceladas brancas em diagonal** cortando a cena nos cantos. A imagem nunca parece um retângulo.
+6. **Papel em volta**, creme claro `#F4F0E8`, com faixa livre no alto e embaixo.
+
+## Nunca
+
+- Pintura digital, anime, 3D, pôr do sol dramático, sombra pesada ou aparência de foto.
+- Personagens, criaturas, composições, letreiro ou logotipo de Nárnia ou de outra obra.
+- Personagem que lembre um famoso de outra série (ex.: menino de cabelo escuro bagunçado com óculos redondos).
+- Deus ou Jesus representados, auréolas, santos ou iconografia católica.
+- Pessoas reais, membros da igreja ou acontecimentos reais da igreja.
+- Violência gráfica, demônios, texto ou assinatura dentro da arte.
 
 ## Regras da cena
 
 1. **Um momento, não um conceito.** Alguém fazendo algo: caminhando, olhando, abrindo, esperando.
-2. **A cena nasce do texto.** Uma imagem ou passagem do artigo vira a situação.
+2. **A cena nasce do texto**, com os detalhes dele (roupa, objetos, lugar).
 3. **Um personagem principal**, no máximo um secundário e um animal.
-4. **Duas forças:** sombra de um lado, luz quente do outro. A luz mostra para onde o texto vai.
-5. **Moldura natural:** galhos, nuvens ou rochas fechando o alto e um dos lados.
-6. **Movimento:** caminho, vento, folhas ou capa, em diagonal.
-
-## Acabamento
-
-- Nanquim firme com aquarela e guache, grão de papel visível.
-- Bordas irregulares de pincel dissolvendo em papel creme `#F4F0E8` (o mesmo `--paper-warm` do site), sempre à esquerda e embaixo.
-- Cores: creme, azul noite, verde musgo, dourado âmbar e um toque de terracota (na roupa do personagem principal, como marca da série).
-- Sem moldura reta, sem degradê digital, sem aparência de foto ou de 3D.
+4. **Movimento em diagonal:** caminho, capa ao vento, braço esticado, folhas.
+5. **Marca da série:** um toque de vermelho tijolo em cada capa.
+6. **Não entregar o segredo.** Se o texto guarda uma revelação para o leitor (comum em conto), a capa não a mostra, e legenda, resumo, temas e etiquetas também não a dizem.
 
 ## Formato e cortes
 
 - Arte mestre horizontal 3:2, no mínimo 1536 × 1024.
 - Cortes usados: 3:2 (blog), faixa larga (cartão do app) e 1200 × 630 (WhatsApp). Rostos e o foco da cena ficam no miolo, com folga de 12% em cima e embaixo.
-- Terço de baixo calmo. A capa aparece inteira: o destaque do /blog põe o texto ao lado ou embaixo, nunca por cima.
+- A capa aparece inteira no blog: o título nunca fica por cima dela.
 
 ## Título
 
 A arte **não leva letras**. O título já aparece ao lado, em texto de verdade (lido por leitor de tela e pela busca), e os cortes cortariam o letreiro.
 Se um dia a capa precisar de título (peça para rede social), ele é aplicado depois, por cima, com a fonte do site, nunca desenhado pelo gerador de imagem.
 
-## Nunca
-
-- Personagens ou marcas de Nárnia, Harry Potter ou outra obra; imitar artista vivo.
-- Deus ou Jesus representados, auréolas, santos ou iconografia católica.
-- Pessoas reais, membros da igreja ou acontecimentos reais da igreja.
-- Violência gráfica, demônios, texto ou assinatura dentro da arte.
-
 ## Como produzir
 
-1. Ler o artigo e escrever a cena em duas frases (quem, fazendo o quê, onde, de onde vem a luz).
-2. Gerar no Codex (gerador de imagem), com o pedido base abaixo mais a cena.
-3. Conferir: mãos, rostos, letras acidentais, cortes nos três formatos e semelhança com obra conhecida.
-4. Mostrar ao Alisson antes de publicar.
+1. Ler o artigo inteiro e escrever a cena em duas ou três frases.
+2. Gerar no Codex (gerador de imagem) **anexando duas a quatro imagens de referência** com `-i`, só como referência de traço e cor. Sem as imagens, o resultado volta a virar pintura.
+3. Revisar com rigor antes de publicar:
+   - os seis sinais, um por um;
+   - mãos, rostos e letras acidentais;
+   - lógica do espaço (paredes, janelas, portas: o que está fora só aparece pela abertura);
+   - semelhança com personagem conhecido;
+   - segredo do texto preservado;
+   - cortes nos três formatos.
+   Reprovou em um item: gerar de novo dizendo exatamente o que mudar.
+4. Mostrar ao Alisson antes de publicar, salvo quando ele pedir que a revisão seja feita direto.
 5. Crédito: `Ilustração original criada com inteligência artificial para a Igreja Kemuel.` Registrar em `dados/creditos-imagens.json`. A legenda descreve a cena.
 
 ### Pedido base
 
 ```
-Original hand-painted storybook cover illustration in the spirit of classic mid-century fantasy book
-illustration: confident dark ink linework with rich watercolor and gouache, visible paper grain, warm
-golden light against deep blues and greens, dramatic sky, sweeping diagonal movement, a natural framing
-arch made of trees or clouds. The painting dissolves with soft irregular brush edges into warm cream
-paper (#F4F0E8) along the left and bottom borders. Landscape 3:2. Main subject in the central area with
-safe margins for 1200x630 crop. Lower third calm. No text, letters, logos, borders or watermarks.
-Invented characters only, nothing from Narnia, Harry Potter or any franchise. No halos, no saints, no
-depiction of God or Jesus.
+The attached images are STYLE references only (Pauline Baynes coloured Narnia illustrations). Match the
+drawing technique faithfully. Do NOT copy characters, creatures, compositions, lettering or logo.
+Mid-century British children's book illustration: a DRAWING first, coloured afterwards. Fine, clearly
+visible dip-pen black ink outlines around every form, short hatching and stippling for texture and shade.
+Thin, flat, light watercolour and gouache washes over the ink, like a hand-coloured line drawing. Simple,
+elegant, slightly stylised figures with small delicate faces; decorative leaves, grass tufts, folds and
+clouds. Flat depth, not cinematic. The picture is broken at the edges by broad diagonal white dry-brush
+strokes, leaving generous warm off-white paper (#F4F0E8), most at the top and bottom.
+AVOID digital painting, anime, 3D, volumetric light, glowing particles, dramatic sunset, heavy shading,
+photographic detail, impasto. No text, letters, logos, borders or watermarks. Invented characters only.
+No halos, saints, or depiction of God or Jesus. Landscape 3:2, 1536x1024, faces inside safe margins for a
+1200x630 crop. One brick-red element.
 SCENE: ...
 ```
 

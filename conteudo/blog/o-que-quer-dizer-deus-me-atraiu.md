@@ -12,8 +12,8 @@ exemplo: false
 recomendado: false
 temas: ["amor","graça","salvação","fé","paz","liberdade","esperança","discipulado"]
 capa: "capa"
-capa_versao: 2
-capa_legenda: "Um viajante de capa terracota sobe o caminho até uma porta iluminada, onde um homem o recebe de braços abertos."
+capa_versao: 3
+capa_legenda: "Um viajante de capa vermelha sobe a colina até uma casa de pedra, onde um homem o recebe de braços abertos."
 capa_credito: "Ilustração original criada com inteligência artificial para a Igreja Kemuel."
 ---
 

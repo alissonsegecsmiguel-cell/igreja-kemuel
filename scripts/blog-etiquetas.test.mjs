@@ -21,8 +21,8 @@ test('etiquetas mantem categoria principal, indice separado e feed pronto para e
 });
 test('home e portal contam todos uma vez e incluem o artigo nos dois filtros',()=>{
   const home=blogFeature(posts), portal=blogPortal(posts,{texto:'Verso',referencia:'Livro',traducao:'ARC'},'assets/',church);
-  assert.deepEqual(attrs(home,'data-blog-filter'),[['todos','Todos2'],['fe','Fé2'],['discipulado','Discipulado1']]);
-  const tabs=attrs(portal,'data-portal-category');assert.ok(tabs.some(([key,label])=>key==='todos' && label==='Todos 2'));assert.ok(tabs.some(([key,label])=>key==='fe'&&label==='Fé 2'));assert.ok(tabs.some(([key,label])=>key==='discipulado'&&label==='Discipulado 1'));
+  assert.deepEqual(attrs(home,'data-blog-filter'),[['todos','Todos3'],['fe','Fé3'],['discipulado','Discipulado1'],['contos-cristaos','Contos cristãos1']]);
+  const tabs=attrs(portal,'data-portal-category');assert.ok(tabs.some(([key,label])=>key==='todos' && label==='Todos 3'));assert.ok(tabs.some(([key,label])=>key==='fe'&&label==='Fé 3'));assert.ok(tabs.some(([key,label])=>key==='discipulado'&&label==='Discipulado 1'));
   assert.match(home,/data-blog-category="fe discipulado"/);assert.match(portal,/data-portal-category-keys="fe discipulado"/);
   assert.match(portal,/<div class="k-blog-tabs" role=/);
   for(const html of [home,portal,postPage(post,posts,church),postPage(old,posts,church)]) assert.ok(html.includes('Fé · Discipulado'));
@@ -30,7 +30,7 @@ test('home e portal contam todos uma vez e incluem o artigo nos dois filtros',()
 });
 test('busca encontra ambas as etiquetas, combinadas com termo e sem duplicar resultados',()=>{
   const index=JSON.parse(searchIndex(posts)), engine=createSearch(index,{},[]);
-  for(const category of ['todos','fe'])assert.equal(engine.search('',{category}).hits.length,2);
+  for(const category of ['todos','fe'])assert.equal(engine.search('',{category}).hits.length,3);
   assert.deepEqual(engine.search('',{category:'discipulado'}).hits.map(h=>h.post.slug),[post.slug]);
   assert.deepEqual(engine.search('discipulado',{category:'fe'}).hits.map(h=>h.post.slug),[post.slug]);
   assert.deepEqual(engine.search('pão',{category:'discipulado'}).hits.map(h=>h.post.slug),[post.slug]);

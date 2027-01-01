@@ -1,5 +1,41 @@
 [
   {
+    "slug": "o-menino-que-descobriu-o-livro",
+    "url": "/blog/o-menino-que-descobriu-o-livro",
+    "titulo": "O MENINO QUE DESCOBRIU O LIVRO",
+    "subtitulo": "A mãe de Matias fez o que o sol entrando pela janela não conseguiu: acordar o filho do seu sono.",
+    "categoria": "Fé",
+    "etiquetas": [
+      "Contos cristãos"
+    ],
+    "autor": "Alisson Segecs",
+    "data": "2027-01-01",
+    "referencia": "",
+    "temas": [
+      "família",
+      "infância",
+      "segredo",
+      "mistério",
+      "coragem",
+      "perseguição",
+      "contos cristãos"
+    ],
+    "leitura": 19,
+    "exemplo": false,
+    "em_breve": false,
+    "recomendado": false,
+    "capa": {
+      "480": "/assets/img/blog/o-menino-que-descobriu-o-livro/capa-480.webp",
+      "600": "/assets/img/blog/o-menino-que-descobriu-o-livro/capa-card-600.webp",
+      "900": "/assets/img/blog/o-menino-que-descobriu-o-livro/capa-card-900.webp",
+      "960": "/assets/img/blog/o-menino-que-descobriu-o-livro/capa-960.webp",
+      "1400": "/assets/img/blog/o-menino-que-descobriu-o-livro/capa-card-1400.webp",
+      "1600": "/assets/img/blog/o-menino-que-descobriu-o-livro/capa-1600.webp",
+      "legenda": "Um menino de óculos, ajoelhado na cama, levanta o travesseiro e abre um livro grosso de capa preta.",
+      "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel."
+    }
+  },
+  {
     "slug": "o-que-quer-dizer-deus-me-atraiu",
     "url": "/blog/o-que-quer-dizer-deus-me-atraiu",
     "titulo": "O QUE QUER DIZER “DEUS ME ATRAIU”?",
@@ -26,13 +62,13 @@
     "em_breve": false,
     "recomendado": false,
     "capa": {
-      "480": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-480.webp?v=2",
-      "600": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-600.webp?v=2",
-      "900": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-900.webp?v=2",
-      "960": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-960.webp?v=2",
-      "1400": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-1400.webp?v=2",
-      "1600": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-1600.webp?v=2",
-      "legenda": "Um viajante de capa terracota sobe o caminho até uma porta iluminada, onde um homem o recebe de braços abertos.",
+      "480": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-480.webp?v=3",
+      "600": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-600.webp?v=3",
+      "900": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-900.webp?v=3",
+      "960": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-960.webp?v=3",
+      "1400": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-1400.webp?v=3",
+      "1600": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-1600.webp?v=3",
+      "legenda": "Um viajante de capa vermelha sobe a colina até uma casa de pedra, onde um homem o recebe de braços abertos.",
       "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel."
     }
   },
@@ -64,13 +100,13 @@
     "em_breve": false,
     "recomendado": true,
     "capa": {
-      "480": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-480.webp?v=2",
-      "600": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-600.webp?v=2",
-      "900": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-900.webp?v=2",
-      "960": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-960.webp?v=2",
-      "1400": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-1400.webp?v=2",
-      "1600": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-1600.webp?v=2",
-      "legenda": "Um homem sentado ao lado de um cão ergue as mãos para o céu entre a tempestade e a luz do amanhecer.",
+      "480": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-480.webp?v=3",
+      "600": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-600.webp?v=3",
+      "900": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-900.webp?v=3",
+      "960": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-960.webp?v=3",
+      "1400": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-1400.webp?v=3",
+      "1600": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-1600.webp?v=3",
+      "legenda": "Um homem sentado ao lado de um cão ergue as mãos para o céu, entre a tempestade e as estrelas.",
       "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel."
     }
   }

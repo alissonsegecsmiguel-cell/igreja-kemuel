@@ -11,8 +11,8 @@ exemplo: false
 recomendado: true
 temas: ["mal","sofrimento","livre-arbítrio","dúvida","fé","amor","consolo","esperança","confiança","perdão","propósito"]
 capa: "capa"
-capa_versao: 2
-capa_legenda: "Um homem sentado ao lado de um cão ergue as mãos para o céu entre a tempestade e a luz do amanhecer."
+capa_versao: 3
+capa_legenda: "Um homem sentado ao lado de um cão ergue as mãos para o céu, entre a tempestade e as estrelas."
 capa_credito: "Ilustração original criada com inteligência artificial para a Igreja Kemuel."
 ---
 

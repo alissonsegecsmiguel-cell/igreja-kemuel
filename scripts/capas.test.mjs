@@ -15,16 +15,16 @@ const verse = { texto: 'Verso', referencia: 'Livro', traducao: 'ARC' };
 const optimize = await prepareAssets(root);
 const urls = text => [...text.matchAll(/(?:\.\.\/|\/|assets\/)[^\s"<>]*\/(?:capa-(?:card-)?\d+\.(?:webp|avif)|og-1200x630\.jpg)(?:\?v=\d+)?/g)].map(m => m[0]);
 
-test('as duas capas aprovadas saem versionadas em todos os arquivos publicados', () => {
-  for (const slug of ['o-que-quer-dizer-deus-me-atraiu', 'por-que-deus-permite-mal-no-mundo']) {
+test('as três capas aprovadas saem versionadas em todos os arquivos publicados', () => {
+  for (const [slug, versao] of [['o-que-quer-dizer-deus-me-atraiu', 3], ['por-que-deus-permite-mal-no-mundo', 3], ['o-menino-que-descobriu-o-livro', 1]]) {
     const post = posts.find(p => p.slug === slug);
-    assert.equal(post.capa_versao, 2);
+    assert.equal(post.capa_versao ?? 1, versao);
     assert.ok(post.capa_legenda);
     assert.equal(post.capa_credito, 'Ilustração original criada com inteligência artificial para a Igreja Kemuel.');
     for (const file of [`blog/${slug}.html`, 'blog.html', 'index.html', 'dados/posts.json', 'dados/artigos-app.json']) {
       const covers = urls(readFileSync(join(root, file), 'utf8')).filter(url => url.includes(`/${slug}/`));
       assert.ok(covers.length > 0, file);
-      for (const url of covers) assert.equal(new URL(url, church.site.url).search, '?v=2', `${file}: ${url}`);
+      for (const url of covers) assert.equal(new URL(url, church.site.url).search, versao > 1 ? `?v=${versao}` : '', `${file}: ${url}`);
     }
   }
 });

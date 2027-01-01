@@ -194,6 +194,48 @@
       },
       "sha256_original": "186e8cd0a3a85d8445f89a465287aec781c53abaa47958796d4c241f88b53c71",
       "tratamento": "Capas 3:2 e cards proporcionais; prévia 1200×630 com foco 50% 50%; sem ampliação. capa_versao: 2."
+    },
+    {
+      "arquivo": "assets/img/blog/originais/o-que-quer-dizer-deus-me-atraiu/capa-atraiu-ia-v3.png",
+      "obra": "Um viajante de capa vermelha sobe a colina até uma casa de pedra, onde um homem o recebe de braços abertos.",
+      "data": "2027-01-01",
+      "licenca": "Ilustração original por IA; uso autorizado pelo Alisson em 01/01/2027, conforme docs/CAPAS.md.",
+      "fonte": "geração por IA no Codex",
+      "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel.",
+      "resolucao_original": {
+        "largura": 1536,
+        "altura": 1024
+      },
+      "sha256_original": "6d967f1b20a4a0b39d4687c9f36528db8503892a1e17b01799e220625258155c",
+      "tratamento": "Capas 3:2 e cards proporcionais; prévia 1200×630 com foco 50% 50%; sem ampliação. capa_versao: 3."
+    },
+    {
+      "arquivo": "assets/img/blog/originais/por-que-deus-permite-mal-no-mundo/capa-mal-ia-v3.png",
+      "obra": "Um homem sentado ao lado de um cão ergue as mãos para o céu, entre a tempestade e as estrelas.",
+      "data": "2027-01-01",
+      "licenca": "Ilustração original por IA; uso autorizado pelo Alisson em 01/01/2027, conforme docs/CAPAS.md.",
+      "fonte": "geração por IA no Codex",
+      "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel.",
+      "resolucao_original": {
+        "largura": 1536,
+        "altura": 1024
+      },
+      "sha256_original": "98bc05705d1cf866b37556b73eb1ea358da78888d270af336459e155344138c4",
+      "tratamento": "Capas 3:2 e cards proporcionais; prévia 1200×630 com foco 50% 50%; sem ampliação. capa_versao: 3."
+    },
+    {
+      "arquivo": "assets/img/blog/originais/o-menino-que-descobriu-o-livro/capa-livro-ia-v1.png",
+      "obra": "Um menino de óculos, ajoelhado na cama, levanta o travesseiro e abre um livro grosso de capa preta.",
+      "data": "2027-01-01",
+      "licenca": "Ilustração original por IA; uso autorizado pelo Alisson em 01/01/2027, conforme docs/CAPAS.md.",
+      "fonte": "geração por IA no Codex",
+      "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel.",
+      "resolucao_original": {
+        "largura": 1536,
+        "altura": 1024
+      },
+      "sha256_original": "6151e2db81ab886ebea16ad7a2fbe0b2cdc006abc463cdccf64bec27eee4e8ae",
+      "tratamento": "Capas 3:2 e cards proporcionais; prévia 1200×630 com foco 50% 50%; sem ampliação. capa_versao: 1."
     }
   ]
 }
