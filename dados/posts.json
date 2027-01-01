@@ -26,14 +26,14 @@
     "em_breve": false,
     "recomendado": false,
     "capa": {
-      "480": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-480.webp",
-      "600": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-600.webp",
-      "900": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-900.webp",
-      "960": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-960.webp",
-      "1400": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-1400.webp",
-      "1600": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-1600.webp",
-      "legenda": "Um pai se inclina para acolher o filho ajoelhado à porta.",
-      "credito": "Rembrandt van Rijn, The Return of the Prodigal Son, 1636. The Metropolitan Museum of Art, 66.521.49, Bequest of Harry G. Friedman, 1965. CC0 1.0 — Met Open Access, via Wikimedia Commons."
+      "480": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-480.webp?v=2",
+      "600": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-600.webp?v=2",
+      "900": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-900.webp?v=2",
+      "960": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-960.webp?v=2",
+      "1400": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-card-1400.webp?v=2",
+      "1600": "/assets/img/blog/o-que-quer-dizer-deus-me-atraiu/capa-1600.webp?v=2",
+      "legenda": "Um viajante de capa terracota sobe o caminho até uma porta iluminada, onde um homem o recebe de braços abertos.",
+      "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel."
     }
   },
   {
@@ -64,14 +64,14 @@
     "em_breve": false,
     "recomendado": true,
     "capa": {
-      "480": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-480.webp",
-      "600": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-600.webp",
-      "900": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-900.webp",
-      "960": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-960.webp",
-      "1400": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-1400.webp",
-      "1600": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-1600.webp",
-      "legenda": "Jó deitado, sua esposa e Satanás na gravura de William Blake.",
-      "credito": "William Blake, Satan Smiting Job with Boils, Illustrations of the Book of Job, 1825–26. The Metropolitan Museum of Art, 17.17.1–6, Gift of Edward Bement, 1917. CC0 1.0 — Met Open Access, via Wikimedia Commons."
+      "480": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-480.webp?v=2",
+      "600": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-600.webp?v=2",
+      "900": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-900.webp?v=2",
+      "960": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-960.webp?v=2",
+      "1400": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-card-1400.webp?v=2",
+      "1600": "/assets/img/blog/por-que-deus-permite-mal-no-mundo/capa-1600.webp?v=2",
+      "legenda": "Um homem sentado ao lado de um cão ergue as mãos para o céu entre a tempestade e a luz do amanhecer.",
+      "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel."
     }
   }
 ]

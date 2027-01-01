@@ -1,5 +1,5 @@
 {
-  "_aviso": "Gerado na montagem do blog. Só Wikimedia Commons (domínio público ou PD-Art) e acervos CC0.",
+  "_aviso": "Corpo dos artigos e demais obras: Wikimedia Commons (domínio público ou PD-Art) e acervos CC0. Capas de artigo: ilustrações originais por IA autorizadas em 01/01/2027, conforme docs/CAPAS.md.",
   "imagens": [
     {
       "arquivo": "assets/img/materiais/originais/02-gutenberg.jpg",
@@ -166,6 +166,34 @@
       },
       "sha256_original": "ec8c2b4fbd8da1b81d7effa043182090704b5d9452e38028260e97517a89f7b7",
       "tratamento": "Redimensionamento proporcional, sem recorte, ampliação, filtros ou geração por IA."
+    },
+    {
+      "arquivo": "assets/img/blog/originais/o-que-quer-dizer-deus-me-atraiu/capa-atraiu-ia-v2.png",
+      "obra": "Um viajante de capa terracota sobe o caminho até uma porta iluminada, onde um homem o recebe de braços abertos.",
+      "data": "2027-01-01",
+      "licenca": "Ilustração original por IA; uso autorizado pelo Alisson em 01/01/2027, conforme docs/CAPAS.md.",
+      "fonte": "geração por IA no Codex",
+      "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel.",
+      "resolucao_original": {
+        "largura": 1536,
+        "altura": 1024
+      },
+      "sha256_original": "6113db9d115147c0271f393a6be0ed8c2697eb1c6bc3b150ecf5883f3c10268d",
+      "tratamento": "Capas 3:2 e cards proporcionais; prévia 1200×630 com foco 50% 48%; sem ampliação. capa_versao: 2."
+    },
+    {
+      "arquivo": "assets/img/blog/originais/por-que-deus-permite-mal-no-mundo/capa-mal-ia-v2.png",
+      "obra": "Um homem sentado ao lado de um cão ergue as mãos para o céu entre a tempestade e a luz do amanhecer.",
+      "data": "2027-01-01",
+      "licenca": "Ilustração original por IA; uso autorizado pelo Alisson em 01/01/2027, conforme docs/CAPAS.md.",
+      "fonte": "geração por IA no Codex",
+      "credito": "Ilustração original criada com inteligência artificial para a Igreja Kemuel.",
+      "resolucao_original": {
+        "largura": 1536,
+        "altura": 1024
+      },
+      "sha256_original": "186e8cd0a3a85d8445f89a465287aec781c53abaa47958796d4c241f88b53c71",
+      "tratamento": "Capas 3:2 e cards proporcionais; prévia 1200×630 com foco 50% 50%; sem ampliação. capa_versao: 2."
     }
   ]
 }

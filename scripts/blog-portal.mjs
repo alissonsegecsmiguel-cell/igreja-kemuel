@@ -1,4 +1,5 @@
 import { readingCallout } from './blog-callout.mjs';
+import { capaUrl } from './capas.mjs';
 import { postCategories, categoryLabel, categoryKeys, matchesCategory } from '../assets/js/blog-categories.mjs';
 // HTML estático e índice JSON compartilham os front matters; sem código da referência.
 import { moods, normalize } from '../assets/js/search.mjs';
@@ -11,7 +12,7 @@ export function blogPortal(posts, verse, prefix = 'assets/', church) {
   const categories = [...new Set(posts.flatMap(postCategories))];
   if (!live.length) return '<div class="k-stack"><h1 class="k-h2">Reflexões</h1></div>';
   const compact = live.length < 3;
-  const image = (p, cls, sizes, priority = false) => `<img class="${cls}" src="${prefix}img/blog/${p.slug}/capa-${priority ? 960 : 480}.webp" srcset="${prefix}img/blog/${p.slug}/capa-480.webp 480w, ${prefix}img/blog/${p.slug}/capa-960.webp 960w" sizes="${sizes}" width="960" height="640" alt="${esc(p.capa_legenda || p.titulo)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  const image = (p, cls, sizes, priority = false) => `<img class="${cls}" src="${capaUrl(p, `${prefix}img/blog/${p.slug}/capa-${priority ? 960 : 480}.webp`)}" srcset="${capaUrl(p, `${prefix}img/blog/${p.slug}/capa-480.webp`)} 480w, ${capaUrl(p, `${prefix}img/blog/${p.slug}/capa-960.webp`)} 960w" sizes="${sizes}" width="960" height="640" alt="${esc(p.capa_legenda || p.titulo)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   const tab = (name, value, count) => `<button class="k-blog-tab" type="button" data-portal-category="${value}" aria-pressed="${value === 'todos'}">${esc(name)}${count === undefined ? '' : ` <span class="k-caption">${count}</span>`}</button>`;
   const feature = live[0];
   return `<div class="k-blog-portal${compact ? ' k-blog-portal--compact' : ''}" data-blog-portal>

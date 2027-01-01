@@ -637,8 +637,6 @@
   --blog-search-height: 3.75rem;
   --blog-top-space: var(--space-6);
   --blog-portal-columns: minmax(0, 2fr) minmax(0, 1fr);
-  --blog-feature-height: clamp(29rem, 44vw, 36rem);
-  --blog-feature-scrim: linear-gradient(to bottom, rgba(0, 0, 0, .82), rgba(0, 0, 0, .96));
 
   --blog-thumb-width: clamp(5.25rem, 13vw, 12rem);
   --blog-recommended-thumb: 6rem;

@@ -29,7 +29,8 @@ Primeira vez no computador: `npm install --prefix scripts`.
    - `autor`: "Alisson Segecs". `data`: a do dia da publicação, AAAA-MM-DD. `referencia`: "".
    - `temas`: de 4 a 8, tirados do texto, mais os que a busca já usa em `dados/sinonimos.json`.
    - `exemplo`: false. `recomendado`: false (true só se o Alisson pedir).
-   - `capa`: "capa", `capa_legenda` e `capa_credito`. `capa_destaque`: "base" só se a cena principal da capa ficar embaixo e sumir atrás do texto no destaque do /blog.
+   - `capa`: "capa", `capa_legenda` e `capa_credito`.
+   - A capa segue `docs/CAPAS.md`. Ao trocar uma capa, aumentar `capa_versao` (inteiro positivo; primeira troca sem versão: `2`) para renovar todas as URLs e furar o cache de um ano.
    - `omitir_finais` (opcional): linhas finais que o Alisson mandou tirar.
 
 3. **Converter:**
@@ -39,9 +40,10 @@ Primeira vez no computador: `npm install --prefix scripts`.
 4. **Destaques em cor:** nas frases centrais que JÁ estão em negrito no Word, trocar `<strong>` por `<strong class="k-article__emphasis">`. São poucas, em geral de 4 a 6. Nunca criar negrito novo nem outra cor.
 
 5. **Imagens:** capa e até 3 no corpo, logo depois de subtítulos, com sentido no texto.
-   - Só arte antiga real em domínio público: Wikimedia Commons (domínio público ou PD-Art) ou Met Open Access (CC0), com licença conferida na página. Baixar uma por vez com o User-Agent `IgrejaKemuelSite/1.0 (https://www.igrejakemuel.com.br)`. Recusa do servidor: não insistir.
-   - Sem iconografia católica (santos, Virgem, papas, ícones devocionais), sem retratos ou fotos de pessoas reais, nada gerado por IA.
-   - Preferir gravura ou desenho em tinta sobre papel, para conversar com os artigos já publicados.
+   - **Capa:** ilustração original por IA seguindo `docs/CAPAS.md`, aprovada pelo Alisson antes de publicar, com o crédito indicado nesse documento.
+   - **Corpo:** só arte antiga real em domínio público: Wikimedia Commons (domínio público ou PD-Art) ou Met Open Access (CC0), com licença conferida na página. Baixar uma por vez com o User-Agent `IgrejaKemuelSite/1.0 (https://www.igrejakemuel.com.br)`. Recusa do servidor: não insistir.
+   - No corpo, sem iconografia católica (santos, Virgem, papas, ícones devocionais), sem retratos ou fotos de pessoas reais e nada gerado por IA. As capas seguem também as proibições de `docs/CAPAS.md`, inclusive pessoas e eventos reais da igreja.
+   - No corpo, preferir gravura ou desenho em tinta sobre papel, para conversar com os artigos já publicados.
    - A capa aparece em três cortes: 3:2 no blog, faixa larga no cartão do app e 1200×630 no WhatsApp. O centro da cena não pode ser cortado em nenhum.
    - Criar `textos-blog/[slug].imagens.json` com `capa`, `capa_foco` ("50% 30%"), `capa_card_recorte` ("3:2" para obra vertical) e `imagens` (`nome` e `arquivo`). Rodar:
      `node scripts/preparar-imagens-artigo.mjs [slug] [pasta com os originais] textos-blog/[slug].imagens.json`

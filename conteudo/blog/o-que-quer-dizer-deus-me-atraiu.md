@@ -12,9 +12,9 @@ exemplo: false
 recomendado: false
 temas: ["amor","graça","salvação","fé","paz","liberdade","esperança","discipulado"]
 capa: "capa"
-capa_destaque: "base"
-capa_legenda: "Um pai se inclina para acolher o filho ajoelhado à porta."
-capa_credito: "Rembrandt van Rijn, The Return of the Prodigal Son, 1636. The Metropolitan Museum of Art, 66.521.49, Bequest of Harry G. Friedman, 1965. CC0 1.0 — Met Open Access, via Wikimedia Commons."
+capa_versao: 2
+capa_legenda: "Um viajante de capa terracota sobe o caminho até uma porta iluminada, onde um homem o recebe de braços abertos."
+capa_credito: "Ilustração original criada com inteligência artificial para a Igreja Kemuel."
 ---
 
 <p>“Há muito que o SENHOR me apareceu, dizendo: Com amor eterno te amei; também com amável benignidade te atraí.” Jeremias 31:3 (ARC)</p>

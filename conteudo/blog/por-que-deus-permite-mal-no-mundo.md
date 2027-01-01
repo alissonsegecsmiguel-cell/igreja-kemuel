@@ -11,8 +11,9 @@ exemplo: false
 recomendado: true
 temas: ["mal","sofrimento","livre-arbítrio","dúvida","fé","amor","consolo","esperança","confiança","perdão","propósito"]
 capa: "capa"
-capa_legenda: "Jó deitado, sua esposa e Satanás na gravura de William Blake."
-capa_credito: "William Blake, Satan Smiting Job with Boils, Illustrations of the Book of Job, 1825–26. The Metropolitan Museum of Art, 17.17.1–6, Gift of Edward Bement, 1917. CC0 1.0 — Met Open Access, via Wikimedia Commons."
+capa_versao: 2
+capa_legenda: "Um homem sentado ao lado de um cão ergue as mãos para o céu entre a tempestade e a luz do amanhecer."
+capa_credito: "Ilustração original criada com inteligência artificial para a Igreja Kemuel."
 ---
 
 <p>Essa pergunta atravessa os 2 mil anos de cristianismo, e até antes de Cristo, essa dúvida também existia com os hebreus/judeus.</p>

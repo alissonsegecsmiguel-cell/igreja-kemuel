@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { robots, twitterTags } from './dados-igreja.mjs';
 import { readingCallout } from './blog-callout.mjs';
 import { authorCard } from './autores.mjs';
+import { capaUrl } from './capas.mjs';
 import { postCategories, categoryLabel, categoryKeys, matchesCategory } from '../assets/js/blog-categories.mjs';
 
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -19,7 +20,7 @@ function parse(source, file) {
     const kv = line.match(/^([a-z_]+):\s*(.*)$/);
     if (!kv) continue;
     const raw = kv[2].trim();
-    meta[kv[1]] = raw.startsWith('"') || raw.startsWith('[') ? JSON.parse(raw) : raw === 'true' ? true : raw === 'false' ? false : raw;
+    meta[kv[1]] = kv[1] === 'capa_versao' || raw.startsWith('"') || raw.startsWith('[') ? JSON.parse(raw) : raw === 'true' ? true : raw === 'false' ? false : raw;
   }
   return { meta, body: m[2].trim() };
 }
@@ -40,6 +41,7 @@ export async function loadPosts(root) {
   const entries = await Promise.all(files.map(async file => {
     const slug = file.split('/').at(-1).replace(/\.md$/, '');
     const { meta, body } = parse(readFileSync(join(dir, file), 'utf8'), file);
+    if (meta.capa_versao !== undefined && (!Number.isSafeInteger(meta.capa_versao) || meta.capa_versao <= 0)) throw new Error(`${file}: capa_versao deve ser um inteiro positivo`);
     if (!Array.isArray(meta.temas) || meta.temas.length < 2 || meta.temas.some(t => typeof t !== 'string' || !t.trim()) || new Set(meta.temas).size !== meta.temas.length) throw new Error(`${file}: informe pelo menos 2 temas distintos no front matter`);
     if (meta.etiquetas !== undefined && (!Array.isArray(meta.etiquetas) || meta.etiquetas.some(t => typeof t !== 'string' || !t.trim()))) throw new Error(`${file}: etiquetas deve ser uma lista de textos não vazios`);
     const img = `../assets/img/blog/${slug}/`;
@@ -72,7 +74,7 @@ export function postsIndex(posts) {
   return JSON.stringify(posts.map(p => ({
     slug: p.slug, url: p.url, numero: p.numero, titulo: p.titulo, subtitulo: p.subtitulo || p.resumo, categoria: p.categoria, etiquetas: p.etiquetas || [], autor: p.autor, data: p.data,
     referencia: p.referencia, temas: p.temas, leitura: p.leitura, exemplo: p.exemplo === true, em_breve: p.em_breve === true, recomendado: p.recomendado === true,
-    capa: p.capa ? { 480: `/assets/img/blog/${p.slug}/capa-480.webp`, 960: `/assets/img/blog/${p.slug}/capa-960.webp`, ...(p.cardCover ? Object.fromEntries(p.cardCover.map(v => [v.size, `/assets/img/blog/${p.slug}/${v.file}`])) : {}), ...(!p.em_breve ? { 1600: `/assets/img/blog/${p.slug}/capa-1600.webp` } : {}), legenda: p.capa_legenda, credito: p.capa_credito } : null
+    capa: p.capa ? { 480: capaUrl(p, `/assets/img/blog/${p.slug}/capa-480.webp`), 960: capaUrl(p, `/assets/img/blog/${p.slug}/capa-960.webp`), ...(p.cardCover ? Object.fromEntries(p.cardCover.map(v => [v.size, capaUrl(p, `/assets/img/blog/${p.slug}/${v.file}`)])) : {}), ...(!p.em_breve ? { 1600: capaUrl(p, `/assets/img/blog/${p.slug}/capa-1600.webp`) } : {}), legenda: p.capa_legenda, credito: p.capa_credito } : null
   })), null, 2) + '\n';
 }
 
@@ -88,9 +90,9 @@ export function postPage(post, posts, church, authors = {}) {
   const site = church.site.url;
   const url = `${site}${post.url}`;
   const title = `${post.titulo} · ${church.nome} · ${church.cidade}, ${church.uf}`;
-  const cover = post.capa ? `${site}/assets/img/blog/${post.slug}/capa-1600.webp` : `${site}/assets/brand/og-igreja-kemuel.png`;
+  const cover = post.capa ? capaUrl(post, `${site}/assets/img/blog/${post.slug}/capa-1600.webp`) : `${site}/assets/brand/og-igreja-kemuel.png`;
   // Prévia 1200×630 em JPEG gerada pelo converter-post; sem ela, a imagem da marca.
-  const og = post.og ? { image: `${site}/assets/img/blog/${post.slug}/og-1200x630.jpg`, alt: post.capa_legenda || post.titulo } : { image: `${site}/assets/brand/og-igreja-kemuel.png`, alt: 'Logo da Igreja Kemuel' };
+  const og = post.og ? { image: capaUrl(post, `${site}/assets/img/blog/${post.slug}/og-1200x630.jpg`), alt: post.capa_legenda || post.titulo } : { image: `${site}/assets/brand/og-igreja-kemuel.png`, alt: 'Logo da Igreja Kemuel' };
   const publisher = { '@type': 'Organization', name: church.nome, url: `${site}${church.blog?.independente ? '/blog' : '/'}`, logo: { '@type': 'ImageObject', url: `${site}/assets/brand/logo-empilhado-escuro.svg` } };
   const author = post.autor === church.nome
     ? { '@type': 'Organization', name: church.nome, url: `${site}/` }
@@ -106,7 +108,7 @@ export function postPage(post, posts, church, authors = {}) {
   }, null, 2).replaceAll('<', '\\u003c').split('\n').map(l => `  ${l}`).join('\n');
   const share = encodeURIComponent(`${post.titulo} ${url}`);
   const coverHtml = post.capa ? `
-      <figure class="k-article__cover"><img src="../assets/img/blog/${post.slug}/capa-960.webp" srcset="../assets/img/blog/${post.slug}/capa-960.webp 960w, ../assets/img/blog/${post.slug}/capa-1600.webp 1600w" sizes="(min-width: 60rem) 52rem, 100vw" width="1600" height="1067" alt="${esc(post.capa_legenda || post.titulo)}" fetchpriority="high" decoding="async"><figcaption>${esc(post.capa_legenda)} <span class="k-article__credit">${esc(post.capa_credito)}</span></figcaption></figure>` : '';
+      <figure class="k-article__cover"><img src="${capaUrl(post, `../assets/img/blog/${post.slug}/capa-960.webp`)}" srcset="${capaUrl(post, `../assets/img/blog/${post.slug}/capa-960.webp`)} 960w, ${capaUrl(post, `../assets/img/blog/${post.slug}/capa-1600.webp`)} 1600w" sizes="(min-width: 60rem) 52rem, 100vw" width="1600" height="1067" alt="${esc(post.capa_legenda || post.titulo)}" fetchpriority="high" decoding="async"><figcaption>${esc(post.capa_legenda)} <span class="k-article__credit">${esc(post.capa_credito)}</span></figcaption></figure>` : '';
   const reading = related(post, posts).map(p => `<li><a class="k-post-link" href="${p.url}" aria-label="Ler: ${esc(p.titulo)}"><span class="k-article__category">${esc(categoryLabel(p))}</span><span class="k-article__related-title">${esc(p.titulo)}</span>${readingCallout(p)}</a></li>`).join('');
   return `<!doctype html>
 <html lang="pt-BR">
@@ -201,9 +203,9 @@ export function blogFeature(posts, prefixo = 'assets/', id = 'caminhada') {
     const sizes = `auto, (max-width: 760px) calc(100vw - clamp(2.5rem, 8.4vw, 8rem)), calc((${frame} - ${large ? gap : `3 * ${gap}`}) / ${large ? 2 : 4})`;
     const source = p.cardCover?.[0];
     const srcset = p.cardCover
-      ? [...new Map(p.cardCover.map(v => [v.width, `${img}${v.file} ${v.width}w`])).values()].join(', ')
-      : `${img}capa-480.webp 480w, ${img}capa-960.webp 960w`;
-    const cover = p.capa ? `<img class="k-blog-cover__image" src="${img}${source?.file || 'capa-960.webp'}" srcset="${srcset}" sizes="${sizes}" width="${source?.width || 960}" height="${source?.height || 640}" alt="${esc(p.capa_legenda || '')}" loading="lazy" decoding="async">` : '';
+      ? [...new Map(p.cardCover.map(v => [v.width, `${capaUrl(p, `${img}${v.file}`)} ${v.width}w`])).values()].join(', ')
+      : `${capaUrl(p, `${img}capa-480.webp`)} 480w, ${capaUrl(p, `${img}capa-960.webp`)} 960w`;
+    const cover = p.capa ? `<img class="k-blog-cover__image" src="${capaUrl(p, `${img}${source?.file || 'capa-960.webp'}`)}" srcset="${srcset}" sizes="${sizes}" width="${source?.width || 960}" height="${source?.height || 640}" alt="${esc(p.capa_legenda || '')}" loading="lazy" decoding="async">` : '';
     return `<li class="k-blog-card${large ? ' k-blog-card--featured' : ''}" data-blog-category="${categoryKeys(p).join(' ')}"><a class="k-blog-card__link k-post-link" href="${p.url}" aria-label="Ler: ${esc(p.titulo)}">`
       + `<span class="k-blog-cover">${cover}<span class="k-label k-blog-cover__tag">${esc(categoryLabel(p))}</span></span>`
       + `<div class="k-blog-card__copy"><span class="k-blog-card__meta">Nº ${pad(i + 1)} · ${p.data.slice(0, 4)}${p.exemplo === true ? ' · Exemplo' : ''}</span>`

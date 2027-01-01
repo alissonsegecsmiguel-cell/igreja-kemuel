@@ -2,6 +2,8 @@
 
 ## 1. Última sessão
 
+- 01/01/2027: capas dos dois artigos trocadas no blog, na home e no feed do app por ilustrações originais no estilo livro ilustrado, geradas por IA (Codex) e aprovadas pelo Alisson. Regra em docs/CAPAS.md. Trocar capa pede capa_versao maior no front matter (cache de um ano). O destaque do /blog agora mostra a capa inteira, com o texto fora dela. Compartilhamento já feito no WhatsApp pode continuar com a imagem antiga.
+
 - 29/12/2026: inscrições do Discipulado 2027. Interruptor único em dados/igreja.json (turma.aberta): liga a faixa no topo da home e o convite em /discipulado; com false os dois somem e o texto volta a orientar a falar com o pastor. O endereço /turma redireciona (temporário, em vercel.json) para o grupo de WhatsApp, por pedido do Alisson; trocar o grupo é só ali. O app tem interruptor próprio (conteudo/app/links.json). **Desligar os dois quando a turma começar.**
 - 29/12/2026, BACKLOG: a página completa do Discipulado (vídeos, fotos, depoimentos e contador ainda de exemplo) está inteira em backlog/discipulado-completa.html, fora da montagem e do deploy. Retomar quando houver material real. O app sincroniza os textos a partir desse arquivo, então não apagar. No ar ficou uma versão simples, igual à do app, com a apostila no topo. Construção pelo Codex, conferência pelo Claude Code em 360, 390, 768, 1024 e 1440 px.
 - 28/12/2026: Primeira vez? sem textos provisórios. Informado pelo Alisson: culto de cerca de 2 horas; visitante não precisa se apresentar.
@@ -161,7 +163,7 @@
 
 ## 3. Em andamento
 
-- Nada. Tarefa23 concluída em 29/11/2026; fila da rodada 2 (tarefas 12 a 22) já encerrada em 11/11/2026; resumo e o que revisar primeiro em relatorios/fila/RESUMO.md (fora do Git). Performance aprovada pelo Alisson em 11/11/2026; metas de 95 encerradas. site.indexar continua false.
+- Nada. Capas ilustradas publicadas em 01/01/2027.
 
 ## 4. Próximas tarefas
 

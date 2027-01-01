@@ -17,7 +17,8 @@ test('feed publicado: artigos reais em ordem, URLs absolutas e corpo igual ao si
     assert.equal(typeof a.leitura, 'number');
     assert.ok(a.leitura > 0);
     if (a.capa) for (const size of [480, 960, 1600]) {
-      assert.equal(a.capa[size], `https://www.igrejakemuel.com.br/assets/img/blog/${a.slug}/capa-${size}.webp`);
+      const version = posts.find(p => p.slug === a.slug).capa_versao;
+      assert.equal(a.capa[size], `https://www.igrejakemuel.com.br/assets/img/blog/${a.slug}/capa-${size}.webp${version === undefined ? '' : `?v=${version}`}`);
       assert.ok(existsSync(join(root, new URL(a.capa[size]).pathname)));
       if (a.capa.avif) {
         assert.equal(a.capa.avif[size], a.capa[size].replace('.webp', '.avif'));
