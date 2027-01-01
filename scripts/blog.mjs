@@ -110,7 +110,7 @@ export function postPage(post, posts, church, authors = {}) {
   }, null, 2).replaceAll('<', '\\u003c').split('\n').map(l => `  ${l}`).join('\n');
   const share = encodeURIComponent(`${post.titulo} ${url}`);
   const coverHtml = post.capa ? `
-      <figure class="k-article__cover"><img src="${capaUrl(post, `../assets/img/blog/${post.slug}/capa-960.webp`)}" srcset="${capaUrl(post, `../assets/img/blog/${post.slug}/capa-960.webp`)} 960w, ${capaUrl(post, `../assets/img/blog/${post.slug}/capa-1600.webp`)} 1600w" sizes="(min-width: 60rem) 52rem, 100vw" width="1600" height="1067" alt="${esc(post.capa_legenda || post.titulo)}" fetchpriority="high" decoding="async"><figcaption>${esc(post.capa_legenda)} <span class="k-article__credit">${esc(post.capa_credito)}</span></figcaption></figure>` : '';
+      <figure class="k-article__cover"><img src="${capaUrl(post, `../assets/img/blog/${post.slug}/capa-960.webp`)}" srcset="${capaUrl(post, `../assets/img/blog/${post.slug}/capa-960.webp`)} 960w, ${capaUrl(post, `../assets/img/blog/${post.slug}/capa-1600.webp`)} 1600w" sizes="(min-width: 60rem) 52rem, 100vw" width="1600" height="1067" alt="${esc(post.capa_legenda || post.titulo)}" fetchpriority="high" decoding="async"></figure>` : '';
   const reading = related(post, posts).map(p => `<li><a class="k-post-link" href="${p.url}" aria-label="Ler: ${esc(p.titulo)}"><span class="k-article__category">${esc(categoryLabel(p))}</span><span class="k-article__related-title">${esc(p.titulo)}</span>${readingCallout(p)}</a></li>`).join('');
   return `<!doctype html>
 <html lang="pt-BR">

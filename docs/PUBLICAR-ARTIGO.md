@@ -48,7 +48,7 @@ Primeira vez no computador: `npm install --prefix scripts`.
    - Criar `textos-blog/[slug].imagens.json` com `capa`, `capa_foco` ("50% 30%"), `capa_card_recorte` ("3:2" para obra vertical) e `imagens` (`nome` e `arquivo`). Rodar:
      `node scripts/preparar-imagens-artigo.mjs [slug] [pasta com os originais] textos-blog/[slug].imagens.json`
      `node scripts/otimizar-imagens.mjs --slug=[slug]`
-   - Legenda descritiva em português e crédito completo no artigo, e registro em `dados/creditos-imagens.json`.
+   - Imagens do corpo: legenda descritiva em português e crédito completo no artigo. Capa: sem legenda visível (a descrição vira só texto alternativo). Registrar todas em `dados/creditos-imagens.json`.
    - Não achou imagem livre confirmada para um ponto do corpo: pular esse ponto.
 
 6. **Montar duas vezes:** `node scripts/montar-paginas.mjs`. Na segunda, todas as linhas dizem "igual". Conferir que mudaram: a página do post, `blog.html`, `index.html`, `dados/posts.json`, `dados/busca.json`, `dados/artigos-app.json` e `sitemap.xml`.

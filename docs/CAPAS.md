@@ -64,7 +64,7 @@ Se um dia a capa precisar de título (peça para rede social), ele é aplicado d
    - cortes nos três formatos.
    Reprovou em um item: gerar de novo dizendo exatamente o que mudar.
 4. Mostrar ao Alisson antes de publicar, salvo quando ele pedir que a revisão seja feita direto.
-5. Crédito: `Ilustração original criada com inteligência artificial para a Igreja Kemuel.` Registrar em `dados/creditos-imagens.json`. A legenda descreve a cena.
+5. Crédito: `Ilustração original criada com inteligência artificial para a Igreja Kemuel.` Registrar em `dados/creditos-imagens.json`. **Nenhuma legenda aparece embaixo da capa** no artigo (decisão do Alisson em 01/01/2027), nem no site nem no app: `capa_legenda` serve só de texto alternativo (leitor de tela) e o crédito aparece em "Créditos das imagens" no /blog.
 
 ### Pedido base
 
